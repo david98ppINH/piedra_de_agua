@@ -15,78 +15,6 @@
   
   <!-- Core Design System -->
   <link rel="stylesheet" href="index.css">
-  
-  <style>
-    /* Hero Cover Style */
-    .hero-experience {
-      position: relative;
-      height: 60vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #fff;
-      overflow: hidden;
-    }
-
-    .hero-experience .hero-bg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: -1;
-      filter: brightness(0.4) saturate(0.9);
-    }
-
-    .hero-experience::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 40%;
-      background: linear-gradient(to top, var(--bg-base) 0%, transparent 100%);
-      z-index: 0;
-    }
-
-    .experience-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 3.5rem;
-      margin-top: 4rem;
-    }
-
-    .experience-detail-card {
-      padding: 3rem;
-    }
-
-    .features-list {
-      list-style: none;
-      margin-top: 1.5rem;
-    }
-
-    .features-list li {
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-      font-size: 0.95rem;
-    }
-
-    .features-list li i {
-      color: var(--primary-gold);
-      margin-top: 0.25rem;
-    }
-
-    @media (max-width: 992px) {
-      .experience-grid {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-      }
-    }
-  </style>
 </head>
 <body>
 
@@ -107,8 +35,8 @@
       
       <!-- Experiences Dropdown -->
       <div class="nav-dropdown">
-        <a href="#" class="nav-item active flex-center" style="gap: 0.25rem;">
-          Experiencias <i class="ph-bold ph-caret-down" style="font-size: 0.75rem;"></i>
+        <a href="#" class="nav-item active flex-center">
+          Experiencias <i class="ph-bold ph-caret-down"></i>
         </a>
         <div class="nav-dropdown-content">
           <a href="circuito-de-spa.html">Circuito de Spa</a>
@@ -148,140 +76,207 @@
   <!-- MAIN LAYOUT -->
   <main>
     
-    <!-- EXPERIENCE HERO COVER -->
-    <section class="hero-experience">
-      <img class="hero-bg" src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_52_Banner-1-Roca-Dorada-1200x920-1.jpg" alt="Roca Dorada Caverna">
-      <div class="container-lux" style="z-index: 1;">
-        <span class="accent-title" style="color: #fff;">Santuario Subterráneo</span>
-        <h1 style="color: #fff; text-shadow: 0 4px 12px rgba(0,0,0,0.5);">Roca Dorada</h1>
-        <p style="color: rgba(255,255,255,0.85); max-width: 600px; margin: 1.5rem auto 0 auto;">
+    <!-- EDITORIAL HERO SECTION -->
+    <section class="editorial-page-hero">
+      <img src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_52_Banner-1-Roca-Dorada-1200x920-1.jpg" alt="Roca Dorada Caverna" class="hero-page-bg">
+      <div class="hero-page-overlay"></div>
+      
+      <div class="editorial-container hero-page-content">
+        <div class="eyebrow-lux">
+          <span class="eyebrow-line"></span>
+          <span>Santuario Subterráneo</span>
+        </div>
+        <h1 class="display-hero">Roca Dorada</h1>
+        <p class="hero-subtitle">
           Un conjunto de terapias de relajación y bienestar provenientes de diferentes partes del mundo, desarrolladas en un lujoso y misterioso espacio subterráneo.
         </p>
+        <div class="hero-specs-strip">
+          <span>Ambiente: <strong>Caverna Volcánica Climatizada</strong></span>
+          <span>Ritual Exclusivo: <strong>Hammam Turco & Lodo Cenizo</strong></span>
+          <span>Tarifa desde: <strong>$70.00</strong></span>
+        </div>
       </div>
     </section>
 
-    <!-- MAIN CORE INFO -->
-    <section class="section-lux" style="padding-top: 4rem;">
-      <div class="container-lux">
-        <div class="grid-2">
-          <div style="display: flex; flex-direction: column; justify-content: center;">
-            <span class="accent-title">Rituales del Mundo</span>
-            <h2>El Arte de la Purificación</h2>
-            <p style="margin: 1.5rem 0;">
+    <!-- MAIN NARRATIVE (EDITORIAL SPLIT ROW) -->
+    <section class="section-editorial">
+      <div class="editorial-container">
+        
+        <article class="editorial-split-row" style="padding-top: 0;">
+          <div>
+            <div class="eyebrow-lux">
+              <span class="eyebrow-line"></span>
+              <span>Rituales del Mundo</span>
+            </div>
+            <h2 class="display-section">El Arte de la Purificación</h2>
+            <p class="editorial-split-desc">
               Roca Dorada representa el pináculo de la relajación mística en Piedra de Agua. Diseñada como una lujosa terma subterránea con acabados de piedra pulida y tonalidades cálidas de cobre y bronce, esta caverna combina terapias ancestrales del Medio Oriente con recursos minerales de nuestros propios volcanes ecuatorianos.
             </p>
-            <p>
+            <p class="editorial-split-desc">
               Durante el circuito, los poros se abren mediante vapores calientes y baños termales, facilitando una limpieza profunda que prepara el cuerpo para recibir la máxima estimulación sensorial y revitalizar el tejido dérmico.
             </p>
           </div>
-          <div class="split-image-panel" style="height: 420px;">
-            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_21_Home-RocaDorada.webp" alt="Roca Dorada Detail">
+          <div class="img-frame-editorial">
+            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_21_Home-RocaDorada.webp" alt="Roca Dorada Detail" loading="lazy">
           </div>
+        </article>
+
+        <!-- DETAILS OF THE EXPERIENCES (EDITORIAL SPLIT ROWS) -->
+        <div style="margin-top: clamp(3rem, 5vw, 5rem);">
+          <div class="editorial-header text-center">
+            <div class="eyebrow-lux">
+              <span class="eyebrow-line"></span>
+              <span>Inmersión Sensorial</span>
+            </div>
+            <h2 class="display-section">Las Cuatro Fases de Purificación</h2>
+          </div>
+
+          <!-- Phase 1: Hammam -->
+          <article class="editorial-split-row">
+            <div>
+              <span class="editorial-step-num">01</span>
+              <div class="eyebrow-lux">
+                <span class="eyebrow-line"></span>
+                <span>Turquía en los Andes</span>
+              </div>
+              <h2 class="display-section">Experiencia Hammam</h2>
+              <p class="editorial-split-desc">
+                Inspirado en el tradicional baño turco de purificación. Nuestro terapeuta realiza una exfoliación corporal profunda con un <strong>guante de crin</strong> (fibra de caballo natural) para eliminar células muertas, seguido de un relajante y espumoso baño de micro-espuma jabonosa sobre una losa de piedra templada.
+              </p>
+              <ul class="tariff-inclusions">
+                <li>Exfoliación profunda con Guante de Crin</li>
+                <li>Baño de micro-espuma relajante</li>
+                <li>Estimulación del torrente linfático</li>
+              </ul>
+            </div>
+            <div class="img-frame-editorial">
+              <img src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_52_Banner-1-Roca-Dorada-1200x920-1.jpg" alt="Experiencia Hammam" loading="lazy">
+            </div>
+          </article>
+
+          <!-- Phase 2: Lodoterapia Ceniza -->
+          <article class="editorial-split-row reverse-desktop">
+            <div>
+              <span class="editorial-step-num">02</span>
+              <div class="eyebrow-lux">
+                <span class="eyebrow-line"></span>
+                <span>Lodo Volcánico Cenizo</span>
+              </div>
+              <h2 class="display-section">Lodoterapia Ceniza</h2>
+              <p class="editorial-split-desc">
+                Una inmersión única en una piscina subterránea de lodo cenizo volcánico a temperatura termal. Este lodo gris natural es extremadamente rico en azufre, sílice y zinc, elementos que proporcionan un efecto calmante, antiinflamatorio y desintoxicante superior para la piel.
+              </p>
+              <ul class="tariff-inclusions">
+                <li>Piscina de lodo cenizo termal caliente</li>
+                <li>Envoltura mineral desintoxicante</li>
+                <li>Calmante y antiinflamatorio muscular</li>
+              </ul>
+            </div>
+            <div class="img-frame-editorial">
+              <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_12_SPA-ARM2-P-400x533.webp" alt="Lodoterapia Ceniza" loading="lazy">
+            </div>
+          </article>
+
+          <!-- Phase 3: Sales Minerales -->
+          <article class="editorial-split-row">
+            <div>
+              <span class="editorial-step-num">03</span>
+              <div class="eyebrow-lux">
+                <span class="eyebrow-line"></span>
+                <span>Sales y Exfoliación</span>
+              </div>
+              <h2 class="display-section">Terapia de Sales Minerales</h2>
+              <p class="editorial-split-desc">
+                Exfoliación suave realizada con cristales de sales de Epsom y marinas ricas en magnesio, impregnadas con aceites esenciales de plantas locales. Diseñada para pulir suavemente la piel, abrir vías respiratorias mediante aromas y nutrir el cuerpo con magnesio.
+              </p>
+              <ul class="tariff-inclusions">
+                <li>Cristales de sal marina y magnesio</li>
+                <li>Infusión de aceites esenciales de aromaterapia</li>
+                <li>Piel sedosa y remineralización</li>
+              </ul>
+            </div>
+            <div class="img-frame-editorial">
+              <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_15_SPA-DES1-P-400x533.webp" alt="Terapia de Sales Minerales" loading="lazy">
+            </div>
+          </article>
+
+          <!-- Phase 4: Contraste Térmico -->
+          <article class="editorial-split-row reverse-desktop">
+            <div>
+              <span class="editorial-step-num">04</span>
+              <div class="eyebrow-lux">
+                <span class="eyebrow-line"></span>
+                <span>Contraste Térmico</span>
+              </div>
+              <h2 class="display-section">Cámara de Vapor & Pozo Helado</h2>
+              <p class="editorial-split-desc">
+                Exposición al vapor termal de la cueva subterránea, seguido de una aspersión de micro-lluvia y una breve inmersión en nuestro pozo de agua fría. Restablece la temperatura corporal, tonifica las arterias y produce una inmensa sensación de vitalidad.
+              </p>
+              <ul class="tariff-inclusions">
+                <li>Cabina de cristal de Vapor Volcánico</li>
+                <li>Pozo de Agua Helada de Contraste</li>
+                <li>Ducha nebulizadora de Micro Lluvia</li>
+              </ul>
+            </div>
+            <div class="img-frame-editorial">
+              <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_11_SPA-DES2-P-400x533.webp" alt="Cámara de Vapor y Pozo Helado" loading="lazy">
+            </div>
+          </article>
+
         </div>
 
-        <!-- DETAILS OF THE EXPERIENCES -->
-        <div class="experience-grid">
-          
-          <!-- Experience Card 1 -->
-          <div class="glass-card experience-detail-card">
-            <span class="accent-title">Turquía en los Andes</span>
-            <h3 style="font-size: 1.65rem; margin-bottom: 1rem;">Experiencia Hammam</h3>
-            <p>
-              Inspirado en el tradicional baño turco de purificación. Nuestro terapeuta realiza una exfoliación corporal profunda con un <strong>guante de crin</strong> (fibra de caballo natural) para eliminar células muertas, seguido de un relajante y espumoso baño de micro-espuma jabonosa sobre una losa de piedra templada.
-            </p>
-            <ul class="features-list">
-              <li><i class="ph-bold ph-check-circle"></i> Exfoliación profunda con Guante de Crin</li>
-              <li><i class="ph-bold ph-check-circle"></i> Baño de micro-espuma relajante</li>
-              <li><i class="ph-bold ph-check-circle"></i> Estimulación del torrente linfático</li>
-            </ul>
-          </div>
-
-          <!-- Experience Card 2 -->
-          <div class="glass-card experience-detail-card">
-            <span class="accent-title">Lodo Volcánico Cenizo</span>
-            <h3 style="font-size: 1.65rem; margin-bottom: 1rem;">Lodoterapia Ceniza</h3>
-            <p>
-              Una inmersión única en una piscina subterránea de lodo cenizo volcánico a temperatura termal. Este lodo gris natural es extremadamente rico en azufre, sílice y zinc, elementos que proporcionan un efecto calmante, antiinflamatorio y desintoxicante superior para la piel.
-            </p>
-            <ul class="features-list">
-              <li><i class="ph-bold ph-check-circle"></i> Piscina de lodo cenizo termal caliente</li>
-              <li><i class="ph-bold ph-check-circle"></i> Envoltura mineral desintoxicante</li>
-              <li><i class="ph-bold ph-check-circle"></i> Calmante y antiinflamatorio muscular</li>
-            </ul>
-          </div>
-
-          <!-- Experience Card 3 -->
-          <div class="glass-card experience-detail-card">
-            <span class="accent-title">Sales y Exfoliación</span>
-            <h3 style="font-size: 1.65rem; margin-bottom: 1rem;">Terapia de Sales Minerales</h3>
-            <p>
-              Exfoliación suave realizada con cristales de sales de Epsom y marinas ricas en magnesio, impregnadas con aceites esenciales de plantas locales. Diseñada para pulir suavemente la piel, abrir vías respiratorias mediante aromas y nutrir el cuerpo con magnesio.
-            </p>
-            <ul class="features-list">
-              <li><i class="ph-bold ph-check-circle"></i> Cristales de sal marina y magnesio</li>
-              <li><i class="ph-bold ph-check-circle"></i> Infusión de aceites esenciales de aromaterapia</li>
-              <li><i class="ph-bold ph-check-circle"></i> Piel sedosa y remineralización</li>
-            </ul>
-          </div>
-
-          <!-- Experience Card 4 -->
-          <div class="glass-card experience-detail-card">
-            <span class="accent-title">Contraste Térmico</span>
-            <h3 style="font-size: 1.65rem; margin-bottom: 1rem;">Cámara de Vapor & Pozo Helado</h3>
-            <p>
-              Exposición al vapor termal de la cueva subterránea, seguido de una aspersión de micro-lluvia y una breve inmersión en nuestro pozo de agua fría. Restablece la temperatura corporal, tonifica las arterias y produce una inmensa sensación de vitalidad.
-            </p>
-            <ul class="features-list">
-              <li><i class="ph-bold ph-check-circle"></i> Cabina de cristal de Vapor Volcánico</li>
-              <li><i class="ph-bold ph-check-circle"></i> Pozo de Agua Helada de Contraste</li>
-              <li><i class="ph-bold ph-check-circle"></i> Ducha nebulizadora de Micro Lluvia</li>
-            </ul>
-          </div>
-
-        </div>
       </div>
     </section>
 
-    <!-- PRICING & BOOKING CARDS -->
-    <section class="section-lux" style="background: rgba(var(--bg-base-rgb), 0.35);">
-      <div class="container-lux">
-        <div class="text-center" style="margin-bottom: 4.5rem;">
-          <span class="accent-title">Pases Premium</span>
-          <h2>Reserve Roca Dorada</h2>
-          <p style="max-width: 550px; margin: 1rem auto 0 auto;">
+    <!-- PRICING & BOOKING SECTION -->
+    <section class="section-editorial hairline-top">
+      <div class="editorial-container">
+        
+        <div class="editorial-header text-center">
+          <div class="eyebrow-lux">
+            <span class="eyebrow-line"></span>
+            <span>Pases Premium</span>
+          </div>
+          <h2 class="display-section">Reserve Roca Dorada</h2>
+          <p class="editorial-split-desc" style="max-width: 580px; margin: 1rem auto 0 auto;">
             Adquiera el circuito básico de Roca Dorada o complete la experiencia con el ritual tradicional del Hammam turco.
           </p>
         </div>
 
-        <div class="grid-2" style="max-width: 900px; margin: 0 auto;">
+        <div class="editorial-tariff-grid cols-2" style="max-width: 960px; margin-inline: auto;">
           <!-- Option 1: Roca Dorada Básico -->
-          <div class="glass-card" style="padding: 3rem 2.5rem; text-align: center; display: flex; flex-direction: column;">
-            <h3>Roca Dorada Individual</h3>
-            <p style="font-size: 0.85rem; font-weight: 500; text-transform: uppercase; color: var(--primary-gold); margin-top: 0.25rem;">Circuito Subterráneo</p>
-            <div class="price-value">
-              $70.00
-              <span>Precio por Persona</span>
+          <div class="editorial-tariff-card">
+            <div>
+              <span class="tariff-badge">Circuito Subterráneo</span>
+              <h3 class="tariff-name">Roca Dorada Individual</h3>
+              <div class="tariff-price-wrap">
+                <div class="tariff-price">$70.00</div>
+                <div class="tariff-price-note">Precio por Persona</div>
+              </div>
+              <p class="tariff-desc">
+                Incluye acceso al espacio subterráneo exclusivo Roca Dorada, piscina de lodo cenizo, cabina de vapor termal de cristal, pozo de agua helada, micro lluvia, exfoliación de sales minerales y acceso libre a las termas exteriores.
+              </p>
             </div>
-            <p style="flex-grow: 1; font-size: 0.95rem; margin-bottom: 2.5rem;">
-              Incluye acceso al espacio subterráneo exclusivo Roca Dorada, piscina de lodo cenizo, cabina de vapor termal de cristal, pozo de agua helada, micro lluvia, exfoliación de sales minerales y acceso libre a las termas exteriores.
-            </p>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=roca-dorada-individual" target="_blank" class="btn-lux" data-cursor-text="Reservar">Reservar Pase</a>
+            <a href="https://piedradeagua.com.ec/whatsappreservas?service=roca-dorada-individual" target="_blank" class="btn-lux">Reservar Pase</a>
           </div>
 
           <!-- Option 2: Roca Dorada + Hammam -->
-          <div class="glass-card" style="padding: 3rem 2.5rem; text-align: center; display: flex; flex-direction: column; border: 1px solid var(--primary-gold);">
-            <h3>Roca Dorada + Hammam</h3>
-            <p style="font-size: 0.85rem; font-weight: 500; text-transform: uppercase; color: var(--primary-gold); margin-top: 0.25rem;">La Experiencia Completa</p>
-            <div class="price-value">
-              $110.00
-              <span>Precio por Persona</span>
+          <div class="editorial-tariff-card featured">
+            <div>
+              <span class="tariff-badge">La Experiencia Completa</span>
+              <h3 class="tariff-name">Roca Dorada + Hammam</h3>
+              <div class="tariff-price-wrap">
+                <div class="tariff-price">$110.00</div>
+                <div class="tariff-price-note">Precio por Persona</div>
+              </div>
+              <p class="tariff-desc">
+                Incluye todo el circuito Roca Dorada individual MÁS el baño de micro-espuma y exfoliación con guante de crin sobre la losa caliente de piedra. Máxima relajación y renovación de la piel.
+              </p>
             </div>
-            <p style="flex-grow: 1; font-size: 0.95rem; margin-bottom: 2.5rem;">
-              Incluye todo el circuito Roca Dorada individual MÁS el baño de micro-espuma y exfoliación con guante de crin sobre la losa caliente de piedra. Máxima relajación y renovación de la piel.
-            </p>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=roca-dorada-hammam" target="_blank" class="btn-lux" data-cursor-text="Reservar">Reservar Pack</a>
+            <a href="https://piedradeagua.com.ec/whatsappreservas?service=roca-dorada-hammam" target="_blank" class="btn-lux">Reservar Pack</a>
           </div>
         </div>
+
       </div>
     </section>
 
