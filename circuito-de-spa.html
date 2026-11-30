@@ -15,106 +15,6 @@
   
   <!-- Core Design System -->
   <link rel="stylesheet" href="index.css">
-  
-  <style>
-    /* Step Cards styling */
-    .step-timeline {
-      position: relative;
-      max-width: 1000px;
-      margin: 4rem auto;
-      padding: 0 1.5rem;
-    }
-
-    .step-row {
-      display: flex;
-      gap: 3rem;
-      align-items: center;
-      margin-bottom: 6rem;
-    }
-
-    .step-row:nth-child(even) {
-      flex-direction: row-reverse;
-    }
-
-    .step-content {
-      flex: 1;
-    }
-
-    .step-visual {
-      flex: 1;
-      height: 380px;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--shadow-lux);
-      position: relative;
-    }
-
-    .step-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .step-num {
-      font-size: 5rem;
-      font-family: var(--font-serif);
-      color: rgba(var(--primary-gold-rgb), 0.15);
-      line-height: 1;
-      margin-bottom: -1rem;
-    }
-
-    .price-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      margin-top: 3rem;
-    }
-
-    .price-card {
-      padding: 2.5rem 2rem;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      text-align: center;
-    }
-
-    .price-card h3 {
-      font-size: 1.45rem;
-      margin-bottom: 0.5rem;
-      font-family: var(--font-sans);
-      font-weight: 600;
-    }
-
-    .price-value {
-      font-size: 2.5rem;
-      font-family: var(--font-serif);
-      color: var(--primary-gold);
-      margin: 1.5rem 0;
-    }
-
-    .price-value span {
-      font-size: 0.9rem;
-      font-family: var(--font-sans);
-      color: var(--text-muted);
-      font-weight: 300;
-      display: block;
-    }
-
-    @media (max-width: 992px) {
-      .price-grid {
-        grid-template-columns: 1fr;
-      }
-      .step-row, .step-row:nth-child(even) {
-        flex-direction: column;
-        gap: 2rem;
-        margin-bottom: 4rem;
-      }
-      .step-visual {
-        width: 100%;
-        height: 280px;
-      }
-    }
-  </style>
 </head>
 <body>
 
@@ -135,8 +35,8 @@
       
       <!-- Experiences Dropdown -->
       <div class="nav-dropdown">
-        <a href="#" class="nav-item active flex-center" style="gap: 0.25rem;">
-          Experiencias <i class="ph-bold ph-caret-down" style="font-size: 0.75rem;"></i>
+        <a href="#" class="nav-item active flex-center">
+          Experiencias <i class="ph-bold ph-caret-down"></i>
         </a>
         <div class="nav-dropdown-content">
           <a href="circuito-de-spa.html">Circuito de Spa</a>
@@ -174,170 +74,198 @@
   </header>
 
   <!-- MAIN LAYOUT -->
-  <main style="padding-top: 120px;">
+  <main>
     
-    <!-- HERO SECTION -->
-    <section class="section-lux" style="padding-bottom: 2rem;">
-      <div class="container-lux text-center">
-        <span class="accent-title">El Club Termal & Spa Exterior</span>
-        <h1>Circuito de Spa</h1>
-        <p style="max-width: 700px; margin: 1.5rem auto 0 auto;">
+    <!-- EDITORIAL HERO SECTION -->
+    <section class="editorial-page-hero">
+      <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_14_SPA-BIE1-P-400x533.webp" alt="Circuito de Spa Piedra de Agua" class="hero-page-bg">
+      <div class="hero-page-overlay"></div>
+      
+      <div class="editorial-container hero-page-content">
+        <div class="eyebrow-lux">
+          <span class="eyebrow-line"></span>
+          <span>El Club Termal & Spa Exterior</span>
+        </div>
+        <h1 class="display-hero">Circuito de Spa</h1>
+        <p class="hero-subtitle">
           Una experiencia de relajación única donde su piel y su cuerpo se beneficiarán de las propiedades minerales de nuestras aguas termales y lodos de origen volcánico.
         </p>
-      </div>
-    </section>
-
-    <!-- STEP TIMELINE SHOWCASE -->
-    <section class="section-lux" style="padding-top: 2rem;">
-      <div class="container-lux">
-        <div class="step-timeline">
-          
-          <!-- Step 1 -->
-          <div class="step-row">
-            <div class="step-content">
-              <span class="step-num">01</span>
-              <h2 style="margin-bottom: 1rem;">Piscina Termal Interior</h2>
-              <p>
-                Iniciamos el circuito sumergiéndonos en nuestra piscina termal techada. Acondicionada a una temperatura ideal, prepara sus poros para abrirse, activa la circulación cardiovascular y permite absorber los primeros minerales volcánicos esenciales como silicio y azufre.
-              </p>
-            </div>
-            <div class="step-visual">
-              <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_14_SPA-BIE1-P-400x533.webp" alt="Piscina Termal Interior">
-            </div>
-          </div>
-
-          <!-- Step 2 -->
-          <div class="step-row">
-            <div class="step-content">
-              <span class="step-num">02</span>
-              <h2 style="margin-bottom: 1rem;">Lodos Volcánicos Activos</h2>
-              <p>
-                Aplicación corporal de nuestros dos lodos termales icónicos extraídos de minas subterráneas propias:
-              </p>
-              <ul style="margin-top: 1rem; list-style: none; padding-left: 0;">
-                <li style="margin-bottom: 0.5rem; font-weight: 400;"><i class="ph-bold ph-check" style="color: var(--clay-red); margin-right: 0.5rem;"></i><strong style="color: var(--clay-red);">Lodo Rojo:</strong> Limpia profundamente, exfolia células muertas y afirma el tejido.</li>
-                <li style="margin-bottom: 0.5rem; font-weight: 400;"><i class="ph-bold ph-check" style="color: var(--mineral-blue); margin-right: 0.5rem;"></i><strong style="color: var(--mineral-blue);">Lodo Azul:</strong> Hidrata, humecta intensamente y rejuvenece la barrera celular de la piel.</li>
-              </ul>
-            </div>
-            <div class="step-visual">
-              <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_12_SPA-ARM2-P-400x533.webp" alt="Lodoterapia Rojo y Azul">
-            </div>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="step-row">
-            <div class="step-content">
-              <span class="step-num">03</span>
-              <h2 style="margin-bottom: 1rem;">Baños de Cajón</h2>
-              <p>
-                Terapia tradicional andina donde el cuerpo se expone a vapor termal caliente dentro de una cabina de madera, manteniendo la cabeza afuera en aire fresco. Ideal para desintoxicar el organismo, combatir problemas respiratorios y ayudar a acelerar el metabolismo.
-              </p>
-            </div>
-            <div class="step-visual">
-              <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_13_SPA-P-400x533.webp" alt="Baños de Cajón">
-            </div>
-          </div>
-
-          <!-- Step 4 -->
-          <div class="step-row">
-            <div class="step-content">
-              <span class="step-num">04</span>
-              <h2 style="margin-bottom: 1rem;">Cabina de Vapor Termal</h2>
-              <p>
-                Cámara de cristal de vapor de origen volcánico enriquecido, seguida de una inmersión en nuestro pozo de agua fría. Esta terapia de choque térmico tonifica los tejidos, fortalece el sistema inmunológico y proporciona una descarga vigorizante de energía.
-              </p>
-            </div>
-            <div class="step-visual">
-              <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_11_SPA-DES2-P-400x533.webp" alt="Vapor Termal & Pozo Frío">
-            </div>
-          </div>
-
-          <!-- Step 5 -->
-          <div class="step-row">
-            <div class="step-content">
-              <span class="step-num">05</span>
-              <h2 style="margin-bottom: 1rem;">Terapia de Micro Lluvia</h2>
-              <p>
-                Ducha de fina aspersión mineral fría que recrea la sensación de una bruma de lluvia de bosque nublado. Calma el sistema nervioso, cierra los poros dilatados por el vapor y fija los minerales absorbidos en la piel.
-              </p>
-            </div>
-            <div class="step-visual">
-              <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_15_SPA-DES1-P-400x533.webp" alt="Micro Lluvia Aspersión">
-            </div>
-          </div>
-
-          <!-- Step 6 -->
-          <div id="exterior" class="step-row">
-            <div class="step-content">
-              <span class="step-num">06</span>
-              <h2 style="margin-bottom: 1rem;">Piscinas Exteriores & Termas</h2>
-              <p>
-                Termine el recorrido a cielo abierto en nuestras piscinas termales exteriores, termas de contraste (caliente/frío) y baños de vapor de eucalipto. Un espacio rodeado de jardines andinos para relajarse libremente a su propio ritmo.
-              </p>
-            </div>
-            <div class="step-visual">
-              <img src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_48_Banner-0-Panoramica-Tablet-992x920-HomePage.jpg" alt="Piscinas Exteriores">
-            </div>
-          </div>
-
+        <div class="hero-specs-strip">
+          <span>Recorrido: <strong>6 Estaciones Termales</strong></span>
+          <span>Duración: <strong>Libre / A su propio ritmo</strong></span>
+          <span>Tarifa desde: <strong>$50.00</strong></span>
         </div>
       </div>
     </section>
 
-    <!-- PRICING & BOOKING CARDS -->
-    <section class="section-lux" style="background: rgba(var(--bg-base-rgb), 0.35);">
-      <div class="container-lux">
-        <div class="text-center">
-          <span class="accent-title">Pases y Paquetes</span>
-          <h2>Tarifas del Circuito de Spa</h2>
-          <p style="max-width: 550px; margin: 1rem auto 0 auto;">
+    <!-- STEP SHOWCASE (EDITORIAL SPLIT ROWS) -->
+    <section class="section-editorial">
+      <div class="editorial-container">
+        
+        <div class="editorial-header text-center">
+          <div class="eyebrow-lux">
+            <span class="eyebrow-line"></span>
+            <span>El Ritual Termal</span>
+          </div>
+          <h2 class="display-section">Las Seis Estaciones de Bienestar</h2>
+        </div>
+
+        <!-- Step 1 -->
+        <article class="editorial-split-row">
+          <div>
+            <span class="editorial-step-num">01</span>
+            <h2 class="display-section">Piscina Termal Interior</h2>
+            <p class="editorial-split-desc">
+              Iniciamos el circuito sumergiéndonos en nuestra piscina termal techada. Acondicionada a una temperatura ideal, prepara sus poros para abrirse, activa la circulación cardiovascular y permite absorber los primeros minerales volcánicos esenciales como silicio y azufre.
+            </p>
+          </div>
+          <div class="img-frame-editorial">
+            <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_14_SPA-BIE1-P-400x533.webp" alt="Piscina Termal Interior" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="editorial-split-row reverse-desktop">
+          <div>
+            <span class="editorial-step-num">02</span>
+            <h2 class="display-section">Lodos Volcánicos Activos</h2>
+            <p class="editorial-split-desc">
+              Aplicación corporal de nuestros dos lodos termales icónicos extraídos de minas subterráneas propias:
+            </p>
+            <ul class="tariff-inclusions">
+              <li><strong>Lodo Rojo:</strong> Limpia profundamente, exfolia células muertas y afirma el tejido.</li>
+              <li><strong>Lodo Azul:</strong> Hidrata, humecta intensamente y rejuvenece la barrera celular de la piel.</li>
+            </ul>
+          </div>
+          <div class="img-frame-editorial">
+            <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_12_SPA-ARM2-P-400x533.webp" alt="Lodoterapia Rojo y Azul" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Step 3 -->
+        <article class="editorial-split-row">
+          <div>
+            <span class="editorial-step-num">03</span>
+            <h2 class="display-section">Baños de Cajón</h2>
+            <p class="editorial-split-desc">
+              Terapia tradicional andina donde el cuerpo se expone a vapor termal caliente dentro de una cabina de madera, manteniendo la cabeza afuera en aire fresco. Ideal para desintoxicar el organismo, combatir problemas respiratorios y ayudar a acelerar el metabolismo.
+            </p>
+          </div>
+          <div class="img-frame-editorial">
+            <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_13_SPA-P-400x533.webp" alt="Baños de Cajón" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Step 4 -->
+        <article class="editorial-split-row reverse-desktop">
+          <div>
+            <span class="editorial-step-num">04</span>
+            <h2 class="display-section">Cabina de Vapor Termal</h2>
+            <p class="editorial-split-desc">
+              Cámara de cristal de vapor de origen volcánico enriquecido, seguida de una inmersión en nuestro pozo de agua fría. Esta terapia de choque térmico tonifica los tejidos, fortalece el sistema inmunológico y proporciona una descarga vigorizante de energía.
+            </p>
+          </div>
+          <div class="img-frame-editorial">
+            <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_11_SPA-DES2-P-400x533.webp" alt="Vapor Termal & Pozo Frío" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Step 5 -->
+        <article class="editorial-split-row">
+          <div>
+            <span class="editorial-step-num">05</span>
+            <h2 class="display-section">Terapia de Micro Lluvia</h2>
+            <p class="editorial-split-desc">
+              Ducha de fina aspersión mineral fría que recrea la sensación de una bruma de lluvia de bosque nublado. Calma el sistema nervioso, cierra los poros dilatados por el vapor y fija los minerales absorbidos en la piel.
+            </p>
+          </div>
+          <div class="img-frame-editorial">
+            <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_15_SPA-DES1-P-400x533.webp" alt="Micro Lluvia Aspersión" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Step 6 -->
+        <article id="exterior" class="editorial-split-row reverse-desktop">
+          <div>
+            <span class="editorial-step-num">06</span>
+            <h2 class="display-section">Piscinas Exteriores & Termas</h2>
+            <p class="editorial-split-desc">
+              Termine el recorrido a cielo abierto en nuestras piscinas termales exteriores, termas de contraste (caliente/frío) y baños de vapor de eucalipto. Un espacio rodeado de jardines andinos para relajarse libremente a su propio ritmo.
+            </p>
+          </div>
+          <div class="img-frame-editorial">
+            <img src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_48_Banner-0-Panoramica-Tablet-992x920-HomePage.jpg" alt="Piscinas Exteriores" loading="lazy">
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PRICING & BOOKING SECTION -->
+    <section class="section-editorial hairline-top">
+      <div class="editorial-container">
+        
+        <div class="editorial-header text-center">
+          <div class="eyebrow-lux">
+            <span class="eyebrow-line"></span>
+            <span>Pases y Paquetes</span>
+          </div>
+          <h2 class="display-section">Tarifas del Circuito de Spa</h2>
+          <p class="editorial-split-desc" style="max-width: 580px; margin: 1rem auto 0 auto;">
             Reserve el pase al circuito básico individual o eleve su experiencia con nuestros packs combinados de bienestar y masajes.
           </p>
         </div>
 
-        <div class="price-grid">
+        <div class="editorial-tariff-grid cols-3">
           <!-- Card 1: Básico -->
-          <div class="glass-card price-card">
-            <h3>Circuito de Spa</h3>
-            <p style="font-size: 0.85rem; font-weight: 500; text-transform: uppercase; color: var(--primary-gold);">Pase Básico Individual</p>
-            <div class="price-value">
-              $50.00
-              <span>Precio por Persona</span>
+          <div class="editorial-tariff-card">
+            <div>
+              <span class="tariff-badge">Pase Básico Individual</span>
+              <h3 class="tariff-name">Circuito de Spa</h3>
+              <div class="tariff-price-wrap">
+                <div class="tariff-price">$50.00</div>
+                <div class="tariff-price-note">Precio por Persona</div>
+              </div>
+              <p class="tariff-desc">
+                Incluye las 6 estaciones del circuito (piscina interna, lodoterapia roja y azul, baño de cajón, vapor de cristal, micro lluvia y acceso libre a termas exteriores).
+              </p>
             </div>
-            <p style="flex-grow: 1; font-size: 0.9rem; margin-bottom: 2rem;">
-              Incluye las 6 estaciones del circuito (piscina interna, lodoterapia roja y azul, baño de cajón, vapor de cristal, micro lluvia y acceso libre a termas exteriores).
-            </p>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=circuito-spa-basico" target="_blank" class="btn-lux" data-cursor-text="Reservar">Reservar Pase</a>
+            <a href="https://piedradeagua.com.ec/whatsappreservas?service=circuito-spa-basico" target="_blank" class="btn-lux">Reservar Pase</a>
           </div>
 
           <!-- Card 2: Pack Bienestar -->
-          <div class="glass-card price-card" style="border: 1px solid var(--primary-gold);">
-            <h3>Pack Bienestar</h3>
-            <p style="font-size: 0.85rem; font-weight: 500; text-transform: uppercase; color: var(--primary-gold);">Circuito + Masaje Especial</p>
-            <div class="price-value">
-              $85.00 / $160.00
-              <span>1 Persona / 2 Personas</span>
+          <div class="editorial-tariff-card featured">
+            <div>
+              <span class="tariff-badge">Circuito + Masaje Especial</span>
+              <h3 class="tariff-name">Pack Bienestar</h3>
+              <div class="tariff-price-wrap">
+                <div class="tariff-price">$85.00 / $160.00</div>
+                <div class="tariff-price-note">1 Persona / 2 Personas</div>
+              </div>
+              <p class="tariff-desc">
+                El circuito de spa termal completo de 6 estaciones combinado con un masaje de relajación de 25 minutos para lograr una soltura muscular profunda.
+              </p>
             </div>
-            <p style="flex-grow: 1; font-size: 0.9rem; margin-bottom: 2rem;">
-              El circuito de spa termal completo de 6 estaciones combinado con un masaje de relajación de 25 minutos para lograr una soltura muscular profunda.
-            </p>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=pack-bienestar" target="_blank" class="btn-lux" data-cursor-text="Reservar">Reservar Pack</a>
+            <a href="https://piedradeagua.com.ec/whatsappreservas?service=pack-bienestar" target="_blank" class="btn-lux">Reservar Pack</a>
           </div>
 
           <!-- Card 3: Pack Armonía -->
-          <div class="glass-card price-card">
-            <h3>Pack Armonía</h3>
-            <p style="font-size: 0.85rem; font-weight: 500; text-transform: uppercase; color: var(--primary-gold);">Circuito + Masaje Premium</p>
-            <div class="price-value">
-              $130.00 / $250.00
-              <span>1 Persona / 2 Personas</span>
+          <div class="editorial-tariff-card">
+            <div>
+              <span class="tariff-badge">Circuito + Masaje Premium</span>
+              <h3 class="tariff-name">Pack Armonía</h3>
+              <div class="tariff-price-wrap">
+                <div class="tariff-price">$130.00 / $250.00</div>
+                <div class="tariff-price-note">1 Persona / 2 Personas</div>
+              </div>
+              <p class="tariff-desc">
+                Circuito completo de spa de 6 estaciones potenciado con un masaje premium de relajación profunda de 50 minutos con aceites y mascarilla facial termal de arcilla.
+              </p>
             </div>
-            <p style="flex-grow: 1; font-size: 0.9rem; margin-bottom: 2rem;">
-              Circuito completo de spa de 6 estaciones potenciado con un masaje premium de relajación profunda de 50 minutos con aceites y mascarilla facial termal de arcilla.
-            </p>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=pack-armonia" target="_blank" class="btn-lux" data-cursor-text="Reservar">Reservar Pack</a>
+            <a href="https://piedradeagua.com.ec/whatsappreservas?service=pack-armonia" target="_blank" class="btn-lux">Reservar Pack</a>
           </div>
         </div>
+
       </div>
     </section>
 

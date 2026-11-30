@@ -18,13 +18,14 @@
   <link rel="stylesheet" href="index.css">
   
   <style>
-    /* Hero Section Specifics */
+    /* Hero Section Specifics (Editorial Full-Bleed - Casa Angelina) */
     .hero-home {
-      min-height: 100vh;
+      min-height: 100svh;
       position: relative;
       display: flex;
-      align-items: center;
-      padding-top: 120px;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0;
       overflow: hidden;
     }
 
@@ -36,8 +37,8 @@
       height: 100%;
       object-fit: cover;
       z-index: 1;
-      filter: brightness(0.55) saturate(1.1);
-      transition: transform 12s cubic-bezier(0.16, 1, 0.3, 1);
+      filter: brightness(0.65) saturate(1.05);
+      transition: transform 14s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .hero-home:hover .hero-bg-image {
@@ -45,9 +46,10 @@
     }
 
     [data-theme="light"] .hero-bg-image {
-      filter: brightness(0.6) saturate(1.15);
+      filter: brightness(0.68) saturate(1.08);
     }
 
+    /* Velo fotográfico plano (CERO degradados) */
     .hero-overlay {
       position: absolute;
       top: 0;
@@ -55,184 +57,129 @@
       width: 100%;
       height: 100%;
       z-index: 2;
-      background: linear-gradient(
-        180deg,
-        rgba(10, 9, 8, 0.35) 0%,
-        rgba(10, 9, 8, 0.15) 40%,
-        rgba(10, 9, 8, 0.55) 100%
-      );
+      background-color: rgba(10, 9, 8, 0.42);
       pointer-events: none;
     }
 
     [data-theme="light"] .hero-overlay {
-      background: linear-gradient(
-        180deg,
-        rgba(246, 242, 236, 0.25) 0%,
-        rgba(246, 242, 236, 0.05) 40%,
-        rgba(246, 242, 236, 0.45) 100%
-      );
+      background-color: rgba(10, 9, 8, 0.42);
     }
 
     .hero-content-wrap {
-      max-width: 800px;
+      max-width: 720px;
       z-index: 10;
-    }
-
-    .hero-home .hero-content-wrap {
-      color: #fff;
+      position: relative;
     }
 
     .hero-home .hero-content-wrap h1 {
-      color: #fff;
-      text-shadow: 0 2px 30px rgba(0,0,0,0.3);
+      color: #f6f2ec;
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-size: clamp(3.4rem, 6.4vw, 6.6rem);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+      max-width: 14ch;
+      margin: 0.85rem 0 1.5rem 0;
     }
 
     .hero-home .hero-content-wrap p {
-      color: rgba(255,255,255,0.85);
+      color: rgba(246, 242, 236, 0.88);
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      font-weight: 300;
+      line-height: 1.78;
+      max-width: 52ch;
+      margin-bottom: 2.5rem;
     }
 
-    .hero-home .hero-content-wrap .accent-title {
-      color: var(--primary-gold);
-      text-shadow: 0 1px 10px rgba(0,0,0,0.4);
+    .hero-home .hero-content-wrap .eyebrow-lux {
+      color: #f6f2ec;
+      letter-spacing: 0.28em;
+      font-size: var(--fs-eyebrow);
+      text-transform: uppercase;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
     }
 
-    /* Stats Section with Background */
-    .stats-section {
-      position: relative;
-      overflow: hidden;
+    .hero-home .hero-content-wrap .eyebrow-line {
+      width: 32px;
+      height: 1px;
+      background-color: var(--primary-gold);
+      display: inline-block;
+      flex-shrink: 0;
     }
 
-    .stats-bg-image {
+    /* CTAs transparentes sobre fotografía con hover sólido dorado */
+    .hero-home .btn-lux {
+      border-radius: 0;
+      border: 1px solid rgba(246, 242, 236, 0.55);
+      background-color: transparent;
+      color: #f6f2ec;
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.45s ease, border-color 0.45s ease;
+    }
+
+    .hero-home .btn-lux:hover {
+      background-color: var(--primary-gold);
+      border-color: var(--primary-gold);
+      color: #0c0a09;
+    }
+
+    .hero-home .btn-lux-secondary {
+      border-color: rgba(246, 242, 236, 0.35);
+      background-color: transparent;
+      color: #f6f2ec;
+    }
+
+    .hero-home .btn-lux-secondary:hover {
+      background-color: var(--primary-gold);
+      border-color: var(--primary-gold);
+      color: #0c0a09;
+    }
+
+    /* Indicador vertical de scroll minimalista (Casa Angelina) */
+    .hero-scroll-indicator {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-      filter: brightness(0.3) saturate(0.9);
-    }
-
-    [data-theme="light"] .stats-bg-image {
-      filter: brightness(0.35) saturate(1.0);
-    }
-
-    .stats-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      background: linear-gradient(
-        180deg,
-        rgba(10, 9, 8, 0.5) 0%,
-        rgba(10, 9, 8, 0.35) 50%,
-        rgba(10, 9, 8, 0.6) 100%
-      );
-      pointer-events: none;
-    }
-
-    [data-theme="light"] .stats-overlay {
-      background: linear-gradient(
-        180deg,
-        rgba(246, 242, 236, 0.35) 0%,
-        rgba(246, 242, 236, 0.2) 50%,
-        rgba(246, 242, 236, 0.4) 100%
-      );
-    }
-
-    .stats-section .container-lux {
-      position: relative;
-      z-index: 2;
-    }
-
-    .stats-section .glass-card {
-      background: rgba(10, 9, 8, 0.55);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .stats-section .glass-card h3,
-    .stats-section .glass-card p {
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .stats-section .glass-card p {
-      color: rgba(255, 255, 255, 0.7);
-    }
-
-    [data-theme="light"] .stats-section .glass-card {
-      background: rgba(255, 255, 255, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-    }
-
-    [data-theme="light"] .stats-section .glass-card h3 {
-      color: var(--text-main);
-    }
-
-    [data-theme="light"] .stats-section .glass-card p {
-      color: var(--text-muted);
-    }
-
-    /* Circuito Teasers */
-    .circuit-card {
-      position: relative;
-      height: 480px;
+      right: clamp(2rem, 5vw, 4rem);
+      bottom: clamp(3rem, 6vh, 5rem);
+      z-index: 10;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      padding: 2rem;
-      border-radius: 20px;
-      overflow: hidden;
-      cursor: pointer;
-      background: transparent;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
+      align-items: center;
+      gap: 0.75rem;
     }
 
-    .circuit-card .card-bg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: -1;
-      transition: var(--transition-smooth);
-      filter: saturate(0.85) brightness(0.6);
+    .hero-scroll-line {
+      width: 1px;
+      height: 56px;
+      background-color: rgba(246, 242, 236, 0.5);
+      transform-origin: top;
+      animation: heroScrollPulse 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
     }
 
-    .circuit-card:hover .card-bg {
-      transform: scale(1.08);
-      filter: saturate(1.1) brightness(0.7);
+    @keyframes heroScrollPulse {
+      0% {
+        transform: scaleY(0);
+        transform-origin: top;
+        opacity: 0.3;
+      }
+      50% {
+        transform: scaleY(1);
+        transform-origin: top;
+        opacity: 1;
+      }
+      50.1% {
+        transform-origin: bottom;
+      }
+      100% {
+        transform: scaleY(0);
+        transform-origin: bottom;
+        opacity: 0.3;
+      }
     }
 
-    .circuit-card::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 60%;
-      background: linear-gradient(to top, rgba(10,9,8,0.9) 0%, transparent 100%);
-      z-index: -1;
-    }
-
-    .circuit-card h3 {
-      font-size: 1.85rem;
-      margin-bottom: 0.5rem;
-      color: #fff;
-    }
-    
-    .circuit-card p {
-      font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.75);
-      margin-bottom: 1.5rem;
-    }
-
-    /* Special features icons list */
+    /* Teaser & Scroller Elements (Cero Degradados) */
     .feature-tags {
       display: flex;
       flex-wrap: wrap;
@@ -240,29 +187,11 @@
       margin-bottom: 1.5rem;
     }
 
-    .feature-tag {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.35rem 0.75rem;
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 30px;
-      color: #fff;
-      backdrop-filter: blur(5px);
-      transition: var(--transition-fast);
-    }
-
-    [data-theme="light"] .feature-tag {
-      background: rgba(0, 0, 0, 0.06);
-      color: var(--text-main);
-    }
-
-    /* Floating Image Block */
     .split-image-panel {
       position: relative;
-      border-radius: 24px;
+      border-radius: 0;
       overflow: hidden;
-      box-shadow: var(--shadow-lux);
+      box-shadow: none;
     }
 
     .split-image-panel img {
@@ -270,58 +199,11 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .split-image-panel::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 24px;
-      pointer-events: none;
-    }
-
-    /* Product Horizontal Scroller */
-    .scroller-wrapper {
-      position: relative;
-      overflow-x: auto;
-      display: flex;
-      gap: 2rem;
-      padding: 1.5rem 0;
-      scroll-snap-type: x mandatory;
-    }
-
-    .scroller-wrapper::-webkit-scrollbar {
-      height: 6px;
-    }
-
-    .scroller-wrapper::-webkit-scrollbar-thumb {
-      background: var(--border-glass-simple);
-      border-radius: 10px;
-    }
-
-    .product-scroller-card {
-      min-width: 320px;
-      flex: 0 0 320px;
-      scroll-snap-align: start;
-    }
-
-    /* Section highlight block */
-    .banner-cta-block {
-      background: linear-gradient(135deg, rgba(var(--primary-gold-rgb), 0.08) 0%, rgba(var(--mineral-blue-rgb), 0.05) 100%);
-      border-radius: 32px;
-      padding: 4rem;
-      border: 1px solid var(--border-glass-simple);
-      margin-top: 4rem;
-    }
-
-    @media(max-width:768px) {
-      .banner-cta-block {
-        padding: 2rem;
-      }
+    .split-image-panel:hover img {
+      transform: scale(1.04);
     }
   </style>
 </head>
@@ -344,8 +226,8 @@
       
       <!-- Experiences Dropdown -->
       <div class="nav-dropdown">
-        <a href="#" class="nav-item flex-center" style="gap: 0.25rem;">
-          Experiencias <i class="ph-bold ph-caret-down" style="font-size: 0.75rem;"></i>
+        <a href="#" class="nav-item flex-center nav-dropdown-trigger">
+          Experiencias <i class="ph-bold ph-caret-down nav-dropdown-caret"></i>
         </a>
         <div class="nav-dropdown-content">
           <a href="circuito-de-spa.html">Circuito de Spa</a>
@@ -385,43 +267,49 @@
   <!-- MAIN LAYOUT -->
   <main>
     
-    <!-- HERO SECTION -->
-    <section class="hero-home section-lux">
+    <!-- HERO SECTION (Editorial Full-Bleed - Casa Angelina) -->
+    <section class="hero-home">
       <img class="hero-bg-image" src="https://assets.cdn.filesafe.space/vKgJmIGrNvX9v3gNSYZc/media/6a20f5e3da24932f12014c9a.webp" alt="Piedra de Agua Spa Termal Hero" loading="eager" fetchpriority="high">
       <div class="hero-overlay"></div>
-      <div class="container-lux" style="position: relative; z-index: 5;">
-        <div class="hero-content-wrap glass-card" style="padding: 3.5rem; max-width: 680px; background: rgba(10, 9, 8, 0.22); backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);">
-          <span class="accent-title">Piedra de Agua Fuente Termal & Spa</span>
+      
+      <div class="editorial-container hero-editorial-wrap">
+        <div class="hero-content-wrap">
+          <span class="eyebrow-lux"><span class="eyebrow-line"></span>PIEDRA DE AGUA FUENTE TERMAL & SPA</span>
           <h1>Relájese, respire y renueve su energía</h1>
-          <p style="margin: 1.5rem 0 2.5rem 0;">
+          <p>
             El único Spa Termal en Cuenca desarrollado sobre una vertiente de agua caliente e impresionantes cuevas subterráneas de origen volcánico. Un regalo para el cuerpo y los sentidos.
           </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 1.25rem;">
-            <a href="tienda.html" class="btn-lux" data-cursor-text="Ver Tienda" style="border-color: var(--primary-gold); color: #fff;">Reservar Cita</a>
-            <a href="#experiencias" class="btn-lux btn-lux-secondary" data-cursor-text="Explorar" style="border-color: rgba(255,255,255,0.25); color: #fff;">Ver Circuitos</a>
+          <div class="hero-actions-group">
+            <a href="tienda.html" class="btn-lux" data-cursor-text="Ver Tienda">Reservar Cita</a>
+            <a href="#experiencias" class="btn-lux btn-lux-secondary" data-cursor-text="Explorar">Ver Circuitos</a>
           </div>
         </div>
       </div>
+
+      <!-- Minimalist vertical scroll indicator (Casa Angelina) -->
+      <div class="hero-scroll-indicator" aria-hidden="true">
+        <div class="hero-scroll-line"></div>
+      </div>
     </section>
 
-    <!-- STATS / UNIQUE VALUES -->
-    <section class="section-lux" style="padding-top: 2rem; padding-bottom: 2rem;">
-      <div class="container-lux">
-        <div class="grid-3" style="text-align: center;">
-          <div class="glass-card" style="padding: 2.5rem 1.5rem;">
-            <i class="ph-bold ph-thermometer" style="font-size: 2.5rem; color: var(--clay-red); margin-bottom: 1rem;"></i>
-            <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; font-family: var(--font-sans); font-weight: 500;">Vertiente Volcánica</h3>
-            <p>Aguas termales ricas en minerales a temperaturas ideales para la salud y relajación corporal.</p>
+    <!-- STATS / 3 PILARES EDITORIALES (Casa Angelina) -->
+    <section class="section-editorial hairline-top hairline-bottom">
+      <div class="editorial-container">
+        <div class="pillars-editorial-grid">
+          <div class="pillar-col">
+            <span class="pillar-number">01</span>
+            <h3 class="pillar-title">Vertiente Termal Volcánica</h3>
+            <p class="pillar-text">Aguas termales ricas en minerales a temperaturas ideales para la salud y relajación corporal.</p>
           </div>
-          <div class="glass-card" style="padding: 2.5rem 1.5rem;">
-            <i class="ph-bold ph-sparkles" style="font-size: 2.5rem; color: var(--primary-gold); margin-bottom: 1rem;"></i>
-            <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; font-family: var(--font-sans); font-weight: 500;">Lodoterapia Activa</h3>
-            <p>Tratamientos purificantes a base de lodo rojo, azul y cenizo de origen natural volcánico.</p>
+          <div class="pillar-col">
+            <span class="pillar-number">02</span>
+            <h3 class="pillar-title">Lodoterapia Mineral</h3>
+            <p class="pillar-text">Tratamientos purificantes a base de lodo rojo, azul y cenizo de origen natural volcánico.</p>
           </div>
-          <div class="glass-card" style="padding: 2.5rem 1.5rem;">
-            <i class="ph-bold ph-mountains" style="font-size: 2.5rem; color: var(--mineral-blue); margin-bottom: 1rem;"></i>
-            <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; font-family: var(--font-sans); font-weight: 500;">Cuevas Subterráneas</h3>
-            <p>Terapias místicas realizadas en cámaras de piedra y roca talladas bajo tierra en un clima mágico.</p>
+          <div class="pillar-col">
+            <span class="pillar-number">03</span>
+            <h3 class="pillar-title">Cuevas Subterráneas</h3>
+            <p class="pillar-text">Terapias místicas realizadas en cámaras de piedra y roca talladas bajo tierra en un clima mágico.</p>
           </div>
         </div>
       </div>
@@ -462,7 +350,9 @@
             <span class="feature-tag">Baños de Cajón</span>
             <span class="feature-tag">Vapor</span>
           </div>
-          <a href="circuito-de-spa.html" class="btn-lux" style="padding: 0.75rem 1.5rem; font-size: 0.75rem;">Ver Circuito</a>
+          <div>
+            <a href="circuito-de-spa.html" class="btn-editorial-link">Ver Circuito <i class="ph-bold ph-arrow-right"></i></a>
+          </div>
         </div>
 
         <div class="place-content-block" data-index="2">
@@ -477,7 +367,9 @@
             <span class="feature-tag">Micro Lluvia</span>
             <span class="feature-tag">Sales Minerales</span>
           </div>
-          <a href="roca-dorada.html" class="btn-lux" style="padding: 0.75rem 1.5rem; font-size: 0.75rem;">Ver Circuito</a>
+          <div>
+            <a href="roca-dorada.html" class="btn-editorial-link">Ver Circuito <i class="ph-bold ph-arrow-right"></i></a>
+          </div>
         </div>
 
         <div class="place-content-block" data-index="3">
@@ -492,7 +384,9 @@
             <span class="feature-tag">Sales & Café</span>
             <span class="feature-tag">Mudpacks</span>
           </div>
-          <a href="tour-termal-subterraneo.html" class="btn-lux" style="padding: 0.75rem 1.5rem; font-size: 0.75rem;">Ver Circuito</a>
+          <div>
+            <a href="tour-termal-subterraneo.html" class="btn-editorial-link">Ver Circuito <i class="ph-bold ph-arrow-right"></i></a>
+          </div>
         </div>
 
         <div class="place-content-block" data-index="4">
@@ -506,151 +400,167 @@
             <span class="feature-tag">Termas Contraste</span>
             <span class="feature-tag">Vapor Eucalipto</span>
           </div>
-          <a href="circuito-de-spa.html#exterior" class="btn-lux" style="padding: 0.75rem 1.5rem; font-size: 0.75rem;">Ver Circuito</a>
+          <div>
+            <a href="circuito-de-spa.html#exterior" class="btn-editorial-link">Ver Circuito <i class="ph-bold ph-arrow-right"></i></a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- HERITAGE & WORLD AWARDS -->
-    <section class="section-lux" style="background: rgba(var(--bg-base-rgb), 0.3);">
-      <div class="container-lux grid-2">
-        <div class="split-image-panel" style="height: 550px;">
-          <img src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg" alt="Thermal Spa Experience">
-        </div>
+    <!-- HERITAGE & WORLD AWARDS (Composición Editorial Asimétrica - Casa Angelina) -->
+    <section class="heritage-awards-section">
+      <img class="heritage-bg-img" src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg" alt="Thermal Spa Experience">
+      <div class="heritage-overlay"></div>
+      
+      <div class="editorial-container heritage-content">
+        <span class="eyebrow-lux"><span class="eyebrow-line"></span>NUESTRO ORIGEN</span>
+        <h2>Spa del Año en Norte y Sudamérica</h2>
+        <p>
+          Ganadores del prestigioso premio <strong>World Spa & Wellness Awards</strong>, reconocidos mundialmente por nuestro aprovechamiento sostenible y de lujo de aguas volcánicas subterráneas.
+        </p>
+        <p>
+          Piedra de Agua ofrece una fusión única entre la sabiduría ancestral andina de relajación y los estándares internacionales de hospitalidad termal y bienestar de primer nivel.
+        </p>
         <div>
-          <span class="accent-title">Nuestro Origen</span>
-          <h2>Spa del Año en Norte y Sudamérica</h2>
-          <p style="margin: 1.5rem 0;">
-            Ganadores del prestigioso premio <strong>World Spa & Wellness Awards</strong>, reconocidos mundialmente por nuestro aprovechamiento sostenible y de lujo de aguas volcánicas subterráneas.
-          </p>
-          <p style="margin-bottom: 2.5rem;">
-            Piedra de Agua ofrece una fusión única entre la sabiduría ancestral andina de relajación y los estándares internacionales de hospitalidad termal y bienestar de primer nivel.
-          </p>
-          <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
-            <img src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_5_WSW-Awards.png" alt="World Spa Awards Medal" style="height: 100px; width: auto; object-fit: contain;">
-            <img src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_6_winner-badge-2.png" alt="Winner Badge" style="height: 100px; width: auto; object-fit: contain;">
-            <img src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_7_TA2014.png" alt="TripAdvisor Award" style="height: 60px; width: auto; object-fit: contain;">
-          </div>
-          <div style="margin-top: 2.5rem;">
-            <a href="sobre-nosotros.html" class="btn-lux" data-cursor-text="Nosotros">Nuestra Historia</a>
-          </div>
+          <a href="sobre-nosotros.html" class="btn-lux" data-cursor-text="Nosotros">Nuestra Historia</a>
+        </div>
+        
+        <div class="awards-strip">
+          <img class="award-badge-img" src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_5_WSW-Awards.png" alt="World Spa Awards Medal">
+          <img class="award-badge-img" src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_6_winner-badge-2.png" alt="Winner Badge">
+          <img class="award-badge-img ta-badge" src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_7_TA2014.png" alt="TripAdvisor Award">
         </div>
       </div>
     </section>
 
-    <!-- TERAPIAS ESPECIALES & MASAJES -->
-    <section class="section-lux">
-      <div class="container-lux">
-        <div class="text-center" style="margin-bottom: 4rem;">
-          <span class="accent-title">Tratamientos Adicionales</span>
+    <!-- TERAPIAS ESPECIALES & MASAJES (Retícula Abierta 3 Columnas - Casa Angelina) -->
+    <section class="section-editorial hairline-bottom">
+      <div class="editorial-container">
+        <div class="section-editorial-header">
+          <span class="eyebrow-lux"><span class="eyebrow-line"></span>TRATAMIENTOS ADICIONALES</span>
           <h2>Terapias y Masajes en Cuevas</h2>
-          <p style="max-width: 600px; margin: 1rem auto 0 auto;">
+          <p>
             Descubra rituales sensoriales diseñados para relajar profundamente y restaurar la armonía corporal en cámaras rocosas talladas.
           </p>
         </div>
 
-        <div class="grid-3">
-          <!-- Card 1: Terapias -->
-          <div class="glass-card" style="padding: 2.5rem; display: flex; flex-direction: column; height: 100%;">
-            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_37_Home-TerapiasEspeciales.webp" alt="Terapias Especiales" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1.5rem;">
-            <h3 style="font-size: 1.6rem; margin-bottom: 0.75rem; font-family: var(--font-sans); font-weight: 500;">Terapias Especiales</h3>
-            <p style="flex-grow: 1; font-size: 0.95rem; margin-bottom: 1.5rem;">
+        <div class="therapies-editorial-grid">
+          <!-- Col 1: Terapias -->
+          <div class="therapy-item">
+            <div class="img-frame-editorial therapy-media">
+              <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_37_Home-TerapiasEspeciales.webp" alt="Terapias Especiales">
+            </div>
+            <h3 class="therapy-title">Terapias Especiales</h3>
+            <p class="therapy-desc">
               Flote sin gravedad en nuestro Flotarium de sal mineral, o estimule la circulación con vinoterapia y baños de hierbas andinas ancestrales.
             </p>
-            <a href="terapias-especiales.html" class="btn-lux" style="font-size: 0.75rem; padding: 0.75rem 1.5rem; align-self: flex-start;">Ver Terapias</a>
+            <div>
+              <a href="terapias-especiales.html" class="btn-editorial-link">Ver Terapias <i class="ph-bold ph-arrow-right"></i></a>
+            </div>
           </div>
 
-          <!-- Card 2: Masajes -->
-          <div class="glass-card" style="padding: 2.5rem; display: flex; flex-direction: column; height: 100%;">
-            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_43_Home-Masajes.webp" alt="Masajes de Relajación" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1.5rem;">
-            <h3 style="font-size: 1.6rem; margin-bottom: 0.75rem; font-family: var(--font-sans); font-weight: 500;">Masajes Relajantes</h3>
-            <p style="flex-grow: 1; font-size: 0.95rem; margin-bottom: 1.5rem;">
+          <!-- Col 2: Masajes -->
+          <div class="therapy-item">
+            <div class="img-frame-editorial therapy-media">
+              <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_43_Home-Masajes.webp" alt="Masajes de Relajación">
+            </div>
+            <h3 class="therapy-title">Masajes Relajantes</h3>
+            <p class="therapy-desc">
               Masajes de relajación, masajes geotermales con piedras calientes, aromaterapia y masajes a 4 manos realizados por terapistas expertas en cuevas naturales.
             </p>
-            <a href="masajes-de-relajacion.html" class="btn-lux" style="font-size: 0.75rem; padding: 0.75rem 1.5rem; align-self: flex-start;">Ver Masajes</a>
+            <div>
+              <a href="masajes-de-relajacion.html" class="btn-editorial-link">Ver Masajes <i class="ph-bold ph-arrow-right"></i></a>
+            </div>
           </div>
 
-          <!-- Card 3: Piscinas -->
-          <div class="glass-card" style="padding: 2.5rem; display: flex; flex-direction: column; height: 100%;">
-            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_49_Home-Piscina.webp" alt="Piscinas Termales" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1.5rem;">
-            <h3 style="font-size: 1.6rem; margin-bottom: 0.75rem; font-family: var(--font-sans); font-weight: 500;">Experiencia Termal</h3>
-            <p style="flex-grow: 1; font-size: 0.95rem; margin-bottom: 1.5rem;">
+          <!-- Col 3: Piscinas -->
+          <div class="therapy-item">
+            <div class="img-frame-editorial therapy-media">
+              <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_49_Home-Piscina.webp" alt="Piscinas Termales">
+            </div>
+            <h3 class="therapy-title">Experiencia Termal</h3>
+            <p class="therapy-desc">
               Acceso a nuestro conjunto de piscinas de aguas termales a cielo abierto, baño de vapor con eucalipto y tinas de contraste caliente-frío.
             </p>
-            <a href="piscina-termal.html" class="btn-lux" style="font-size: 0.75rem; padding: 0.75rem 1.5rem; align-self: flex-start;">Ver Piscinas</a>
+            <div>
+              <a href="piscina-termal.html" class="btn-editorial-link">Ver Piscinas <i class="ph-bold ph-arrow-right"></i></a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- LIBÉLULA RESTAURANTE TEASER -->
-    <section class="section-lux" style="background: rgba(var(--bg-base-rgb), 0.35);">
-      <div class="container-lux grid-2">
-        <div>
-          <span class="accent-title">Experiencia Gastronómica</span>
-          <h2>Libélula Restaurante</h2>
-          <p style="margin: 1.5rem 0;">
-            Deleite su paladar con nuevas sensaciones en nuestro restaurante gourmet. Ofrecemos una carta variada de comida nacional e internacional, coctelería clásica y de autor, así como café de especialidad y postres finos.
-          </p>
-          <p style="margin-bottom: 2.5rem;">
-            El complemento perfecto para un día de relajación termal absoluta. Ideal también para eventos corporativos y celebraciones íntimas.
-          </p>
-          <div style="display: flex; gap: 1.25rem;">
-            <a href="libelula-restaurante.html" class="btn-lux" data-cursor-text="Ver Menú">Ver Restaurante</a>
-            <a href="libelula-restaurante.html#menu" class="btn-lux btn-lux-secondary">Ver Carta Digital</a>
+    <!-- LIBÉLULA RESTAURANTE TEASER (Retícula Asimétrica 5/7 - Casa Angelina) -->
+    <section class="section-editorial hairline-bottom">
+      <div class="editorial-container">
+        <div class="dining-editorial-grid">
+          <div class="dining-text-col">
+            <span class="eyebrow-lux"><span class="eyebrow-line"></span>EXPERIENCIA GASTRONÓMICA</span>
+            <h2 class="dining-title">Libélula Restaurante</h2>
+            <p class="dining-desc">
+              Deleite su paladar con nuevas sensaciones en nuestro restaurante gourmet. Ofrecemos una carta variada de comida nacional e internacional, coctelería clásica y de autor, así como café de especialidad y postres finos.
+            </p>
+            <p class="dining-desc">
+              El complemento perfecto para un día de relajación termal absoluta. Ideal también para eventos corporativos y celebraciones íntimas.
+            </p>
+            <div class="dining-actions">
+              <a href="libelula-restaurante.html" class="btn-lux" data-cursor-text="Ver Menú">Ver Restaurante</a>
+              <a href="libelula-restaurante.html#menu" class="btn-lux btn-lux-secondary">Ver Carta Digital</a>
+            </div>
           </div>
-        </div>
-        <div class="split-image-panel" style="height: 480px;">
-          <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp" alt="Libelula Restaurante Ambient">
+          <div class="img-frame-editorial dining-media-col">
+            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp" alt="Libelula Restaurante Ambient">
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SKINCARE VOLCANIC LINE -->
-    <section class="section-lux">
-      <div class="container-lux">
-        <div class="grid-2">
-          <div class="split-image-panel" style="height: 450px;">
-          <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp" alt="Productos Termales Skincare">
-        </div>
-          <div style="display: flex; flex-direction: column; justify-content: center;">
-            <span class="accent-title">Cuidado de la Piel</span>
-            <h2>Nuestra Línea Cosmética Volcánica</h2>
-            <p style="margin: 1.5rem 0;">
+    <!-- SKINCARE VOLCANIC LINE + SUSCRIPCIÓN EXCLUSIVA (2 Bloques Arquitectónicos - Casa Angelina) -->
+    <section class="section-editorial">
+      <div class="editorial-container">
+        <div class="shop-newsletter-grid">
+          <!-- Bloque Izquierdo: Cosmética Volcánica -->
+          <div class="shop-block-col">
+            <div class="img-frame-editorial shop-img-wrap">
+              <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp" alt="Productos Termales Skincare">
+            </div>
+            <span class="eyebrow-lux"><span class="eyebrow-line"></span>CUIDADO DE LA PIEL</span>
+            <h2 class="editorial-block-title">Nuestra Línea Cosmética Volcánica</h2>
+            <p class="editorial-text-gap">
               Lleve los beneficios minerales del spa volcánico a su hogar. Lodos rojos y azules tradicionales, y agua termal embotellada para limpiar, hidratar y rejuvenecer la piel.
             </p>
-            <p style="margin-bottom: 2.5rem;">
+            <p class="editorial-text-gap-lg">
               Nuestros productos son 100% naturales, envasados directamente en la fuente y libres de aditivos químicos. Conservan todas las propiedades volcánicas activas para el cuidado facial y corporal.
             </p>
             <div>
               <a href="tienda.html?category=skincare" class="btn-lux" data-cursor-text="Comprar">Comprar Productos</a>
             </div>
           </div>
-        </div>
 
-        <!-- Dynamic CTA Newsletter Section -->
-        <div class="banner-cta-block text-center">
-          <span class="accent-title" style="margin-bottom: 0.5rem;">Club de Suscriptores</span>
-          <h2 style="font-size: 2.25rem; margin-bottom: 1rem;">Reciba Beneficios Exclusivos</h2>
-          <p style="max-width: 600px; margin: 0 auto 2.5rem auto;">
-            Suscríbase a nuestro boletín de noticias y sea el primero en conocer nuestras promociones 2x1, descuentos especiales y eventos de bienestar exclusivos.
-          </p>
-          <form class="glass-panel flex-center" style="border-radius: 50px; padding: 0.35rem 0.35rem 0.35rem 1.5rem; max-width: 550px; margin: 0 auto; overflow: hidden;" onsubmit="event.preventDefault(); alert('¡Gracias por suscribirse a Piedra de Agua!');">
-            <input type="email" placeholder="Su correo electrónico" required style="flex-grow: 1; background: transparent; border: none; outline: none; font-family: var(--font-sans); color: var(--text-main); font-size: 0.95rem; width: 100%;">
-            <button type="submit" class="btn-lux" style="padding: 0.75rem 1.75rem; border: none; font-size: 0.75rem;">Suscribirse</button>
-          </form>
+          <!-- Bloque Derecho: Suscripción Exclusiva -->
+          <div class="newsletter-block-col">
+            <span class="eyebrow-lux"><span class="eyebrow-line"></span>CLUB DE SUSCRIPTORES</span>
+            <h2 class="editorial-block-title">Reciba Beneficios Exclusivos</h2>
+            <p class="editorial-text-gap-md">
+              Suscríbase a nuestro boletín de noticias y sea el primero en conocer nuestras promociones 2x1, descuentos especiales y eventos de bienestar exclusivos.
+            </p>
+            <form class="newsletter-form-editorial" onsubmit="event.preventDefault(); alert('¡Gracias por suscribirse a Piedra de Agua!');">
+              <input type="email" class="newsletter-input-editorial" placeholder="Su correo electrónico" required aria-label="Su correo electrónico">
+              <button type="submit" class="btn-lux">Suscribirse</button>
+            </form>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- LUXURY FOOTER -->
+  <!-- LUXURY FOOTER (Editorial Minimalist - Casa Angelina) -->
   <footer class="footer-lux">
     <div class="container-lux footer-grid">
       <div class="footer-col">
-        <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua Logo" style="height: 55px; margin-bottom: 1.5rem;">
-        <p style="max-width: 320px;">
+        <img class="footer-logo-img" src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua Logo">
+        <p class="footer-bio-text">
           Piedra de Agua reúne y concentra servicios basados en agua, vapor y lodo termal de origen volcánico en un ambiente de relajación inigualable.
         </p>
       </div>
@@ -678,10 +588,10 @@
       <div class="footer-col">
         <h4>Horarios</h4>
         <p>Atendemos los 365 días del año (incluido feriados).</p>
-        <p style="font-weight: 500; color: var(--primary-gold); margin-bottom: 0.5rem;">
+        <p class="footer-schedule-highlight space-sm">
           Lunes a Sábado: 07:00 - 22:00
         </p>
-        <p style="font-weight: 500; color: var(--primary-gold);">
+        <p class="footer-schedule-highlight">
           Domingos: 07:00 - 21:00
         </p>
       </div>
@@ -690,10 +600,10 @@
     <div class="container-lux footer-bottom">
       <p>&copy; 2026 Piedra de Agua Fuente Termal & Spa. Todos los derechos reservados.</p>
       <div class="footer-socials">
-        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="ph-bold ph-instagram-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="ph-bold ph-facebook-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="ph-bold ph-tiktok-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" aria-label="WhatsApp"><i class="ph-bold ph-whatsapp-logo" style="font-size: 1.25rem;"></i></a>
+        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="ph-bold ph-instagram-logo footer-social-icon"></i></a>
+        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="ph-bold ph-facebook-logo footer-social-icon"></i></a>
+        <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="ph-bold ph-tiktok-logo footer-social-icon"></i></a>
+        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" aria-label="WhatsApp"><i class="ph-bold ph-whatsapp-logo footer-social-icon"></i></a>
       </div>
     </div>
   </footer>

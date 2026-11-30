@@ -72,32 +72,26 @@ function updateThemeIcon(btn, theme) {
 }
 
 /* ==========================================
-   2. FIXED HEADER (SHRINK ON SCROLL)
+   2. FIXED HEADER (SCROLLED STATE - CASA ANGELINA)
    ========================================== */
 function initHeader() {
   const header = document.querySelector('header.header-nav');
   if (!header) return;
 
-  const shrinkThreshold = 50;
+  const scrollThreshold = 60;
 
-  // Modern CSS-based Scroll timeline detection or scroll event fallback
-  if (CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)')) {
-    // We let the native CSS handle the shrink animation on scrollport
-    // However, to apply classes for state tracking we can also track scroll
-  }
-
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > shrinkThreshold) {
+  function updateHeaderState() {
+    if (window.scrollY > scrollThreshold) {
+      header.classList.add('scrolled');
       header.classList.add('shrink');
     } else {
+      header.classList.remove('scrolled');
       header.classList.remove('shrink');
     }
-  });
-
-  // Check initial state
-  if (window.scrollY > shrinkThreshold) {
-    header.classList.add('shrink');
   }
+
+  window.addEventListener('scroll', updateHeaderState, { passive: true });
+  updateHeaderState();
 }
 
 /* ==========================================
@@ -581,63 +575,149 @@ function initBackgroundCanvas() {
 }
 
 /* ==========================================
-   6. GSAP PREMIUM SCROLL-TRIGGERED ANIMATIONS
+   6. GSAP PREMIUM SCROLL-TRIGGERED ANIMATIONS (Casa Angelina & COMO Hotels)
    ========================================== */
 function initScrollAnimations() {
   if (typeof gsap === 'undefined') return;
+
+  // Check user motion preferences
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) {
+    // Ensure all elements remain completely visible without transform or opacity gates
+    return;
+  }
 
   // Register ScrollTrigger plugin if available
   if (typeof ScrollTrigger !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
   }
 
-  // Hero content animation
-  gsap.from('.hero-content-wrap', {
-    opacity: 0,
-    y: 50,
-    duration: 1.4,
-    ease: 'power4.out',
-    delay: 0.1
-  });
+  /* 1. Entrada Cinematográfica del Hero (On Load) */
+  const heroBg = document.querySelector('.hero-bg-image');
+  if (heroBg) {
+    gsap.fromTo(heroBg, 
+      { scale: 1.07 },
+      { scale: 1.0, duration: 2.2, ease: 'power2.out' }
+    );
+  }
 
-  // Animated elements on scroll
-  const animateOnScroll = (elements, yOffset = 40, duration = 1.0) => {
-    gsap.utils.toArray(elements).forEach(el => {
-      // Basic check to ensure the element exists
-      if (!el) return;
+  const heroElements = [
+    '.hero-content-wrap .eyebrow-lux',
+    '.hero-content-wrap h1',
+    '.hero-content-wrap p',
+    '.hero-actions-group'
+  ];
 
-      const animationParams = {
-        opacity: 0,
-        y: yOffset,
-        duration: duration,
-        ease: 'power3.out'
-      };
-
-      // If ScrollTrigger is loaded, attach it, otherwise run on load
-      if (typeof ScrollTrigger !== 'undefined') {
-        animationParams.scrollTrigger = {
-          trigger: el,
-          start: 'top 88%',
-          toggleActions: 'play none none reverse'
-        };
+  const validHeroElements = heroElements.filter(sel => document.querySelector(sel));
+  if (validHeroElements.length > 0) {
+    gsap.fromTo(validHeroElements,
+      { y: 28, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        stagger: 0.14,
+        duration: 1.1,
+        ease: 'power3.out',
+        delay: 0.2
       }
+    );
+  }
 
-      gsap.from(el, animationParams);
-    });
-  };
-
-  // Animate sections and cards on scroll
-  animateOnScroll('.grid-2 > div:not(.split-image-panel), .grid-3 > div:not(.split-image-panel), .grid-4 > div:not(.split-image-panel)', 35, 0.9);
-  animateOnScroll('.step-row', 50, 1.0);
-  animateOnScroll('.split-image-panel', 45, 1.1);
-  animateOnScroll('.award-card', 30, 0.9);
-  animateOnScroll('section h2, section .accent-title', 25, 0.8);
-
-  // Places split-screen scroll transitions
+  /* 2. Revelado Editorial de Fotografías (Cortina fluida) */
   if (typeof ScrollTrigger !== 'undefined') {
+    gsap.utils.toArray('.img-frame-editorial').forEach(frame => {
+      const img = frame.querySelector('img');
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: frame,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+          once: true
+        }
+      });
+
+      tl.fromTo(frame,
+        { clipPath: 'inset(12% 0% 12% 0%)' },
+        { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.35, ease: 'power3.out' }
+      );
+
+      if (img) {
+        tl.fromTo(img,
+          { scale: 1.08 },
+          { scale: 1.0, duration: 1.35, ease: 'power3.out' },
+          '<'
+        );
+      }
+    });
+
+    /* 3. Parallax Arquitectónico Sutil */
+    const heritageBg = document.querySelector('.heritage-bg-img');
+    if (heritageBg) {
+      gsap.fromTo(heritageBg,
+        { yPercent: -6 },
+        {
+          yPercent: 6,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.heritage-awards-section',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
+          }
+        }
+      );
+    }
+
+    if (heroBg) {
+      gsap.to(heroBg, {
+        yPercent: 12,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero-home',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    }
+
+    /* 4. Aparición Tipográfica y Filetes 1px */
+    const editorialTextTargets = [
+      'section h2',
+      '.pillar-col',
+      '.heritage-content p',
+      '.awards-strip',
+      '.dining-desc',
+      '.dining-actions',
+      '.shop-block-col > *',
+      '.newsletter-block-col > *'
+    ];
+
+    editorialTextTargets.forEach(target => {
+      gsap.utils.toArray(target).forEach(el => {
+        if (!el) return;
+        gsap.fromTo(el,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.95,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 86%',
+              toggleActions: 'play none none none',
+              once: true
+            }
+          }
+        );
+      });
+    });
+
+    /* 5. Places Split-Screen Interactivity & Sticky Figures */
     const blocks = document.querySelectorAll('.place-content-block');
     const figures = document.querySelectorAll('.place-fig');
-    
+
     blocks.forEach(block => {
       const index = block.getAttribute('data-index');
       ScrollTrigger.create({
@@ -659,7 +739,7 @@ function initScrollAnimations() {
       });
     }
 
-    // Custom Split-Word Reveal animation helper
+    // Split-word reveal en los titulares del split
     function splitTextIntoSpans(selector) {
       const elements = document.querySelectorAll(selector);
       elements.forEach(el => {
@@ -683,7 +763,6 @@ function initScrollAnimations() {
       });
     }
 
-    // Apply Split-Word Reveal to places headings
     splitTextIntoSpans('.split-reveal-text');
     blocks.forEach(block => {
       gsap.fromTo(block.querySelectorAll('.split-word-inner'), 
@@ -700,39 +779,5 @@ function initScrollAnimations() {
         }
       );
     });
-  }
-
-  // Parallax scroll effects for hero and stats background images
-  if (typeof ScrollTrigger !== 'undefined') {
-    const heroBg = document.querySelector('.hero-bg-image');
-    if (heroBg) {
-      gsap.to(heroBg, {
-        yPercent: 18,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero-home',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
-        }
-      });
-    }
-
-    const statsBg = document.querySelector('.stats-bg-image');
-    if (statsBg) {
-      gsap.fromTo(statsBg, 
-        { yPercent: -10 },
-        {
-          yPercent: 10,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.stats-section',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true
-          }
-        }
-      );
-    }
   }
 }
