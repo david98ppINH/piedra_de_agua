@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initCasaAngelinaControls();
   initFooterScheduleTabs();
+  initOreluneInteractions();
   initCursor();
   initBackgroundCanvas();
   initMobileMenu();
@@ -1620,5 +1621,235 @@ function initScrollAnimations() {
   // Recalcular triggers una vez que carguen imágenes y fuentes
   window.addEventListener('load', () => {
     ScrollTrigger.refresh();
+  });
+
+  /* ------------------------------------------
+     6B. ORELUNE-INSPIRED SCROLL ANIMATIONS (BELOW HERO)
+     ------------------------------------------ */
+  // 1. Contadores numéricos animados ([data-counter-number])
+  document.querySelectorAll('[data-counter-number]').forEach((el) => {
+    const rawText = el.textContent.trim();
+    const match = rawText.match(/^([^0-9]*)([0-9][0-9,]*\.?[0-9]*)(.*)$/);
+    if (!match) return;
+
+    const prefix = match[1];
+    const rawNumber = match[2].replace(/,/g, '');
+    const targetValue = parseFloat(rawNumber);
+    const suffix = match[3];
+    const useCommas = match[2].includes(',');
+    const decimalPlaces = rawNumber.includes('.') ? rawNumber.split('.')[1].length : 0;
+
+    const formatCounter = (val) => {
+      const fixed = parseFloat(val.toFixed(decimalPlaces));
+      return useCommas
+        ? fixed.toLocaleString('en-US', {
+            minimumFractionDigits: decimalPlaces,
+            maximumFractionDigits: decimalPlaces
+          })
+        : fixed.toFixed(decimalPlaces);
+    };
+
+    const counter = { value: 0 };
+    el.textContent = prefix + formatCounter(0) + suffix;
+
+    gsap.to(counter, {
+      value: targetValue,
+      duration: 1.8,
+      ease: 'power2.out',
+      snap: { value: decimalPlaces === 0 ? 1 : 0.1 },
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 86%',
+        toggleActions: 'play none none none',
+        once: true
+      },
+      onUpdate() {
+        el.textContent = prefix + formatCounter(counter.value) + suffix;
+      }
+    });
+  });
+
+  // 2. Cortina vertical de revelado (.or-curtain-frame) + zoom inverso
+  gsap.utils.toArray('.or-curtain-frame').forEach((frame) => {
+    const curtain = frame.querySelector('.or-curtain-bg');
+    const img = frame.querySelector('img');
+
+    if (curtain) {
+      gsap.fromTo(
+        curtain,
+        { scaleY: 1 },
+        {
+          scaleY: 0,
+          duration: 1.15,
+          ease: 'power4.inOut',
+          transformOrigin: '50% 0%',
+          scrollTrigger: {
+            trigger: frame,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+            once: true
+          }
+        }
+      );
+    }
+
+    if (img) {
+      gsap.fromTo(
+        img,
+        { scale: 1.12 },
+        {
+          scale: 1,
+          duration: 1.45,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: frame,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+            once: true
+          }
+        }
+      );
+    }
+  });
+
+  // 3. Aparición escalonada de tarjetas de proceso (.or-step-card)
+  const processGrid = document.querySelector('.or-process-grid');
+  if (processGrid) {
+    const stepCards = gsap.utils.toArray('.or-step-card', processGrid);
+    if (stepCards.length > 0) {
+      gsap.from(stepCards, {
+        y: 34,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: processGrid,
+          start: 'top 84%',
+          toggleActions: 'play none none none',
+          once: true
+        }
+      });
+    }
+  }
+
+  // 4. Aparición escalonada de preguntas frecuentes (.or-faq-item)
+  const faqList = document.querySelector('.or-faq-list');
+  if (faqList) {
+    const faqItems = gsap.utils.toArray('.or-faq-item', faqList);
+    if (faqItems.length > 0) {
+      gsap.from(faqItems, {
+        y: 22,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: faqList,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+          once: true
+        }
+      });
+    }
+  }
+
+  // 5. Eyebrows y textos introductorios Orelune
+  gsap.utils.toArray('.or-eyebrow, .or-process-lead, .or-faq-sub').forEach((el) => {
+    gsap.from(el, {
+      y: 18,
+      opacity: 0,
+      duration: 0.85,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 88%',
+        toggleActions: 'play none none none',
+        once: true
+      }
+    });
+  });
+
+  // 6. Tarjetas de premios en Nosotros (.or-award-item) y Servicios (.or-service-card, .or-why-card, .or-pricing-card)
+  ['.or-awards-grid .or-award-item', '.or-why-grid .or-why-card', '.or-pricing-grid .or-pricing-card'].forEach((sel) => {
+    const items = gsap.utils.toArray(sel);
+    if (items.length > 0) {
+      gsap.from(items, {
+        y: 28,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: items[0].parentElement,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+          once: true
+        }
+      });
+    }
+  });
+}
+
+/* ==========================================
+   ORELUNE INTERACTIVE FAQ ACCORDION
+   ========================================== */
+function initOreluneInteractions() {
+  // Control ambiental en el hero de Sobre Nosotros
+  const aboutBg = document.getElementById('or-about-hero-bg');
+  const aboutPauseBtn = document.getElementById('or-about-ambient-btn');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (aboutBg && typeof gsap !== 'undefined' && !prefersReducedMotion) {
+    const aboutKenBurns = gsap.to(aboutBg, {
+      scale: 1.07,
+      duration: 22,
+      ease: 'sine.inOut',
+      repeat: -1,
+      yoyo: true
+    });
+
+    if (aboutPauseBtn) {
+      aboutPauseBtn.addEventListener('click', () => {
+        const paused = aboutKenBurns.paused();
+        aboutKenBurns.paused(!paused);
+        const icon = aboutPauseBtn.querySelector('i');
+        if (icon) {
+          icon.className = paused ? 'ph-bold ph-pause' : 'ph-bold ph-play';
+        }
+        aboutPauseBtn.setAttribute(
+          'aria-label',
+          paused ? 'Pausar movimiento de fondo' : 'Reanudar movimiento de fondo'
+        );
+      });
+    }
+  }
+
+  const faqItems = document.querySelectorAll('.or-faq-item');
+  if (!faqItems.length) return;
+
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector('.or-faq-trigger');
+    if (!trigger) return;
+
+    trigger.addEventListener('click', () => {
+      const isOpen = item.classList.contains('is-open');
+
+      faqItems.forEach((other) => {
+        other.classList.remove('is-open');
+        const otherBtn = other.querySelector('.or-faq-trigger');
+        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      if (!isOpen) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
   });
 }
