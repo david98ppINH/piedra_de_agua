@@ -373,6 +373,50 @@ function initFooterScheduleTabs() {
       }
     });
   });
+
+  // Abrir/cerrar #ca-footer-drawer al hacer clic en "reservar ↗" desde cualquier parte de index.html
+  const reservePill = document.querySelector('header.ca-nav .ca-pill-btn');
+  const footerStageEl = document.getElementById('ca-footer-stage');
+  const footerDrawer = document.getElementById('ca-footer-drawer');
+  const closeFooterDrawerBtn = document.getElementById('ca-footer-drawer-close');
+
+  if (reservePill && footerDrawer && footerStageEl) {
+    const setOverlayOpen = (open) => {
+      if (open) {
+        if (footerDrawer.parentElement !== document.body) {
+          document.body.appendChild(footerDrawer);
+        }
+        requestAnimationFrame(() => {
+          footerDrawer.classList.add('is-overlay-open');
+        });
+      } else {
+        footerDrawer.classList.remove('is-overlay-open');
+        if (footerDrawer.parentElement !== footerStageEl) {
+          footerStageEl.appendChild(footerDrawer);
+        }
+      }
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (window.__caLenis) {
+        if (open) window.__caLenis.stop();
+        else window.__caLenis.start();
+      }
+    };
+
+    reservePill.addEventListener('click', (e) => {
+      e.preventDefault();
+      setOverlayOpen(!footerDrawer.classList.contains('is-overlay-open'));
+    });
+
+    if (closeFooterDrawerBtn) {
+      closeFooterDrawerBtn.addEventListener('click', () => setOverlayOpen(false));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && footerDrawer.classList.contains('is-overlay-open')) {
+        setOverlayOpen(false);
+      }
+    });
+  }
 }
 
 function _legacyInitBackgroundCanvasUnused() {
@@ -1518,40 +1562,41 @@ function initScrollAnimations() {
   }
 
   /* ------------------------------------------
-     5F. FOOTER SPLIT — REVELADO DERECHO DEL PANEL BITÁCORA (CLIP-PATH)
+     5F. PASO C — FOOTER EN DOS ESTADOS: 100% FULL-BLEED -> TELÓN DERECHO DESLIZABLE 2026
      ------------------------------------------ */
-  const footerSplit = document.getElementById('ca-footer-split');
-  const footerJournal = document.getElementById('ca-footer-journal');
-  if (footerSplit && footerJournal) {
-    gsap.fromTo(
-      footerJournal,
-      { clipPath: 'inset(0 0 0 100%)' },
-      {
-        clipPath: 'inset(0 0 0 0%)',
-        duration: 1.2,
-        ease: 'power4.out',
-        clearProps: 'clipPath',
-        scrollTrigger: {
-          trigger: footerSplit,
-          start: 'top 82%',
-          toggleActions: 'play none none none',
-          once: true
+  const footerStage = document.querySelector('.ca-footer-stage');
+  const footerDrawer = document.getElementById('ca-footer-drawer');
+  if (footerStage && footerDrawer) {
+    const footerMM = gsap.matchMedia();
+    footerMM.add('(min-width: 960px)', () => {
+      gsap.fromTo(
+        footerDrawer,
+        { x: '100%' },
+        {
+          x: '0%',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: footerStage,
+            start: 'top top',
+            end: '+=115%',
+            pin: true,
+            scrub: 0.6,
+            invalidateOnRefresh: true
+          }
         }
-      }
-    );
+      );
+    });
   }
 
   /* Aparición tipográfica segura (gsap.from con clearProps para cero elementos invisibles) */
   const editorialTextTargets = [
     'section:not(.ca-hero-morph-stage):not(.ca-hero-pure):not(.ca-extras-pinned) h2',
-    '.ca-pillar-row',
     '.ca-manifesto-copy',
-    '.ca-gastronomy-desc',
-    '.ca-gastronomy-actions',
+    '.ca-taste-caption',
+    '.ca-taste-desc',
+    '.ca-taste-actions',
     '.ca-awards-desc',
-    '.ca-awards-museum',
-    '.ca-boutique-col > *',
-    '.ca-newsletter-col > *'
+    '.ca-awards-museum'
   ];
 
   editorialTextTargets.forEach((selector) => {
