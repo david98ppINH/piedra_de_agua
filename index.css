@@ -3127,3 +3127,420 @@ html.ca-gsap-active .place-fig {
     margin-top: 0;
   }
 }
+
+/* ==========================================
+   PASO 5 DE 5 — ACTO 6A: LIBÉLULA RESTAURANTE (5/7 SANGRADO DERECHO)
+   ZERO GRADIENTS · CASA ANGELINA DINING ARCHITECTURE
+   ========================================== */
+.ca-gastronomy {
+  background-color: var(--bg-base);
+  padding-block: clamp(7rem, 12vw, 12rem);
+  border-top: 1px solid var(--hairline-border);
+  overflow: hidden;
+}
+
+.ca-gastronomy-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 6rem);
+  padding-left: max(5%, calc((100vw - 1440px) / 2));
+  padding-right: 0;
+}
+
+.ca-gastronomy-content {
+  padding-right: clamp(0.5rem, 2vw, 2rem);
+}
+
+.ca-gastronomy-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.6rem, 4.5vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--text-main);
+  margin: 1rem 0 1.65rem 0;
+}
+
+.ca-gastronomy-desc {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin: 0 0 1.25rem 0;
+  max-width: 48ch;
+}
+
+.ca-gastronomy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2.25rem;
+  margin-top: 2.25rem;
+}
+
+.ca-gastronomy-media {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  margin: 0;
+  background-color: var(--bg-elevated-solid);
+  will-change: clip-path;
+}
+
+.ca-gastronomy-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+/* ==========================================
+   PASO 5 DE 5 — ACTO 6B: GALARDONES MUSEOGRÁFICOS
+   ========================================== */
+.ca-awards-showcase {
+  position: relative;
+  min-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+  overflow: hidden;
+  background-color: #0c0a09;
+}
+
+.ca-awards-bg {
+  position: absolute;
+  inset: -12% 0;
+  width: 100%;
+  height: 124%;
+  object-fit: cover;
+  z-index: 0;
+  will-change: transform;
+}
+
+.ca-awards-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: rgba(10, 9, 8, 0.56);
+  pointer-events: none;
+}
+
+.ca-awards-top {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+}
+
+.ca-awards-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-eyebrow);
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--primary-gold);
+}
+
+.ca-awards-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.6rem, 4.8vw, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: #f6f2ec;
+  margin: 1rem 0 1.65rem 0;
+}
+
+.ca-awards-desc {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(246, 242, 236, 0.88);
+  max-width: 58ch;
+  margin: 0 0 1.25rem 0;
+}
+
+.ca-awards-desc strong {
+  color: #f6f2ec;
+  font-weight: 500;
+}
+
+.ca-awards-cta {
+  margin-top: 2.25rem;
+}
+
+.ca-awards-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.05rem 2.3rem;
+  border-radius: 0;
+  border: 1px solid rgba(246, 242, 236, 0.58);
+  background-color: transparent;
+  color: #f6f2ec;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.45s ease,
+              color 0.45s ease;
+}
+
+.ca-awards-btn:hover {
+  background-color: var(--primary-gold);
+  border-color: var(--primary-gold);
+  color: #0c0a09;
+}
+
+.ca-awards-museum {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(246, 242, 236, 0.22);
+  padding-top: 2.5rem;
+  margin-top: 4rem;
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  flex-wrap: wrap;
+}
+
+.ca-museum-badge {
+  height: 68px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* ==========================================
+   PASO 5 DE 5 — ACTO 7: BOUTIQUE MINERAL, SUSCRIPCIÓN Y FOOTER ARQUITECTÓNICO
+   ========================================== */
+.ca-boutique-closing {
+  background-color: var(--bg-base);
+  padding-block: clamp(6.5rem, 11vw, 10.5rem);
+  border-top: 1px solid var(--hairline-border);
+}
+
+.ca-boutique-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+
+.ca-boutique-col {
+  padding-right: clamp(2rem, 5vw, 5.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ca-boutique-media {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  margin: 0 0 2.5rem 0;
+}
+
+.ca-newsletter-col {
+  border-left: 1px solid var(--hairline-border);
+  padding-left: clamp(2rem, 5vw, 5.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ca-closing-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 3.4vw, 3.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+  margin: 1rem 0 1.4rem 0;
+}
+
+.ca-closing-desc {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--text-muted);
+  margin: 0 0 1.15rem 0;
+  max-width: 48ch;
+}
+
+.ca-closing-desc-spaced {
+  margin-bottom: 2.25rem;
+}
+
+.ca-newsletter-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.5rem;
+  max-width: 520px;
+}
+
+.ca-newsletter-input {
+  flex: 1 1 240px;
+  border: none;
+  border-bottom: 1px solid var(--hairline-border);
+  background: transparent;
+  border-radius: 0;
+  padding: 0.9rem 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.35s ease;
+}
+
+.ca-newsletter-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.ca-newsletter-input:focus {
+  border-bottom-color: var(--primary-gold);
+}
+
+/* Footer Arquitectónico */
+.footer-lux.ca-footer {
+  background-color: var(--bg-base);
+  border-top: 1px solid var(--hairline-border);
+  padding-block: clamp(4.5rem, 8vw, 7rem) 2.5rem;
+}
+
+.ca-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.85fr 0.85fr 1.1fr;
+  gap: clamp(2.5rem, 4vw, 4rem);
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.ca-footer-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--primary-gold);
+  margin: 0 0 1.5rem 0;
+}
+
+.ca-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ca-footer-list a {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.ca-footer-list a:hover {
+  color: var(--primary-gold);
+}
+
+.ca-footer-text {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin: 0 0 1rem 0;
+}
+
+.ca-footer-schedule {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--primary-gold);
+  margin: 0 0 0.5rem 0;
+}
+
+.ca-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-top: 2rem;
+}
+
+.ca-footer-copy {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Responsive Actos 6 y 7 */
+@media (max-width: 959px) {
+  .ca-gastronomy-grid {
+    grid-template-columns: 1fr;
+    padding-inline: clamp(1.5rem, 5vw, 3rem);
+    gap: 3rem;
+  }
+
+  .ca-gastronomy-content {
+    padding-right: 0;
+  }
+
+  .ca-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 899px) {
+  .ca-boutique-grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  .ca-boutique-col {
+    padding-right: 0;
+  }
+
+  .ca-newsletter-col {
+    border-left: none;
+    border-top: 1px solid var(--hairline-border);
+    padding-left: 0;
+    padding-top: 3.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .ca-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ca-museum-badge {
+    height: 54px;
+  }
+}

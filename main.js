@@ -1327,17 +1327,81 @@ function initScrollAnimations() {
     });
   }
 
+  /* ------------------------------------------
+     5D. ACTO 6A — LIBÉLULA RESTAURANTE (CORTINA HORIZONTAL CLIP-PATH)
+     ------------------------------------------ */
+  const gastroMedia = document.querySelector('.ca-gastronomy-media');
+  if (gastroMedia) {
+    const gastroImg = gastroMedia.querySelector('img');
+    gsap.fromTo(
+      gastroMedia,
+      { clipPath: 'inset(0 100% 0 0)' },
+      {
+        clipPath: 'inset(0 0% 0 0)',
+        duration: 1.45,
+        ease: 'power4.out',
+        clearProps: 'clipPath',
+        scrollTrigger: {
+          trigger: gastroMedia,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+          once: true
+        }
+      }
+    );
+
+    if (gastroImg) {
+      gsap.fromTo(
+        gastroImg,
+        { scale: 1.1 },
+        {
+          scale: 1.0,
+          duration: 1.6,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: gastroMedia,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+            once: true
+          }
+        }
+      );
+    }
+  }
+
+  /* ------------------------------------------
+     5E. ACTO 6B — GALARDONES MUSEOGRÁFICOS (PARALLAX VERTICAL -8% -> +8%)
+     ------------------------------------------ */
+  const awardsShowcase = document.querySelector('.ca-awards-showcase');
+  const awardsBg = awardsShowcase ? awardsShowcase.querySelector('.ca-awards-bg') : null;
+  if (awardsShowcase && awardsBg) {
+    gsap.fromTo(
+      awardsBg,
+      { yPercent: -8 },
+      {
+        yPercent: 8,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: awardsShowcase,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true
+        }
+      }
+    );
+  }
+
   /* Aparición tipográfica segura (gsap.from con clearProps para cero elementos invisibles) */
   const editorialTextTargets = [
     'section:not(.ca-broken-manifesto):not(.ca-hero-pure) h2',
     '.ca-pillar-item',
     '.ca-manifesto-copy',
-    '.heritage-content p',
-    '.awards-strip',
-    '.dining-desc',
-    '.dining-actions',
-    '.shop-block-col > *',
-    '.newsletter-block-col > *'
+    '.ca-gastronomy-desc',
+    '.ca-gastronomy-actions',
+    '.ca-awards-desc',
+    '.ca-awards-museum',
+    '.ca-boutique-col > *',
+    '.ca-newsletter-col > *'
   ];
 
   editorialTextTargets.forEach((selector) => {
