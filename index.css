@@ -1,4 +1,38 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@200;300;400;500;600;700&display=swap');
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('./assets/Cormorant_Garamond/CormorantGaramond-VariableFont_wght.ttf') format('truetype');
+  font-weight: 300 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('./assets/Cormorant_Garamond/CormorantGaramond-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 300 700;
+  font-display: swap;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('./assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Variable.woff2') format('woff2'),
+       url('./assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Variable.woff') format('woff'),
+       url('./assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Variable.ttf') format('truetype');
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('./assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-VariableItalic.woff2') format('woff2'),
+       url('./assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-VariableItalic.woff') format('woff'),
+       url('./assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-VariableItalic.ttf') format('truetype');
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: italic;
+}
 
 /* ==========================================
    CSS CUSTOM VARIABLES & PALETTES
@@ -6,7 +40,7 @@
 :root {
   /* Fonts */
   --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --fs-hero: clamp(3.2rem, 6.2vw, 6.4rem);
   --fs-h2: clamp(2.3rem, 4.2vw, 4.2rem);
   --fs-h3: clamp(1.5rem, 2.2vw, 2.1rem);
@@ -84,7 +118,7 @@ body {
   background-color: var(--bg-base);
   color: var(--text-main);
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-weight: 400;
   font-size: var(--fs-body);
   line-height: 1.78;
   letter-spacing: 0.01em;
@@ -192,7 +226,7 @@ h6 {
 p {
   font-family: var(--font-sans);
   font-size: var(--fs-body);
-  font-weight: 300;
+  font-weight: 400;
   color: var(--text-muted);
   line-height: 1.78;
   letter-spacing: 0.01em;
@@ -237,7 +271,7 @@ a {
   backdrop-filter: blur(var(--blur-glass));
   -webkit-backdrop-filter: blur(var(--blur-glass));
   border: 1px solid var(--border-glass-simple);
-  box-shadow: var(--shadow-lux);
+  box-shadow: none;
   transition: var(--transition-smooth);
 }
 
@@ -248,7 +282,7 @@ a {
   -webkit-backdrop-filter: blur(var(--blur-glass));
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: var(--shadow-lux);
+  box-shadow: none;
   transition: var(--transition-smooth);
   position: relative;
   overflow: hidden;
@@ -272,11 +306,11 @@ a {
 .glass-card:hover {
   transform: translateY(-5px);
   border-color: var(--primary-gold);
-  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+  box-shadow: none;
 }
 
 [data-theme="light"] .glass-card:hover {
-  box-shadow: 0 40px 80px rgba(100, 80, 70, 0.18);
+  box-shadow: none;
 }
 
 /* Luxury Glow Hover Border */
@@ -390,17 +424,40 @@ header.header-nav {
   align-items: center;
   justify-content: space-between;
   padding: 0 5%;
-  background-color: transparent;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: var(--bg-base);
+  border-bottom: 1px solid var(--hairline-border);
   transition: background-color 0.45s ease, border-color 0.45s ease, height 0.45s ease;
 }
 
-/* Links, icons & logo in default transparent floating state (white contrast over dark hero) */
 header.header-nav .nav-item {
-  color: #f6f2ec;
+  color: var(--text-muted);
+}
+
+header.header-nav .nav-item:hover,
+header.header-nav .nav-item.active {
+  color: var(--primary-gold);
 }
 
 header.header-nav .icon-btn {
+  color: var(--text-main);
+}
+
+/* Transparent floating state (white contrast over dark hero) */
+body:has(.editorial-page-hero) header.header-nav:not(.scrolled):not(.shrink) {
+  background-color: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+body:has(.editorial-page-hero) header.header-nav:not(.scrolled):not(.shrink) .nav-item {
+  color: #f6f2ec;
+}
+
+body:has(.editorial-page-hero) header.header-nav:not(.scrolled):not(.shrink) .nav-item:hover,
+body:has(.editorial-page-hero) header.header-nav:not(.scrolled):not(.shrink) .nav-item.active {
+  color: var(--primary-gold);
+}
+
+body:has(.editorial-page-hero) header.header-nav:not(.scrolled):not(.shrink) .icon-btn {
   color: #f6f2ec;
 }
 
@@ -1662,7 +1719,7 @@ footer.footer-lux {
 .editorial-split-desc {
   font-family: var(--font-sans);
   font-size: var(--fs-body);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.8;
   color: var(--text-muted);
   margin-top: 1.25rem;
@@ -2864,7 +2921,7 @@ html.ca-gsap-active .place-fig {
 .ca-exp-desc {
   font-family: var(--font-sans);
   font-size: var(--fs-body);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.78;
   color: var(--text-muted);
   margin: 0 0 1.5rem 0;
@@ -4571,5 +4628,1232 @@ html.ca-gsap-active .place-fig {
     width: 100vw;
     height: 100svh;
     padding: calc(86px + 1.5rem) 1.5rem 2.5rem;
+  }
+}
+
+/* ==========================================
+   ORELUNE-INSPIRED MOTION, MICRO-INTERACTIONS & SECTIONS
+   (Preserves Home Hero 100% intact)
+   ========================================== */
+
+/* 1. Eyebrow Pill / Dot (Orelune signature) */
+.or-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary-gold);
+  margin-bottom: 1rem;
+}
+
+.or-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  min-height: 6px;
+  border-radius: 9999px;
+  background-color: var(--primary-gold);
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .or-eyebrow-dot {
+    animation: orDotPulse 3s ease-in-out infinite;
+  }
+}
+
+@keyframes orDotPulse {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.28); }
+}
+
+/* 2. Orelune Text-Roll Button Hover */
+.or-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--hairline-border);
+  background-color: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.or-btn--filled {
+  background-color: var(--primary-gold);
+  border-color: var(--primary-gold);
+  color: #0c0a09;
+}
+
+.or-btn-text-wrap {
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.25;
+  height: 1.25em;
+}
+
+.or-btn-text {
+  display: inline-block;
+  text-shadow: 0 1.35em 0 currentColor;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.or-btn:hover .or-btn-text,
+.or-btn:focus-visible .or-btn-text {
+  transform: translateY(-1.35em);
+}
+
+.or-btn:hover {
+  background-color: var(--primary-gold);
+  border-color: var(--primary-gold);
+  color: #0c0a09;
+}
+
+.or-btn--filled:hover {
+  background-color: var(--text-main);
+  border-color: var(--text-main);
+  color: var(--bg-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .or-btn-text {
+    text-shadow: none;
+    transition: none;
+  }
+  .or-btn:hover .or-btn-text,
+  .or-btn:focus-visible .or-btn-text {
+    transform: none;
+  }
+}
+
+/* 3. Orelune Curtain Reveal Frames & Refined Card Hover */
+.or-curtain-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
+.or-curtain-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.or-curtain-frame:hover img {
+  transform: scale(1.045);
+}
+
+.or-curtain-bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bg-elevated-solid);
+  transform-origin: 50% 0%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Subtle Orelune-inspired hover polish on existing editorial cards (below hero) */
+.ca-extra-frame,
+.ca-taste-pano,
+.ca-taste-portrait {
+  border-radius: 0.75rem;
+}
+
+.ca-extra-frame img,
+.ca-taste-pano img,
+.ca-taste-portrait img {
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ca-extra-card:hover .ca-extra-frame img,
+.ca-taste-item:hover .ca-taste-pano img,
+.ca-taste-pair-card:hover .ca-taste-portrait img {
+  transform: scale(1.045);
+}
+
+.btn-editorial-link i,
+.ca-taste-link {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+
+.btn-editorial-link:hover i {
+  transform: translateX(4px);
+}
+
+/* 4. Orelune Ritual Process & Metric Counters Section */
+.or-process-section {
+  position: relative;
+  padding: clamp(5rem, 9vw, 8.5rem) clamp(1.5rem, 5vw, 4.5rem);
+  background-color: var(--bg-base);
+  border-top: 1px solid var(--hairline-border);
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.or-process-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+.or-process-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.or-process-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.8vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.or-process-lead {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 44ch;
+  justify-self: end;
+}
+
+/* Metric Counter Strip */
+.or-metrics-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 2rem 0;
+  margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
+  border-top: 1px solid var(--hairline-border);
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.or-metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.or-metric-value {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--primary-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.or-metric-label {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* 4-Step Ritual Process Cards */
+.or-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.or-step-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.25rem;
+  padding: 1.75rem 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--hairline-border);
+  background-color: var(--bg-elevated);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.45s ease,
+              background-color 0.45s ease;
+}
+
+.or-step-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary-gold);
+}
+
+.or-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.or-step-num {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--primary-gold);
+  padding: 0.3rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid var(--hairline-border);
+}
+
+.or-step-icon {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  transition: color 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.or-step-card:hover .or-step-icon {
+  color: var(--primary-gold);
+  transform: scale(1.12);
+}
+
+.or-step-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-main);
+  margin-bottom: 0.6rem;
+}
+
+.or-step-desc {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* 5. Orelune FAQ Accordion Section */
+.or-faq-section {
+  position: relative;
+  padding: clamp(5rem, 9vw, 8.5rem) clamp(1.5rem, 5vw, 4.5rem);
+  background-color: var(--bg-base);
+}
+
+.or-faq-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.or-faq-left {
+  position: sticky;
+  top: 108px;
+}
+
+.or-faq-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.4vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
+.or-faq-sub {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+  max-width: 40ch;
+}
+
+.or-faq-media {
+  aspect-ratio: 4 / 3;
+  max-height: 360px;
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.or-faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hairline-border);
+}
+
+.or-faq-item {
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.or-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-main);
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.3;
+  transition: color 0.35s ease;
+}
+
+.or-faq-trigger:hover {
+  color: var(--primary-gold);
+}
+
+.or-faq-plus {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 9999px;
+  border: 1px solid var(--hairline-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.35s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.or-faq-plus::before,
+.or-faq-plus::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 1.5px;
+  background-color: currentColor;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.or-faq-plus::after {
+  transform: rotate(90deg);
+}
+
+.or-faq-item.is-open .or-faq-plus {
+  border-color: var(--primary-gold);
+  color: var(--primary-gold);
+  transform: rotate(180deg);
+}
+
+.or-faq-item.is-open .or-faq-plus::after {
+  transform: rotate(0deg);
+  opacity: 0;
+}
+
+.or-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.or-faq-item.is-open .or-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.or-faq-panel-inner {
+  overflow: hidden;
+}
+
+.or-faq-answer {
+  padding-bottom: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+
+@media (max-width: 1024px) {
+  .or-process-grid,
+  .or-metrics-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .or-process-header,
+  .or-faq-inner {
+    grid-template-columns: 1fr;
+  }
+  .or-process-lead {
+    justify-self: start;
+  }
+  .or-faq-left {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .or-process-grid,
+  .or-metrics-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   6. ORELUNE ABOUT PAGE (sobre-nosotros.html)
+   ========================================== */
+.or-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  color: #f6f2ec;
+  border-bottom: 1px solid rgba(246, 242, 236, 0.16);
+  padding: 1.15rem clamp(1.5rem, 5vw, 4.5rem);
+}
+
+.or-header #ca-menu-trigger {
+  flex-direction: row;
+  width: auto;
+  height: auto;
+  color: #f6f2ec;
+}
+
+.or-header-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.or-header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: none;
+  border: none;
+  color: #f6f2ec;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  justify-self: start;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.or-header-btn:hover {
+  opacity: 0.78;
+}
+
+.or-header-btn--right {
+  justify-self: end;
+}
+
+.or-header-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+}
+
+.or-header-logo img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.or-about-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(84px + clamp(2rem, 5vw, 4rem)) clamp(1.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.25rem);
+  overflow: hidden;
+  background-color: #0c0a09;
+  color: #f6f2ec;
+}
+
+.or-about-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  will-change: transform;
+}
+
+.or-about-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 9, 8, 0.72) 0%, rgba(10, 9, 8, 0.42) 55%, rgba(10, 9, 8, 0.25) 100%),
+              linear-gradient(180deg, rgba(10, 9, 8, 0.4) 0%, rgba(10, 9, 8, 0.15) 45%, rgba(10, 9, 8, 0.72) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.or-about-hero-main {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1380px;
+  margin: auto;
+  padding: clamp(2rem, 6vh, 4.5rem) 0;
+}
+
+.or-about-hero-content {
+  max-width: 680px;
+}
+
+.or-about-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  color: var(--primary-gold);
+  font-size: 0.85rem;
+  margin-bottom: 0.65rem;
+}
+
+.or-about-hero .or-eyebrow {
+  display: block;
+  color: rgba(246, 242, 236, 0.85);
+  margin-bottom: 1.15rem;
+}
+
+.or-about-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4.6vw, 4.35rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #f6f2ec;
+}
+
+.or-about-hero-footer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.or-about-hero-desc {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: rgba(246, 242, 236, 0.84);
+  max-width: 44ch;
+}
+
+.or-about-pause-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(246, 242, 236, 0.28);
+  background: rgba(10, 9, 8, 0.35);
+  backdrop-filter: blur(8px);
+  color: #f6f2ec;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.or-about-pause-btn:hover {
+  background: rgba(10, 9, 8, 0.65);
+  border-color: var(--primary-gold);
+}
+
+/* Journey Section (Sticky Left + Scrolling Right) */
+.or-journey-section {
+  padding: clamp(5rem, 9vw, 8.5rem) clamp(1.5rem, 5vw, 4.5rem);
+  background-color: var(--bg-base);
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.or-journey-grid {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+  align-items: start;
+}
+
+.or-journey-left {
+  position: sticky;
+  top: 7rem;
+}
+
+.or-journey-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.6vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--text-main);
+  margin-bottom: 1.5rem;
+}
+
+.or-journey-quote {
+  padding: 0;
+  border-left: none;
+  background-color: transparent;
+  border-radius: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.or-journey-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.or-journey-copy {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.or-journey-media-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.or-journey-frame {
+  aspect-ratio: 4 / 5;
+}
+
+.or-journey-wide {
+  aspect-ratio: 16 / 9;
+}
+
+/* Philosophy Section (Sticky Header + Stacked Sticky Cards) */
+.or-philosophy-section {
+  padding: clamp(5rem, 9vw, 8.5rem) clamp(1.5rem, 5vw, 4.5rem);
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.or-philosophy-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.or-philosophy-header {
+  text-align: center;
+  max-width: 36rem;
+  margin: 0 auto clamp(3rem, 5vw, 4.5rem);
+}
+
+.or-philosophy-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--text-main);
+}
+
+.or-philosophy-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.or-philosophy-card {
+  position: sticky;
+  top: calc(92px + var(--stack-index, 0) * 18px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem 2rem;
+  align-items: start;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border-radius: 0.75rem;
+  border: 1px solid var(--hairline-border);
+  background-color: var(--bg-base);
+  box-shadow: none;
+  transition: border-color 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.or-philosophy-card:hover {
+  border-color: var(--primary-gold);
+}
+
+.or-philosophy-num {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--primary-gold);
+}
+
+.or-philosophy-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
+.or-philosophy-card p {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Awards Editorial Grid */
+.or-awards-section {
+  padding: clamp(5rem, 9vw, 8.5rem) clamp(1.5rem, 5vw, 4.5rem);
+  background-color: var(--bg-base);
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.or-awards-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+.or-awards-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.or-awards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.or-award-item {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--hairline-border);
+  background-color: var(--bg-elevated);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+}
+
+.or-award-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-gold);
+}
+
+.or-award-item img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.or-award-item:hover img {
+  transform: scale(1.08);
+}
+
+.or-award-year {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary-gold);
+  margin-bottom: 0.35rem;
+}
+
+.or-award-item h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 0.35rem;
+}
+
+.or-award-item p {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* Final CTA Band */
+.or-cta-section {
+  padding: clamp(5rem, 9vw, 8rem) clamp(1.5rem, 5vw, 4.5rem);
+  background-color: var(--bg-base);
+}
+
+.or-cta-box {
+  max-width: 1120px;
+  margin: 0 auto;
+  text-align: center;
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3rem);
+  border-radius: 1rem;
+  border: 1px solid var(--hairline-border);
+  background-color: var(--bg-elevated);
+}
+
+.or-cta-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
+.or-cta-desc {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 54ch;
+  margin: 0 auto 2.25rem;
+}
+
+.or-cta-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (max-width: 959px) {
+  .or-about-hero-inner,
+  .or-journey-grid,
+  .or-awards-grid,
+  .or-journey-media-pair {
+    grid-template-columns: 1fr;
+  }
+  .or-journey-left {
+    position: static;
+  }
+  .or-philosophy-card {
+    position: static;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+/* ==========================================
+   7. ORELUNE SERVICES PAGE (circuito-de-spa/index.html)
+   ========================================== */
+.or-services-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 236, 0.78);
+}
+
+.or-services-specs strong {
+  color: var(--primary-gold);
+  font-weight: 600;
+}
+
+.or-services-section {
+  padding: clamp(5rem, 9vw, 8.5rem) clamp(1.5rem, 5vw, 4.5rem);
+  background-color: var(--bg-base);
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.or-services-grid {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+  align-items: start;
+}
+
+.or-services-left {
+  position: sticky;
+  top: 7rem;
+}
+
+.or-services-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.6vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text-main);
+  margin-bottom: 1.25rem;
+}
+
+.or-services-lead {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  max-width: 40ch;
+}
+
+.or-services-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.or-service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-bottom: clamp(2rem, 3.5vw, 3rem);
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.or-service-card:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.or-service-media {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+}
+
+.or-service-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.or-service-num {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--primary-gold);
+  padding: 0.28rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid var(--hairline-border);
+}
+
+.or-service-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--text-main);
+}
+
+.or-service-desc {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 58ch;
+}
+
+.or-service-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.or-service-bullets li {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  padding-left: 1rem;
+  position: relative;
+}
+
+.or-service-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--primary-gold);
+}
+
+/* Beneficios (Why section) */
+.or-why-section {
+  padding: clamp(4.5rem, 8vw, 7.5rem) clamp(1.5rem, 5vw, 4.5rem);
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.or-why-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+.or-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.or-why-card {
+  padding: 2rem 1.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--hairline-border);
+  background-color: var(--bg-base);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+}
+
+.or-why-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-gold);
+}
+
+.or-why-icon {
+  font-size: 1.5rem;
+  color: var(--primary-gold);
+  margin-bottom: 1.25rem;
+  display: inline-block;
+}
+
+.or-why-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 0.6rem;
+}
+
+.or-why-card p {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Tarifas Orelune */
+.or-pricing-section {
+  padding: clamp(5rem, 9vw, 8.5rem) clamp(1.5rem, 5vw, 4.5rem);
+  background-color: var(--bg-base);
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.or-pricing-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+.or-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.or-pricing-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2.25rem 2rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--hairline-border);
+  background-color: var(--bg-elevated);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+}
+
+.or-pricing-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary-gold);
+}
+
+.or-pricing-card.is-featured {
+  border-color: var(--primary-gold);
+}
+
+.or-pricing-tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary-gold);
+  margin-bottom: 0.75rem;
+}
+
+.or-pricing-name {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
+.or-pricing-amount {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--primary-gold);
+  margin-bottom: 0.25rem;
+}
+
+.or-pricing-note {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.or-pricing-desc {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+@media (max-width: 959px) {
+  .or-services-grid,
+  .or-why-grid,
+  .or-pricing-grid {
+    grid-template-columns: 1fr;
+  }
+  .or-services-left {
+    position: static;
   }
 }
