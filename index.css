@@ -3973,10 +3973,11 @@ html.ca-gsap-active .place-fig {
    ESTILO "THE EXTRAS THAT COUNT" CASANGELINA.COM · ZERO GRADIENTS
    ========================================== */
 .ca-extras-pinned {
+  --primary-gold: #d4af37;
   position: relative;
   width: 100%;
   height: 100svh;
-  min-height: 700px;
+  min-height: 680px;
   overflow: hidden;
   background-color: #0c0a09;
   color: #f6f2ec;
@@ -3988,6 +3989,8 @@ html.ca-gsap-active .place-fig {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: blur(22px) saturate(0.75);
+  transform: scale(1.08);
   z-index: 0;
 }
 
@@ -3995,22 +3998,23 @@ html.ca-gsap-active .place-fig {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background-color: rgba(10, 9, 8, 0.46);
+  background-color: rgba(10, 9, 8, 0.56);
   pointer-events: none;
 }
 
 /* Encabezado Flotante Superior Derecho */
-.ca-extras-head {
+.ca-extras-header {
   position: absolute;
-  top: clamp(5.5rem, 9vh, 8rem);
+  top: clamp(5.8rem, 10.5vh, 7rem);
   right: clamp(2rem, 6vw, 6.5rem);
-  z-index: 3;
+  z-index: 5;
+  max-width: 680px;
   text-align: right;
   color: #f6f2ec;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 0.45rem;
+  gap: 0.4rem;
   pointer-events: none;
 }
 
@@ -4035,19 +4039,19 @@ html.ca-gsap-active .place-fig {
 .ca-extras-title {
   font-family: var(--font-sans);
   font-weight: 200;
-  font-size: clamp(2.2rem, 4.4vw, 4.4rem);
-  line-height: 1.04;
+  font-size: clamp(1.9rem, 3.3vw, 3.2rem);
+  line-height: 1.06;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #f6f2ec;
-  margin: 0.25rem 0 0 0;
-  max-width: 18ch;
+  margin: 0.2rem 0 0 0;
+  max-width: 22ch;
 }
 
 /* Cinta Horizontal Deslizable (#ca-extras-track) */
 .ca-extras-track {
   position: absolute;
-  bottom: clamp(2.2rem, 4.5vh, 4rem);
+  bottom: clamp(2rem, 4.2vh, 3.75rem);
   left: 0;
   display: flex;
   align-items: flex-end;
@@ -4072,7 +4076,7 @@ html.ca-gsap-active .place-fig {
 .ca-extra-media-wrap {
   position: relative;
   width: 100%;
-  margin-bottom: 1.1rem;
+  margin-bottom: 0;
 }
 
 /* Firma visual de Casa Angelina: etiqueta vertical rotada -90deg al borde inferior izquierdo */
@@ -4084,7 +4088,7 @@ html.ca-gsap-active .place-fig {
   transform: rotate(180deg);
   font-family: var(--font-sans);
   font-weight: 200;
-  font-size: clamp(1.2rem, 1.85vw, 1.8rem);
+  font-size: clamp(1.15rem, 1.7vw, 1.65rem);
   letter-spacing: 0.14em;
   line-height: 1;
   color: #f6f2ec;
@@ -4096,31 +4100,32 @@ html.ca-gsap-active .place-fig {
 
 .ca-extra-frame {
   width: 100%;
+  height: clamp(240px, 34vh, 330px);
   margin: 0;
   border-radius: 0;
   overflow: hidden;
   background-color: #0c0a09;
-  max-height: 46svh;
+  max-height: 37svh;
 }
 
 .ca-extra-h1 .ca-extra-frame {
-  height: 360px;
+  height: min(270px, 32svh);
 }
 
 .ca-extra-h2 .ca-extra-frame {
-  height: 440px;
+  height: min(330px, 37svh);
 }
 
 .ca-extra-h3 .ca-extra-frame {
-  height: 380px;
+  height: min(285px, 33svh);
 }
 
 .ca-extra-h4 .ca-extra-frame {
-  height: 430px;
+  height: min(320px, 36svh);
 }
 
 .ca-extra-h5 .ca-extra-frame {
-  height: 370px;
+  height: min(275px, 32.5svh);
 }
 
 .ca-extra-frame img {
@@ -4141,40 +4146,38 @@ html.ca-gsap-active .place-fig {
   font-size: clamp(1.35rem, 1.75vw, 1.65rem);
   line-height: 1.15;
   color: #f6f2ec;
-  margin: 0 0 0.45rem 0;
+  margin: 1rem 0 0.45rem 0;
 }
 
 .ca-extra-card-desc {
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   font-weight: 300;
-  line-height: 1.6;
-  color: rgba(246, 242, 236, 0.82);
-  margin: 0 0 0.75rem 0;
+  line-height: 1.55;
+  color: rgba(246, 242, 236, 0.85);
+  margin: 0 0 0.85rem 0;
 }
 
 .ca-extra-card-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.15rem;
+  gap: 1.25rem;
 }
 
-.ca-extra-link {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+.ca-extras-pinned .btn-editorial-link {
   color: var(--primary-gold);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(var(--primary-gold-rgb), 0.45);
-  padding-bottom: 0.2rem;
-  transition: color 0.3s ease, border-color 0.3s ease;
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  padding-bottom: 0.3rem;
 }
 
-.ca-extra-link:hover {
+.ca-extras-pinned .btn-editorial-link:hover {
   color: #f6f2ec;
-  border-bottom-color: #f6f2ec;
+}
+
+.ca-extras-pinned .btn-editorial-link::after {
+  background: var(--primary-gold);
 }
 
 /* Fallback limpio en Móvil (< 960px) */
@@ -4185,7 +4188,7 @@ html.ca-gsap-active .place-fig {
     padding-block: 5.5rem 4rem;
   }
 
-  .ca-extras-head {
+  .ca-extras-header {
     position: relative;
     top: auto;
     right: auto;
