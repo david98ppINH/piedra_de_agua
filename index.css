@@ -2667,3 +2667,239 @@ html.ca-gsap-active .place-fig {
 .place-content-block h3 {
   will-change: transform;
 }
+
+/* ==========================================
+   PASO 3 DE 5 — ACTO 3: ESCAPARATE DE EXPERIENCIAS 66/34 SIN CAJAS
+   (.ca-experiences-pin · ZERO GRADIENTS · PURE var(--bg-base))
+   ========================================== */
+.ca-experiences-pin {
+  background-color: var(--bg-base);
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  padding-block: clamp(4.5rem, 8vw, 6.5rem);
+}
+
+@media (min-width: 960px) {
+  .ca-experiences-pin {
+    height: 100svh;
+    padding-block: 0;
+    grid-template-columns: 66fr 34fr;
+    gap: 0;
+    align-items: center;
+  }
+}
+
+/* Columna Izquierda: Visor Fotográfico Full-Bleed Lateral (66%) */
+.ca-exp-stage {
+  width: 100%;
+  height: 54vh;
+  min-height: 320px;
+  margin-left: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  overflow: hidden;
+  position: relative;
+  background-color: #0c0a09;
+}
+
+@media (min-width: 960px) {
+  .ca-exp-stage {
+    height: 80vh;
+    min-height: 520px;
+  }
+}
+
+.ca-exp-media {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  clip-path: inset(100% 0% 0% 0%);
+  z-index: 1;
+  will-change: clip-path;
+}
+
+.ca-exp-media.is-active {
+  clip-path: inset(0% 0% 0% 0%);
+  z-index: 2;
+}
+
+.ca-exp-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+/* Columna Derecha: Narrativa Flotante sin Cajas (34%) */
+.ca-exp-panel {
+  padding-inline: clamp(1.5rem, 4.5vw, 5rem);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.ca-exp-watermark {
+  position: absolute;
+  top: -3rem;
+  right: clamp(1.5rem, 4vw, 4rem);
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: clamp(6.5rem, 12vw, 11rem);
+  line-height: 0.85;
+  color: rgba(var(--primary-gold-rgb), 0.14);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.ca-exp-eyebrow {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  color: var(--primary-gold);
+  text-transform: uppercase;
+}
+
+/* Slides de texto superpuestos en grid 1/1 para altura constante sin saltos */
+.ca-exp-slides {
+  position: relative;
+  z-index: 1;
+  display: grid;
+}
+
+.ca-exp-slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.ca-exp-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ca-exp-slide h3 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 3.8vw, 3.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+  margin-block: 1rem 1.25rem;
+}
+
+.ca-exp-desc {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--text-muted);
+  margin: 0 0 1.5rem 0;
+}
+
+.ca-exp-amenities {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin: 0 0 2rem 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+/* Controles de Capítulo en la Base */
+.ca-exp-controls {
+  position: relative;
+  z-index: 1;
+  margin-top: 2.8rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--hairline-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.ca-exp-chapters {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.ca-exp-dot {
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: 0 0 0.3rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.ca-exp-dot:hover {
+  color: var(--text-main);
+}
+
+.ca-exp-dot.is-active {
+  color: var(--primary-gold);
+  border-bottom-color: var(--primary-gold);
+}
+
+.ca-exp-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.ca-exp-nav-btn {
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.ca-exp-nav-btn:hover {
+  color: var(--primary-gold);
+}
+
+.ca-exp-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}

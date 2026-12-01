@@ -1032,103 +1032,209 @@ function initScrollAnimations() {
     );
   }
 
-  // Showcase de Experiencias: cortina en el panel sticky + parallax sutil en figuras
-  const stickyGallery = document.querySelector('.places-sticky-gallery');
-  if (stickyGallery) {
-    gsap.fromTo(
-      stickyGallery,
-      { clipPath: 'inset(14% 0% 14% 0%)' },
-      {
-        clipPath: 'inset(0% 0% 0% 0%)',
-        duration: 1.4,
-        ease: 'power4.out',
-        clearProps: 'clipPath',
-        scrollTrigger: {
-          trigger: stickyGallery,
-          start: 'top 85%',
-          once: true
-        }
-      }
-    );
-  }
-
   /* ------------------------------------------
-     5. TRANSICIÓN INTERACTIVA EN EXPERIENCIAS (CROSSFADE + ESCALA + MAGNETISMO)
+     5. ACTO 3 — ESCAPARATE DE EXPERIENCIAS 66/34 CON SCROLL PINNING Y CORTINA CLIP-PATH
      ------------------------------------------ */
-  const blocks = gsap.utils.toArray('.place-content-block');
-  const figures = gsap.utils.toArray('.place-fig');
-  let activePlaceIndex = '1';
+  const expSection = document.getElementById('experiencias');
+  if (expSection && expSection.classList.contains('ca-experiences-pin')) {
+    const mediaItems = gsap.utils.toArray('.ca-exp-media', expSection);
+    const slideItems = gsap.utils.toArray('.ca-exp-slide', expSection);
+    const chapterDots = gsap.utils.toArray('.ca-exp-dot', expSection);
+    const watermarkEl = document.getElementById('ca-exp-watermark');
+    const counterEl = document.getElementById('ca-exp-counter');
+    const prevBtn = document.getElementById('ca-exp-prev');
+    const nextBtn = document.getElementById('ca-exp-next');
 
-  function activatePlace(index, animateFig = true) {
-    if (!index) return;
-    const isSame = activePlaceIndex === index;
-    activePlaceIndex = index;
+    const totalExp = mediaItems.length;
+    let currentIdx = 0;
+    let expPinTrigger = null;
+    let isProgrammaticScroll = false;
+    let programmaticTimer = null;
 
-    figures.forEach((fig) => {
-      const figIndex = fig.getAttribute('data-index');
-      if (figIndex === index) {
-        fig.classList.add('active');
-        if (animateFig && !isSame) {
+    function formatChapter(idx) {
+      return String(idx + 1).padStart(2, '0');
+    }
+
+    function syncControls(idx) {
+      const label = formatChapter(idx);
+      if (watermarkEl) watermarkEl.textContent = label;
+      if (counterEl) counterEl.textContent = label;
+
+      chapterDots.forEach((dot, i) => {
+        const isActive = i === idx;
+        dot.classList.toggle('is-active', isActive);
+        if (isActive) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === totalExp - 1;
+    }
+
+    function goToExperience(index) {
+      const targetIdx = Math.max(0, Math.min(totalExp - 1, index));
+      if (targetIdx === currentIdx) return;
+
+      const prevIdx = currentIdx;
+      currentIdx = targetIdx;
+      syncControls(targetIdx);
+
+      // 1. Determinismo total de z-index: 1 ocultas, 2 saliente, 3 entrante
+      const incomingMedia = mediaItems[targetIdx];
+      const outgoingMedia = mediaItems[prevIdx];
+      if (incomingMedia) {
+        gsap.killTweensOf(mediaItems);
+
+        mediaItems.forEach((m, i) => {
+          m.classList.toggle('is-active', i === targetIdx);
+          if (i !== targetIdx && i !== prevIdx) {
+            gsap.set(m, { zIndex: 1, clipPath: 'inset(100% 0% 0% 0%)' });
+          }
+        });
+
+        if (outgoingMedia && outgoingMedia !== incomingMedia) {
+          gsap.set(outgoingMedia, { zIndex: 2, clipPath: 'inset(0% 0% 0% 0%)' });
+        }
+
+        gsap.set(incomingMedia, { zIndex: 3 });
+        gsap.fromTo(
+          incomingMedia,
+          { clipPath: 'inset(100% 0% 0% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 0.95,
+            ease: 'power4.out',
+            overwrite: 'auto',
+            onComplete: () => {
+              if (currentIdx === targetIdx && outgoingMedia && outgoingMedia !== incomingMedia) {
+                gsap.set(outgoingMedia, { clipPath: 'inset(100% 0% 0% 0%)', zIndex: 1 });
+                gsap.set(incomingMedia, { zIndex: 2, clipPath: 'inset(0% 0% 0% 0%)' });
+              }
+            }
+          }
+        );
+
+        const incomingImg = incomingMedia.querySelector('img');
+        if (incomingImg) {
           gsap.fromTo(
-            fig,
-            { scale: 1.08, opacity: 0, zIndex: 2 },
+            incomingImg,
+            { scale: 1.12 },
             {
               scale: 1.0,
-              opacity: 1,
-              duration: 0.85,
+              duration: 1.3,
               ease: 'power3.out',
               overwrite: 'auto'
             }
           );
-        } else {
-          gsap.set(fig, { scale: 1.0, opacity: 1, zIndex: 2 });
-        }
-      } else {
-        fig.classList.remove('active');
-        gsap.to(fig, {
-          opacity: 0,
-          zIndex: 0,
-          duration: 0.55,
-          ease: 'power2.out',
-          overwrite: 'auto'
-        });
-      }
-    });
-
-    blocks.forEach((block) => {
-      const blockIndex = block.getAttribute('data-index');
-      const heading = block.querySelector('h3');
-      if (blockIndex === index) {
-        gsap.to(block, { opacity: 1, duration: 0.45, ease: 'power2.out', overwrite: 'auto' });
-        if (heading) {
-          gsap.to(heading, { x: 18, duration: 0.55, ease: 'power3.out', overwrite: 'auto' });
-        }
-      } else {
-        gsap.to(block, { opacity: 0.3, duration: 0.45, ease: 'power2.out', overwrite: 'auto' });
-        if (heading) {
-          gsap.to(heading, { x: 0, duration: 0.45, ease: 'power2.out', overwrite: 'auto' });
         }
       }
-    });
-  }
 
-  if (blocks.length > 0 && figures.length > 0) {
-    activatePlace(blocks[0].getAttribute('data-index') || '1', false);
-
-    blocks.forEach((block) => {
-      const index = block.getAttribute('data-index');
-
-      ScrollTrigger.create({
-        trigger: block,
-        start: 'top 55%',
-        end: 'bottom 45%',
-        onEnter: () => activatePlace(index, true),
-        onEnterBack: () => activatePlace(index, true)
+      // 2. Bloque de texto entrante con desplazamiento ascendente fluido
+      const incomingSlide = slideItems[targetIdx];
+      slideItems.forEach((slide, i) => {
+        if (i !== targetIdx) {
+          slide.classList.remove('is-active');
+          gsap.set(slide, { opacity: 0, visibility: 'hidden', pointerEvents: 'none' });
+        }
       });
 
-      block.addEventListener('mouseenter', () => activatePlace(index, true));
-      block.addEventListener('click', () => activatePlace(index, true));
+      if (incomingSlide) {
+        incomingSlide.classList.add('is-active');
+        gsap.fromTo(
+          incomingSlide,
+          { y: 26, opacity: 0, visibility: 'visible', pointerEvents: 'auto' },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            ease: 'power3.out',
+            overwrite: 'auto',
+            clearProps: 'transform'
+          }
+        );
+      }
+    }
+
+    function navigateToExperience(targetIdx) {
+      const clamped = Math.max(0, Math.min(totalExp - 1, targetIdx));
+      if (expPinTrigger && window.matchMedia('(min-width: 960px)').matches) {
+        const progressTarget = (clamped + 0.12) / totalExp;
+        const targetScrollY = expPinTrigger.start + progressTarget * (expPinTrigger.end - expPinTrigger.start);
+
+        isProgrammaticScroll = true;
+        if (programmaticTimer) window.clearTimeout(programmaticTimer);
+        programmaticTimer = window.setTimeout(() => {
+          isProgrammaticScroll = false;
+        }, 1000);
+
+        goToExperience(clamped);
+
+        if (window.__caLenis) {
+          window.__caLenis.scrollTo(targetScrollY, {
+            duration: 0.85,
+            onComplete: () => {
+              isProgrammaticScroll = false;
+            }
+          });
+        } else {
+          window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+        }
+      } else {
+        goToExperience(clamped);
+      }
+    }
+
+    // Estado inicial limpio (capítulo 01)
+    syncControls(0);
+    mediaItems.forEach((m, i) => {
+      gsap.set(m, {
+        clipPath: i === 0 ? 'inset(0% 0% 0% 0%)' : 'inset(100% 0% 0% 0%)',
+        zIndex: i === 0 ? 2 : 1
+      });
     });
+
+    // Pinning exclusivo en Desktop (min-width: 960px)
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 960px)', () => {
+      expPinTrigger = ScrollTrigger.create({
+        trigger: '#experiencias',
+        start: 'top top',
+        end: '+=280%',
+        pin: true,
+        scrub: 0.6,
+        onUpdate: (self) => {
+          if (isProgrammaticScroll) return;
+          const idx = Math.min(totalExp - 1, Math.floor(self.progress * totalExp));
+          if (idx !== currentIdx) {
+            goToExperience(idx);
+          }
+        }
+      });
+
+      return () => {
+        expPinTrigger = null;
+      };
+    });
+
+    // Controles manuales (01..04, Anterior, Siguiente)
+    chapterDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-target'), 10);
+        if (!Number.isNaN(idx)) navigateToExperience(idx);
+      });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (currentIdx > 0) navigateToExperience(currentIdx - 1);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (currentIdx < totalExp - 1) navigateToExperience(currentIdx + 1);
+      });
+    }
   }
 
   /* Aparición tipográfica segura (gsap.from con clearProps para cero elementos invisibles) */
