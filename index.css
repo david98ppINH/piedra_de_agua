@@ -2328,34 +2328,37 @@ footer.footer-lux {
   text-align: center;
 }
 
-/* 3. ACTO 2 — BROKEN GRID MONUMENTAL (.ca-broken-manifesto) */
-.ca-broken-manifesto {
+/* 3. PASO A — HERO-TO-BROKEN-GRID MORPH STAGE (.ca-hero-morph-stage) */
+.ca-hero-morph-stage {
+  position: relative;
+  width: 100%;
   background-color: var(--bg-base);
-  padding-block: clamp(7.5rem, 13vw, 13rem);
   overflow: hidden;
-  overflow-x: hidden;
+  padding-bottom: 5rem;
+}
+
+#ca-hero-morph-box {
   position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 0;
+  border-radius: 0;
+  z-index: 5;
+  overflow: hidden;
+  background-color: #0c0a09;
+  will-change: top, left, width, height;
 }
 
-/* Fila Superior Asimétrica: 1.15fr | 0.85fr */
-.ca-broken-row-top {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  align-items: end;
-  gap: clamp(2rem, 5vw, 5rem);
-  width: min(92%, 1480px);
-  margin-inline: auto;
-}
-
-.ca-giant-lockup-left {
+.ca-morph-respira {
   position: relative;
-  min-width: 0;
+  padding: 5rem 1.5rem 2.5rem;
+  z-index: 3;
 }
 
-.ca-giant-lockup-left .ca-giant-word {
+.ca-morph-respira .ca-giant-word {
   font-family: var(--font-sans);
   font-weight: 200;
-  font-size: clamp(4.2rem, 9.8vw, 9.6rem);
+  font-size: clamp(4.2rem, 9.5vw, 9.2rem);
   line-height: 0.88;
   letter-spacing: -0.025em;
   color: rgba(var(--primary-gold-rgb), 0.34);
@@ -2371,30 +2374,20 @@ footer.footer-lux {
   letter-spacing: 0.14em;
   color: var(--text-main);
   display: block;
-  margin-top: -1.1rem;
-  padding-left: clamp(4rem, 12vw, 13rem);
+  margin-top: -0.75rem;
+  padding-left: clamp(1.5rem, 8vw, 11rem);
   position: relative;
   z-index: 2;
 }
 
-.ca-broken-media-top {
-  aspect-ratio: 16 / 7;
-  width: 100%;
-  border-radius: 0;
-  overflow: hidden;
+.ca-morph-row-bottom {
   position: relative;
-  margin: 0;
-}
-
-/* Fila Inferior Asimétrica: 1.45fr (pegada borde izq) | 0.75fr */
-.ca-broken-row-bottom {
-  display: grid;
-  grid-template-columns: 1.45fr 0.75fr;
-  align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
-  margin-top: clamp(3.5rem, 7vw, 6.5rem);
-  margin-left: 0;
-  padding-right: clamp(1.5rem, 4vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-inline: 1.5rem;
+  margin-top: 1.5rem;
+  z-index: 3;
 }
 
 .ca-broken-media-bottom {
@@ -2406,7 +2399,6 @@ footer.footer-lux {
   margin: 0;
 }
 
-.ca-broken-media-top img,
 .ca-broken-media-bottom img {
   position: relative;
   top: -9%;
@@ -2420,12 +2412,13 @@ footer.footer-lux {
 .ca-giant-lockup-right {
   position: relative;
   min-width: 0;
+  text-align: right;
 }
 
 .ca-giant-lockup-right .ca-giant-word {
   font-family: var(--font-sans);
   font-weight: 200;
-  font-size: clamp(3.6rem, 8.2vw, 8rem);
+  font-size: clamp(3.2rem, 6.4vw, 6.6rem);
   line-height: 0.9;
   letter-spacing: -0.025em;
   color: rgba(var(--primary-gold-rgb), 0.34);
@@ -2447,11 +2440,17 @@ footer.footer-lux {
   margin-bottom: 0;
 }
 
-/* Párrafo Manifiesto Centrado + Filete Vertical Dorado */
+.ca-morph-manifesto-foot {
+  position: relative;
+  padding-inline: 1.5rem;
+  margin-top: 4rem;
+  z-index: 3;
+}
+
+/* Párrafo Manifiesto Centrado + Filete Vertical Dorado (56px) */
 .ca-manifesto-copy {
   max-width: 52ch;
-  margin: clamp(4.5rem, 8vw, 7rem) auto 0;
-  padding-inline: 1.5rem;
+  margin: 0 auto;
   text-align: center;
   font-family: var(--font-serif);
   font-size: clamp(1.35rem, 2.1vw, 1.85rem);
@@ -2463,10 +2462,70 @@ footer.footer-lux {
 .ca-manifesto-hairline {
   display: block;
   width: 1px;
-  height: 64px;
+  height: 56px;
   background-color: var(--primary-gold);
-  margin: 2.5rem auto 0;
+  margin: 2rem auto 0;
   opacity: 0.65;
+}
+
+/* Desktop Master Morph Coordinates (min-width: 960px) */
+@media (min-width: 960px) {
+  .ca-hero-morph-stage {
+    height: max(210svh, calc(118svh + 22vw + 24.4vw + 22rem));
+    padding-bottom: 0;
+  }
+
+  #ca-hero-morph-box {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100svh;
+  }
+
+  .ca-morph-respira {
+    position: absolute;
+    left: 6vw;
+    top: 118svh;
+    width: 44vw;
+    padding: 0;
+  }
+
+  .ca-giant-sub {
+    margin-top: -1.05rem;
+    padding-left: clamp(3rem, 9vw, 10rem);
+  }
+
+  .ca-morph-row-bottom {
+    position: absolute;
+    top: max(150svh, calc(118svh + 22vw + 4rem));
+    left: 0;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2vw;
+    padding-left: 0;
+    padding-right: 6vw;
+    margin-top: 0;
+  }
+
+  .ca-broken-media-bottom {
+    width: 64vw;
+    flex-shrink: 0;
+  }
+
+  .ca-giant-lockup-right {
+    width: 28vw;
+  }
+
+  .ca-morph-manifesto-foot {
+    position: absolute;
+    top: max(184svh, calc(118svh + 22vw + 24.4vw + 8.5rem));
+    left: 0;
+    width: 100%;
+    margin-top: 0;
+  }
 }
 
 /* 4. ANCLAJE FLOTANTE INFERIOR IZQUIERDO */

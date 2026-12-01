@@ -213,7 +213,7 @@ function initCasaAngelinaControls() {
 
   // Hero ambient motion pause / resume control
   const ambientBtn = document.getElementById('ca-ambient-toggle');
-  const pureHero = document.getElementById('ca-hero-pure');
+  const pureHero = document.getElementById('ca-hero-morph-box') || document.querySelector('.ca-hero-pure');
   if (ambientBtn && pureHero) {
     ambientBtn.addEventListener('click', () => {
       const paused = pureHero.classList.toggle('is-paused');
@@ -791,7 +791,7 @@ function initScrollAnimations() {
      ------------------------------------------ */
   const heroMedia = document.querySelector('.ca-hero-media');
   const heroRevealTargets = gsap.utils.toArray('.ca-hero-reveal');
-  const pureHero = document.getElementById('ca-hero-pure');
+  const pureHero = document.getElementById('ca-hero-morph-box') || document.querySelector('.ca-hero-pure');
 
   function startAmbientKenBurns() {
     if (!heroMedia) return;
@@ -889,30 +889,134 @@ function initScrollAnimations() {
   }
 
   /* ------------------------------------------
-     3. ACTO 2 — BROKEN GRID MONUMENTAL (RESPIRA / RENUEVA + CORTINA + PARALLAX DIFERENCIAL)
+     3. PASO A — HERO-TO-BROKEN-GRID MORPH CONTINUO (CASANGELINA.COM)
      ------------------------------------------ */
-  const brokenManifesto = document.querySelector('.ca-broken-manifesto');
-  if (brokenManifesto) {
-    const driftRight = brokenManifesto.querySelectorAll('[data-drift="right"]');
-    const driftLeft = brokenManifesto.querySelectorAll('[data-drift="left"]');
+  const morphStage = document.querySelector('.ca-hero-morph-stage');
+  if (morphStage) {
+    const morphBox = document.getElementById('ca-hero-morph-box');
+    const heroFadeEls = morphStage.querySelectorAll('.ca-hero-center, .ca-hero-scroll-base');
+    const heroScrim = morphStage.querySelector('.ca-hero-scrim');
+    const respiraLockup = morphStage.querySelector('.ca-morph-respira');
 
-    driftRight.forEach((word) => {
-      gsap.fromTo(
-        word,
-        { xPercent: -8 },
+    // Morph continuo en Desktop (min-width: 960px)
+    const morphMM = gsap.matchMedia();
+    morphMM.add('(min-width: 960px)', () => {
+      if (!morphBox) return;
+
+      const morphTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: morphStage,
+          start: 'top top',
+          end: () => '+=' + Math.round(window.innerHeight * 1.18),
+          scrub: 0.9,
+          invalidateOnRefresh: true
+        }
+      });
+
+      // 0% -> 25%: firma central y DESLIZA HACIA ABAJO se desvanecen rápido
+      if (heroFadeEls.length > 0) {
+        morphTl.to(
+          heroFadeEls,
+          {
+            opacity: 0,
+            y: -30,
+            duration: 0.25,
+            ease: 'power2.out'
+          },
+          0
+        );
+      }
+
+      // 0% -> 100%: la fotografía protagonista se encoge y aterriza en el hueco derecho junto a RESPIRA
+      morphTl.fromTo(
+        morphBox,
         {
-          xPercent: 8,
-          ease: 'none',
+          top: '0svh',
+          left: '0vw',
+          width: '100vw',
+          height: '100svh'
+        },
+        {
+          top: '118svh',
+          left: '52vw',
+          width: '42vw',
+          height: '22vw',
+          duration: 1,
+          ease: 'power2.inOut'
+        },
+        0
+      );
+
+      if (heroScrim) {
+        morphTl.to(
+          heroScrim,
+          {
+            opacity: 0.14,
+            duration: 1,
+            ease: 'none'
+          },
+          0
+        );
+      }
+
+      // 50% -> 100%: entrada horizontal de RESPIRA + MÁS ALLÁ DE LA SUPERFICIE. a la izquierda
+      if (respiraLockup) {
+        morphTl.fromTo(
+          respiraLockup,
+          { x: -40, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.5,
+            ease: 'power3.out'
+          },
+          0.5
+        );
+      }
+    });
+
+    // Segunda fila: fotografía panorámica ancha (64vw, 21/8) con cortina clip-path horizontal
+    const bottomFrame = morphStage.querySelector('.ca-broken-media-bottom');
+    if (bottomFrame) {
+      gsap.fromTo(
+        bottomFrame,
+        { clipPath: 'inset(0 100% 0 0)' },
+        {
+          clipPath: 'inset(0 0% 0 0)',
+          duration: 1.45,
+          ease: 'power4.out',
+          clearProps: 'clipPath',
           scrollTrigger: {
-            trigger: brokenManifesto,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1.3
+            trigger: bottomFrame,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+            once: true
           }
         }
       );
-    });
 
+      const bottomImg = bottomFrame.querySelector('img');
+      if (bottomImg) {
+        gsap.fromTo(
+          bottomImg,
+          { yPercent: 0, scale: 1.04 },
+          {
+            yPercent: 9,
+            scale: 1.04,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: bottomFrame,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
+          }
+        );
+      }
+    }
+
+    // Deriva horizontal sutil en RENUEVA
+    const driftLeft = morphStage.querySelectorAll('[data-drift="left"]');
     driftLeft.forEach((word) => {
       gsap.fromTo(
         word,
@@ -921,7 +1025,7 @@ function initScrollAnimations() {
           xPercent: -8,
           ease: 'none',
           scrollTrigger: {
-            trigger: brokenManifesto,
+            trigger: '.ca-morph-row-bottom',
             start: 'top bottom',
             end: 'bottom top',
             scrub: 1.3
@@ -929,66 +1033,6 @@ function initScrollAnimations() {
         }
       );
     });
-
-    // Cortina horizontal clip-path en las 2 fotos panorámicas
-    const brokenFrames = brokenManifesto.querySelectorAll('.ca-broken-media-top, .ca-broken-media-bottom');
-    brokenFrames.forEach((frame) => {
-      gsap.fromTo(
-        frame,
-        { clipPath: 'inset(0 100% 0 0)' },
-        {
-          clipPath: 'inset(0 0% 0 0)',
-          duration: 1.45,
-          ease: 'power4.out',
-          clearProps: 'clipPath',
-          scrollTrigger: {
-            trigger: frame,
-            start: 'top 85%',
-            toggleActions: 'play none none none',
-            once: true
-          }
-        }
-      );
-    });
-
-    // Parallax vertical diferencial en direcciones opuestas (-9% superior / +9% inferior)
-    const topBrokenImg = brokenManifesto.querySelector('.ca-broken-media-top img');
-    if (topBrokenImg) {
-      gsap.fromTo(
-        topBrokenImg,
-        { yPercent: 0, scale: 1.04 },
-        {
-          yPercent: -9,
-          scale: 1.04,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.ca-broken-media-top',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true
-          }
-        }
-      );
-    }
-
-    const bottomBrokenImg = brokenManifesto.querySelector('.ca-broken-media-bottom img');
-    if (bottomBrokenImg) {
-      gsap.fromTo(
-        bottomBrokenImg,
-        { yPercent: 0, scale: 1.04 },
-        {
-          yPercent: 9,
-          scale: 1.04,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.ca-broken-media-bottom',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true
-          }
-        }
-      );
-    }
   }
 
   /* ------------------------------------------
@@ -1472,7 +1516,7 @@ function initScrollAnimations() {
 
   /* Aparición tipográfica segura (gsap.from con clearProps para cero elementos invisibles) */
   const editorialTextTargets = [
-    'section:not(.ca-broken-manifesto):not(.ca-hero-pure) h2',
+    'section:not(.ca-hero-morph-stage):not(.ca-hero-pure) h2',
     '.ca-pillar-row',
     '.ca-manifesto-copy',
     '.ca-gastronomy-desc',

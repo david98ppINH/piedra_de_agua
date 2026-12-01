@@ -124,44 +124,39 @@
   <!-- MAIN LAYOUT -->
   <main>
     
-    <!-- HERO 100% PURO (SIN BLOQUES DE TEXTO LATERALES NI CTAs) -->
-    <section class="ca-hero-pure" id="ca-hero-pure">
-      <img class="ca-hero-media" src="https://assets.cdn.filesafe.space/vKgJmIGrNvX9v3gNSYZc/media/6a20f5e3da24932f12014c9a.webp" alt="Piedra de Agua Fuente Termal & Spa" loading="eager" fetchpriority="high">
-      <div class="ca-hero-scrim" aria-hidden="true"></div>
+    <!-- HERO-TO-BROKEN-GRID MORPH UNIFICADO (ESTILO CASANGELINA.COM) -->
+    <section class="ca-hero-morph-stage" id="ca-hero-morph-stage">
+      <!-- Fotografía Principal Protagonista que se encoge al hacer scroll -->
+      <div class="ca-hero-pure" id="ca-hero-morph-box">
+        <img class="ca-hero-media" src="https://assets.cdn.filesafe.space/vKgJmIGrNvX9v3gNSYZc/media/6a20f5e3da24932f12014c9a.webp" alt="Piedra de Agua Fuente Termal & Spa" loading="eager" fetchpriority="high">
+        <div class="ca-hero-scrim" aria-hidden="true"></div>
 
-      <div class="ca-hero-center">
-        <button type="button" id="ca-ambient-toggle" class="ca-ambient-btn ca-hero-reveal" aria-pressed="false" aria-label="Pausar o activar movimiento ambiental">
-          <i class="ph-bold ph-pause"></i>
-        </button>
-        <div class="ca-hero-mask">
-          <h1 class="ca-hero-signature ca-hero-reveal">Piedra de Agua</h1>
+        <div class="ca-hero-center">
+          <button type="button" id="ca-ambient-toggle" class="ca-ambient-btn ca-hero-reveal" aria-pressed="false" aria-label="Pausar o activar movimiento ambiental">
+            <i class="ph-bold ph-pause"></i>
+          </button>
+          <div class="ca-hero-mask">
+            <h1 class="ca-hero-signature ca-hero-reveal">Piedra de Agua</h1>
+          </div>
         </div>
+
+        <a href="#esencia" class="ca-hero-scroll-base ca-hero-reveal" aria-label="Desliza hacia abajo para iniciar la experiencia">
+          <span class="ca-scroll-arrow" aria-hidden="true"></span>
+          <span class="ca-scroll-micro">
+            <span>DESLIZA HACIA ABAJO</span>
+            <span>PARA INICIAR LA EXPERIENCIA</span>
+          </span>
+        </a>
       </div>
 
-      <a href="#esencia" class="ca-hero-scroll-base ca-hero-reveal" aria-label="Desliza hacia abajo para iniciar la experiencia">
-        <span class="ca-scroll-arrow" aria-hidden="true"></span>
-        <span class="ca-scroll-micro">
-          <span>DESLIZA HACIA ABAJO</span>
-          <span>PARA INICIAR LA EXPERIENCIA</span>
-        </span>
-      </a>
-    </section>
-
-    <!-- ACTO 2 — BROKEN GRID MONUMENTAL CON TIPOGRAFÍA GIGANTE Y PARALLAX -->
-    <section class="ca-broken-manifesto" id="esencia">
-      <!-- Fila Superior Asimétrica: 1.15fr | 0.85fr -->
-      <div class="ca-broken-row-top">
-        <div class="ca-giant-lockup-left">
-          <span class="ca-giant-word" data-drift="right">RESPIRA</span>
-          <span class="ca-giant-sub">MÁS ALLÁ DE LA SUPERFICIE.</span>
-        </div>
-        <figure class="ca-broken-media-top">
-          <img src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_48_Banner-0-Panoramica-Tablet-992x920-HomePage.jpg" alt="Aguas termales volcánicas de Piedra de Agua" loading="lazy">
-        </figure>
+      <!-- Fila 1 Izquierda (a la izquierda de la foto del Hero encogida) -->
+      <div class="ca-morph-respira" id="esencia">
+        <span class="ca-giant-word" data-drift="right">RESPIRA</span>
+        <span class="ca-giant-sub">MÁS ALLÁ DE LA SUPERFICIE.</span>
       </div>
 
-      <!-- Fila Inferior Asimétrica: 1.45fr (borde izquierdo) | 0.75fr -->
-      <div class="ca-broken-row-bottom">
+      <!-- Fila 2: Fotografía panorámica izquierda (64vw) + RENUEVA derecha -->
+      <div class="ca-morph-row-bottom">
         <figure class="ca-broken-media-bottom">
           <img src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg" alt="Cuevas volcánicas subterráneas de Piedra de Agua" loading="lazy">
         </figure>
@@ -171,11 +166,13 @@
         </div>
       </div>
 
-      <!-- Párrafo Manifiesto Centrado + Filete Vertical Dorado -->
-      <p class="ca-manifesto-copy">
-        El único Spa Termal en Cuenca desarrollado sobre una vertiente de agua caliente e impresionantes cuevas subterráneas de origen volcánico. Un regalo para el cuerpo y los sentidos.
-      </p>
-      <span class="ca-manifesto-hairline" aria-hidden="true"></span>
+      <!-- Manifiesto Centrado + Filete Vertical Dorado (56px) -->
+      <div class="ca-morph-manifesto-foot">
+        <p class="ca-manifesto-copy">
+          El único Spa Termal en Cuenca desarrollado sobre una vertiente de agua caliente e impresionantes cuevas subterráneas de origen volcánico. Un regalo para el cuerpo y los sentidos.
+        </p>
+        <span class="ca-manifesto-hairline" aria-hidden="true"></span>
+      </div>
     </section>
 
     <!-- ACTO 3 — ESCAPARATE DE EXPERIENCIAS 66/34 SIN CAJAS CON SCROLL PINNING -->
