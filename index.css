@@ -2903,3 +2903,227 @@ html.ca-gsap-active .place-fig {
   opacity: 0.3;
   cursor: default;
 }
+
+/* ==========================================
+   PASO 4 DE 5 — ACTO 4: BANDA PANORÁMICA + 3 PILARES (01 / 02 / 03)
+   ZERO GRADIENTS · OPEN EDITORIAL ARCHITECTURE
+   ========================================== */
+.ca-pillars-act {
+  background-color: var(--bg-base);
+  position: relative;
+}
+
+.ca-panoramic-band {
+  width: 100%;
+  height: 58vh;
+  min-height: 420px;
+  overflow: hidden;
+  position: relative;
+  background-color: #0c0a09;
+}
+
+.ca-panoramic-band img {
+  width: 100%;
+  height: 124%;
+  object-fit: cover;
+  margin-top: -6%;
+  display: block;
+  will-change: transform;
+}
+
+.ca-pillars-wrap {
+  padding-block: clamp(6rem, 10vw, 9.5rem);
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.ca-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(90%, 1440px);
+  margin-inline: auto;
+}
+
+.ca-pillar-item {
+  padding-inline: clamp(1.5rem, 3.5vw, 3.5rem);
+  background: transparent;
+  border: none;
+}
+
+.ca-pillar-item:first-child {
+  padding-left: 0;
+}
+
+.ca-pillar-item:last-child {
+  padding-right: 0;
+}
+
+.ca-pillar-item:nth-child(2),
+.ca-pillar-item:nth-child(3) {
+  border-left: 1px solid var(--hairline-border);
+}
+
+.ca-pillar-index {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--primary-gold);
+  line-height: 1;
+  margin-bottom: 1.35rem;
+}
+
+.ca-pillar-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.1vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-main);
+  margin: 0 0 1rem 0;
+}
+
+.ca-pillar-desc {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ==========================================
+   PASO 4 DE 5 — ACTO 5: GALERÍA ESCALONADA ASIMÉTRICA (STAGGERED GALLERY)
+   ========================================== */
+.ca-staggered-therapies {
+  padding-block: clamp(7.5rem, 12vw, 12rem);
+  width: min(90%, 1440px);
+  margin-inline: auto;
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.ca-stagger-header {
+  text-align: left;
+  margin-bottom: clamp(4rem, 7vw, 6.5rem);
+}
+
+.ca-stagger-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 4.5vw, 4.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+  margin: 1rem 0 1.35rem 0;
+}
+
+.ca-stagger-subtitle {
+  max-width: 54ch;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.ca-stagger-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.85fr 1fr;
+  gap: clamp(2rem, 4.5vw, 5rem);
+  align-items: start;
+}
+
+.ca-stagger-col {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: none;
+  will-change: transform;
+}
+
+.ca-stagger-col-1 {
+  margin-top: 0;
+}
+
+.ca-stagger-col-2 {
+  margin-top: clamp(4.5rem, 8vw, 8.5rem);
+}
+
+.ca-stagger-col-3 {
+  margin-top: clamp(2rem, 4vw, 4.2rem);
+}
+
+.ca-stagger-media {
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  margin: 0 0 1.85rem 0;
+  background-color: var(--bg-elevated-solid);
+  will-change: clip-path;
+}
+
+.ca-ratio-3-4 {
+  aspect-ratio: 3 / 4;
+}
+
+.ca-ratio-4-5 {
+  aspect-ratio: 4 / 5;
+}
+
+.ca-stagger-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+.ca-stagger-item-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.3vw, 2.2rem);
+  line-height: 1.18;
+  color: var(--text-main);
+  margin: 0 0 0.85rem 0;
+}
+
+.ca-stagger-item-desc {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--text-muted);
+  margin: 0 0 1.5rem 0;
+}
+
+/* Responsive < 900px para Actos 4 y 5 */
+@media (max-width: 899px) {
+  .ca-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ca-pillar-item,
+  .ca-pillar-item:first-child,
+  .ca-pillar-item:last-child {
+    padding-inline: 0;
+    padding-block: 2rem;
+  }
+
+  .ca-pillar-item:nth-child(2),
+  .ca-pillar-item:nth-child(3) {
+    border-left: none;
+    border-top: 1px solid var(--hairline-border);
+  }
+
+  .ca-stagger-grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  .ca-stagger-col-1,
+  .ca-stagger-col-2,
+  .ca-stagger-col-3 {
+    margin-top: 0;
+  }
+}

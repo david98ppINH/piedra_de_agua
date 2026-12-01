@@ -1237,10 +1237,100 @@ function initScrollAnimations() {
     }
   }
 
+  /* ------------------------------------------
+     5B. ACTO 4 — BANDA PANORÁMICA FULL-BLEED (PARALLAX VERTICAL -10% -> +10%)
+     ------------------------------------------ */
+  const panoramicBand = document.querySelector('.ca-panoramic-band');
+  const panoramicBandImg = panoramicBand ? panoramicBand.querySelector('img') : null;
+  if (panoramicBand && panoramicBandImg) {
+    gsap.fromTo(
+      panoramicBandImg,
+      { yPercent: -10 },
+      {
+        yPercent: 10,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: panoramicBand,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true
+        }
+      }
+    );
+  }
+
+  /* ------------------------------------------
+     5C. ACTO 5 — GALERÍA ESCALONADA ASIMÉTRICA (VELOCIDADES DIFERENCIALES + CORTINA)
+     ------------------------------------------ */
+  const staggerGrid = document.querySelector('.ca-stagger-grid');
+  if (staggerGrid) {
+    const staggerCols = gsap.utils.toArray('.ca-stagger-col[data-speed]', staggerGrid);
+
+    // Velocidades diferenciales por columna solo en desktop (min-width: 900px)
+    const staggerMM = gsap.matchMedia();
+    staggerMM.add('(min-width: 900px)', () => {
+      staggerCols.forEach((col) => {
+        const speed = parseFloat(col.getAttribute('data-speed') || '0');
+        if (!speed) return;
+        gsap.to(col, {
+          yPercent: speed,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: staggerGrid,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+      });
+    });
+
+    // Cortina de revelado clip-path + zoom inverso en cada fotografía de terapias
+    const staggerFrames = gsap.utils.toArray('.ca-stagger-media', staggerGrid);
+    staggerFrames.forEach((frame) => {
+      const img = frame.querySelector('img');
+
+      gsap.fromTo(
+        frame,
+        { clipPath: 'inset(14% 0% 14% 0%)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 1.4,
+          ease: 'power4.out',
+          clearProps: 'clipPath',
+          scrollTrigger: {
+            trigger: frame,
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+            once: true
+          }
+        }
+      );
+
+      if (img) {
+        gsap.fromTo(
+          img,
+          { scale: 1.12 },
+          {
+            scale: 1.0,
+            duration: 1.4,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: frame,
+              start: 'top 86%',
+              toggleActions: 'play none none none',
+              once: true
+            }
+          }
+        );
+      }
+    });
+  }
+
   /* Aparición tipográfica segura (gsap.from con clearProps para cero elementos invisibles) */
   const editorialTextTargets = [
     'section:not(.ca-broken-manifesto):not(.ca-hero-pure) h2',
-    '.pillar-col',
+    '.ca-pillar-item',
     '.ca-manifesto-copy',
     '.heritage-content p',
     '.awards-strip',
