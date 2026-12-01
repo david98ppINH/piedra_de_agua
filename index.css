@@ -100,16 +100,9 @@ body {
   margin-bottom: 1.5rem;
 }
 
-/* Background Canvas Overlay */
+/* Background Canvas Overlay — Disabled (Zero Gradients Policy) */
 .background-canvas-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -2;
-  pointer-events: none;
-  overflow: hidden;
+  display: none;
 }
 
 .background-canvas-container canvas {
@@ -2932,34 +2925,31 @@ html.ca-gsap-active .place-fig {
 }
 
 .ca-pillars-wrap {
-  padding-block: clamp(6rem, 10vw, 9.5rem);
-  border-bottom: 1px solid var(--hairline-border);
+  padding-block: clamp(5.5rem, 9vw, 8.5rem);
+  background-color: var(--bg-base);
 }
 
-.ca-pillars-grid {
+/* Índice Horizontal Editorial (reemplaza las 3 columnas tradicionales) */
+.ca-pillars-index {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-top: 1px solid var(--hairline-border);
+}
+
+.ca-pillar-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  width: min(90%, 1440px);
-  margin-inline: auto;
-}
-
-.ca-pillar-item {
-  padding-inline: clamp(1.5rem, 3.5vw, 3.5rem);
+  grid-template-columns: 80px 1.1fr 1.4fr;
+  align-items: baseline;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-block: clamp(2.1rem, 3.6vw, 3.2rem);
+  border-bottom: 1px solid var(--hairline-border);
   background: transparent;
-  border: none;
+  transition: border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ca-pillar-item:first-child {
-  padding-left: 0;
-}
-
-.ca-pillar-item:last-child {
-  padding-right: 0;
-}
-
-.ca-pillar-item:nth-child(2),
-.ca-pillar-item:nth-child(3) {
-  border-left: 1px solid var(--hairline-border);
+.ca-pillar-row:hover {
+  border-bottom-color: var(--primary-gold);
 }
 
 .ca-pillar-index {
@@ -2970,16 +2960,22 @@ html.ca-gsap-active .place-fig {
   font-weight: 400;
   color: var(--primary-gold);
   line-height: 1;
-  margin-bottom: 1.35rem;
 }
 
-.ca-pillar-heading {
+.ca-pillar-row-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 2.1vw, 2rem);
-  font-weight: 400;
-  line-height: 1.2;
+  font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   color: var(--text-main);
-  margin: 0 0 1rem 0;
+  margin: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+
+.ca-pillar-row:hover .ca-pillar-row-title {
+  transform: translateX(14px);
+  color: var(--primary-gold);
 }
 
 .ca-pillar-desc {
@@ -2993,11 +2989,12 @@ html.ca-gsap-active .place-fig {
 
 /* ==========================================
    PASO 4 DE 5 — ACTO 5: GALERÍA ESCALONADA ASIMÉTRICA (STAGGERED GALLERY)
+   SOLID var(--bg-base) · ZERO GRADIENTS
    ========================================== */
 .ca-staggered-therapies {
+  background-color: var(--bg-base);
+  width: 100%;
   padding-block: clamp(7.5rem, 12vw, 12rem);
-  width: min(90%, 1440px);
-  margin-inline: auto;
   border-bottom: 1px solid var(--hairline-border);
 }
 
@@ -3542,5 +3539,372 @@ html.ca-gsap-active .place-fig {
 
   .ca-museum-badge {
     height: 54px;
+  }
+}
+
+@media (max-width: 899px) {
+  .ca-pillar-row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+/* ==========================================
+   FOOTER SPLIT INTERACTIVO 100SVH — ESTILO CASANGELINA.COM
+   50% FOTOGRAFÍA FULL-BLEED | 50% BITÁCORA EDITORIAL SÓLIDA
+   ZERO GRADIENTS · PURE SOLIDS & FLAT RGBA
+   ========================================== */
+.ca-footer-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100svh;
+  width: 100%;
+  background-color: var(--bg-base);
+  border-top: 1px solid var(--hairline-border);
+  overflow: hidden;
+}
+
+/* Mitad Izquierda: Full-bleed Fotográfico con Velo Plano */
+.ca-footer-visual {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background-color: #0c0a09;
+  color: #f6f2ec;
+}
+
+.ca-footer-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.ca-footer-scrim {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(10, 9, 8, 0.38);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ca-footer-visual-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(86px + clamp(1.5rem, 2.5vw, 2.5rem)) clamp(2.5rem, 4.5vw, 4.5rem) clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.ca-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ca-footer-brand-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.ca-footer-signature {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  letter-spacing: 0.02em;
+  color: #f6f2ec;
+}
+
+.ca-footer-visual-lower {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.ca-footer-address-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ca-footer-address-line {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: #f6f2ec;
+  margin: 0;
+}
+
+.ca-footer-address-line a {
+  color: #f6f2ec;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(246, 242, 236, 0.4);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.ca-footer-address-line a:hover {
+  color: var(--primary-gold);
+  border-bottom-color: var(--primary-gold);
+}
+
+.ca-footer-legal {
+  margin: 1.75rem 0 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: rgba(246, 242, 236, 0.72);
+}
+
+.ca-footer-vertical-socials {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.ca-footer-vertical-socials a {
+  color: #f6f2ec;
+  font-size: 1.1rem;
+  opacity: 0.85;
+  text-decoration: none;
+  transition: color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.ca-footer-vertical-socials a:hover {
+  color: var(--primary-gold);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* Mitad Derecha: Panel Editorial Tipo Bitácora Casa Angelina */
+.ca-footer-journal {
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  padding: calc(86px + clamp(1.5rem, 2.5vw, 2.5rem)) clamp(2.5rem, 4.5vw, 4.5rem) clamp(2.5rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  will-change: clip-path;
+}
+
+.ca-journal-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ca-journal-year {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: clamp(3.8rem, 6vw, 5.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--text-muted);
+  display: block;
+}
+
+.ca-journal-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 1.45vw, 1.35rem);
+  color: var(--text-main);
+  margin: 0;
+}
+
+/* Tabs Interactivos de Horarios */
+.ca-schedule-box {
+  border-top: 1px solid var(--hairline-border);
+  border-bottom: 1px solid var(--hairline-border);
+  padding-block: 1.5rem;
+}
+
+.ca-schedule-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.ca-schedule-tab {
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: 0 0 0.4rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.ca-schedule-tab:hover {
+  color: var(--text-main);
+}
+
+.ca-schedule-tab.is-active {
+  color: var(--primary-gold);
+  border-bottom-color: var(--primary-gold);
+}
+
+.ca-schedule-hours {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.75rem, 2.6vw, 2.4rem);
+  line-height: 1.15;
+  color: var(--text-main);
+}
+
+.ca-schedule-note {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+/* Matriz de 6 Datos Reales del Santuario (2 filas x 3 columnas) */
+.ca-fact-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem 1.25rem;
+}
+
+.ca-fact-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ca-fact-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--primary-gold);
+  margin-bottom: 0.2rem;
+}
+
+.ca-fact-label {
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ca-fact-value {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 400;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+/* Suscripción Minimalista + Enlaces Rápidos */
+.ca-journal-connect {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ca-journal-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.25rem;
+}
+
+.ca-journal-submit {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--primary-gold);
+  padding: 0.9rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.ca-journal-submit:hover {
+  color: var(--primary-gold);
+}
+
+.ca-journal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.ca-journal-links a {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.ca-journal-links a:hover {
+  color: var(--primary-gold);
+}
+
+/* Franja Inferior de 3 Sellos Oficiales */
+.ca-journal-awards {
+  border-top: 1px solid var(--hairline-border);
+  padding-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  flex-wrap: wrap;
+}
+
+.ca-journal-badge {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Responsive Footer Split */
+@media (max-width: 959px) {
+  .ca-footer-split {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .ca-footer-visual,
+  .ca-footer-visual-inner {
+    min-height: 62vh;
+  }
+}
+
+@media (max-width: 600px) {
+  .ca-fact-matrix {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ca-journal-form {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initHeader();
   initCasaAngelinaControls();
+  initFooterScheduleTabs();
   initCursor();
   initBackgroundCanvas();
   initMobileMenu();
@@ -318,9 +319,63 @@ function initMobileMenu() {
 }
 
 /* ==========================================
-   5. WEBGPU / WEBGL LIQUID GLASS SHADER
+   5. WEBGPU / WEBGL LIQUID GLASS SHADER (DISABLED — ZERO GRADIENTS POLICY)
    ========================================== */
 function initBackgroundCanvas() {
+  return;
+}
+
+/* ==========================================
+   5B. INTERACTIVE SCHEDULE TABS (CASANGELINA.COM SPLIT FOOTER)
+   ========================================== */
+function initFooterScheduleTabs() {
+  const tabs = document.querySelectorAll('.ca-schedule-tab');
+  const hoursEl = document.getElementById('ca-schedule-hours');
+  const noteEl = document.getElementById('ca-schedule-note');
+  if (!tabs.length || !hoursEl) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      if (tab.classList.contains('is-active')) return;
+
+      tabs.forEach((t) => {
+        t.classList.remove('is-active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('is-active');
+      tab.setAttribute('aria-selected', 'true');
+
+      const nextHours = tab.getAttribute('data-hours') || '';
+      const nextNote = tab.getAttribute('data-note') || '';
+
+      if (typeof gsap !== 'undefined' && !prefersReducedMotion) {
+        const displayEl = hoursEl.parentElement;
+        gsap.to(displayEl, {
+          opacity: 0,
+          y: 8,
+          duration: 0.2,
+          ease: 'power2.in',
+          onComplete: () => {
+            hoursEl.textContent = nextHours;
+            if (noteEl) noteEl.textContent = nextNote;
+            gsap.fromTo(
+              displayEl,
+              { opacity: 0, y: 10 },
+              { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', clearProps: 'transform' }
+            );
+          }
+        });
+      } else {
+        hoursEl.textContent = nextHours;
+        if (noteEl) noteEl.textContent = nextNote;
+      }
+    });
+  });
+}
+
+function _legacyInitBackgroundCanvasUnused() {
   const container = document.querySelector('.background-canvas-container');
   if (!container) return;
 
@@ -1391,10 +1446,34 @@ function initScrollAnimations() {
     );
   }
 
+  /* ------------------------------------------
+     5F. FOOTER SPLIT — REVELADO DERECHO DEL PANEL BITÁCORA (CLIP-PATH)
+     ------------------------------------------ */
+  const footerSplit = document.getElementById('ca-footer-split');
+  const footerJournal = document.getElementById('ca-footer-journal');
+  if (footerSplit && footerJournal) {
+    gsap.fromTo(
+      footerJournal,
+      { clipPath: 'inset(0 0 0 100%)' },
+      {
+        clipPath: 'inset(0 0 0 0%)',
+        duration: 1.2,
+        ease: 'power4.out',
+        clearProps: 'clipPath',
+        scrollTrigger: {
+          trigger: footerSplit,
+          start: 'top 82%',
+          toggleActions: 'play none none none',
+          once: true
+        }
+      }
+    );
+  }
+
   /* Aparición tipográfica segura (gsap.from con clearProps para cero elementos invisibles) */
   const editorialTextTargets = [
     'section:not(.ca-broken-manifesto):not(.ca-hero-pure) h2',
-    '.ca-pillar-item',
+    '.ca-pillar-row',
     '.ca-manifesto-copy',
     '.ca-gastronomy-desc',
     '.ca-gastronomy-actions',
