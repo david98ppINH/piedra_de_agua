@@ -1298,7 +1298,7 @@ function initScrollAnimations() {
       expPinTrigger = ScrollTrigger.create({
         trigger: '#experiencias',
         start: 'top top',
-        end: '+=280%',
+        end: '+=260%',
         pin: true,
         scrub: 0.6,
         onUpdate: (self) => {
@@ -1337,7 +1337,34 @@ function initScrollAnimations() {
   }
 
   /* ------------------------------------------
-     5B. ACTO 4 — BANDA PANORÁMICA FULL-BLEED (PARALLAX VERTICAL -10% -> +10%)
+     5B. PASO B — CARRUSEL HORIZONTAL FIJADO (.ca-extras-pinned · CASANGELINA.COM)
+     ------------------------------------------ */
+  const extrasSection = document.querySelector('.ca-extras-pinned');
+  const extrasTrack = document.getElementById('ca-extras-track');
+  if (extrasSection && extrasTrack) {
+    const extrasMM = gsap.matchMedia();
+    extrasMM.add('(min-width: 960px)', () => {
+      gsap.fromTo(
+        extrasTrack,
+        { x: 0 },
+        {
+          x: () => -Math.max(0, extrasTrack.scrollWidth - window.innerWidth),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: extrasSection,
+            start: 'top top',
+            end: '+=220%',
+            pin: true,
+            scrub: 0.9,
+            invalidateOnRefresh: true
+          }
+        }
+      );
+    });
+  }
+
+  /* ------------------------------------------
+     5C. ACTO 4 — BANDA PANORÁMICA FULL-BLEED (LEGACY IF PRESENT)
      ------------------------------------------ */
   const panoramicBand = document.querySelector('.ca-panoramic-band');
   const panoramicBandImg = panoramicBand ? panoramicBand.querySelector('img') : null;
@@ -1516,7 +1543,7 @@ function initScrollAnimations() {
 
   /* Aparición tipográfica segura (gsap.from con clearProps para cero elementos invisibles) */
   const editorialTextTargets = [
-    'section:not(.ca-hero-morph-stage):not(.ca-hero-pure) h2',
+    'section:not(.ca-hero-morph-stage):not(.ca-hero-pure):not(.ca-extras-pinned) h2',
     '.ca-pillar-row',
     '.ca-manifesto-copy',
     '.ca-gastronomy-desc',
