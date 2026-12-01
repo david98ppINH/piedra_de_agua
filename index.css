@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@200;300;400;500;600;700&display=swap');
 
 /* ==========================================
    CSS CUSTOM VARIABLES & PALETTES
@@ -77,6 +77,7 @@ html {
   scroll-behavior: auto;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 body {
@@ -87,20 +88,21 @@ body {
   font-size: var(--fs-body);
   line-height: 1.78;
   letter-spacing: 0.01em;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s ease;
 }
 
-/* Background Canvas Overlay */
+.footer-logo-img {
+  height: 55px;
+  width: auto;
+  max-width: 100%;
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+/* Background Canvas Overlay — Disabled (Zero Gradients Policy) */
 .background-canvas-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -2;
-  pointer-events: none;
-  overflow: hidden;
+  display: none;
 }
 
 .background-canvas-container canvas {
@@ -1852,4 +1854,2722 @@ footer.footer-lux {
   font-weight: 300;
   color: var(--text-main);
   line-height: 1.6;
+}
+
+/* ==========================================
+   CASA ANGELINA EXACT ARCHITECTURE & KINETIC SYSTEM
+   (.ca-nav, #ca-drawer, .ca-hero-pure, .ca-broken-grid, .ca-floating-anchor)
+   ZERO GRADIENTS · PURE SOLIDS & FLAT RGBA
+   ========================================== */
+
+/* 1. CABECERA ULTRA-LIGERA (.ca-nav) */
+.ca-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 86px;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: clamp(1.5rem, 3.5vw, 3.5rem);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #f6f2ec;
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+.ca-nav.scrolled {
+  background-color: var(--bg-base);
+  border: none;
+  box-shadow: none;
+  color: var(--text-main);
+}
+
+.ca-nav.drawer-open {
+  background-color: transparent;
+  color: var(--text-main);
+}
+
+.ca-nav-left,
+.ca-nav-right {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ca-nav-left {
+  gap: clamp(1rem, 2vw, 1.85rem);
+}
+
+.ca-nav-right {
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+}
+
+/* Botón #ca-menu-trigger: 3 líneas horizontales ultrafinas sin texto */
+#ca-menu-trigger {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ca-menu-line {
+  display: block;
+  width: 28px;
+  height: 1px;
+  background-color: currentColor;
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.3s ease;
+}
+
+#ca-menu-trigger.is-open .ca-menu-line:nth-child(1),
+#ca-menu-trigger[aria-expanded="true"] .ca-menu-line:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+#ca-menu-trigger.is-open .ca-menu-line:nth-child(2),
+#ca-menu-trigger[aria-expanded="true"] .ca-menu-line:nth-child(2) {
+  opacity: 0;
+}
+
+#ca-menu-trigger.is-open .ca-menu-line:nth-child(3),
+#ca-menu-trigger[aria-expanded="true"] .ca-menu-line:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Logo compacto junto al menú */
+.ca-nav-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.ca-nav-logo img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+/* Selector minimalista OSCURO | CLARO (estilo english | italiano) */
+.ca-theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  color: inherit;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ca-theme-opt {
+  opacity: 0.55;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.ca-theme-opt.is-active {
+  opacity: 1;
+  color: var(--primary-gold);
+}
+
+.ca-theme-divider {
+  display: inline-block;
+  width: 1px;
+  height: 11px;
+  background-color: currentColor;
+  opacity: 0.4;
+}
+
+/* Enlace editorial fino "boutique volcánica" */
+.ca-editorial-nav-link {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: inherit;
+  text-decoration: none;
+  margin-right: 0.35rem;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.ca-editorial-nav-link:hover {
+  color: var(--primary-gold);
+}
+
+/* 3 Botones circulares 34x34px (Carrito, Instagram, WhatsApp) */
+.ca-nav-circles {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ca-circle-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  color: inherit;
+  background: transparent;
+  text-decoration: none;
+  transition: background-color 0.35s ease,
+              border-color 0.35s ease,
+              color 0.35s ease;
+}
+
+.ca-circle-btn:hover {
+  background-color: var(--primary-gold);
+  border-color: var(--primary-gold);
+  color: #0c0a09;
+}
+
+.ca-circle-btn .cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 50%;
+  background-color: var(--primary-gold);
+  color: #0c0a09;
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* Botón píldora minimalista "reservar ↗" */
+.ca-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.62rem 1.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  background-color: #f6f2ec;
+  color: #0c0a09;
+  border: none;
+  text-decoration: none;
+  line-height: 1;
+  transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s ease;
+}
+
+.ca-pill-btn:hover {
+  background-color: var(--primary-gold);
+  color: #0c0a09;
+}
+
+.ca-nav.scrolled .ca-pill-btn,
+.ca-nav.drawer-open .ca-pill-btn {
+  background-color: var(--text-main);
+  color: var(--bg-base);
+}
+
+.ca-nav.scrolled .ca-pill-btn:hover,
+.ca-nav.drawer-open .ca-pill-btn:hover {
+  background-color: var(--primary-gold);
+  color: #0c0a09;
+}
+
+/* TELÓN DE NAVEGACIÓN FULL-SCREEN (#ca-drawer) */
+#ca-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+  transition: clip-path 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+#ca-drawer.is-open {
+  clip-path: inset(0 0 0% 0);
+  pointer-events: auto;
+}
+
+.ca-drawer-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  height: 100%;
+  padding: 112px clamp(1.5rem, 5vw, 5rem) 3.5rem;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1520px;
+  margin-inline: auto;
+}
+
+.ca-drawer-nav {
+  max-height: 100%;
+  overflow-y: auto;
+  padding-right: 1rem;
+  scrollbar-width: none;
+}
+
+.ca-drawer-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.ca-drawer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ca-drawer-link {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.35;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.35s ease,
+              opacity 0.35s ease;
+}
+
+.ca-drawer-list:hover .ca-drawer-link {
+  opacity: 0.35;
+}
+
+.ca-drawer-list .ca-drawer-link:hover,
+.ca-drawer-list .ca-drawer-link:focus-visible {
+  opacity: 1;
+  transform: translateX(16px);
+  color: var(--primary-gold);
+}
+
+.ca-drawer-visual {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.ca-drawer-frame {
+  aspect-ratio: 4 / 5;
+  max-height: 68vh;
+  width: 100%;
+  max-width: 460px;
+  border-radius: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline-border);
+  background-color: var(--bg-elevated-solid);
+  position: relative;
+}
+
+.ca-drawer-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ca-drawer-frame img.is-swapping {
+  opacity: 0.25;
+  transform: scale(1.03);
+}
+
+/* 2. HERO 100% PURO SIN BLOQUES DE TEXTO LATERALES (.ca-hero-pure) */
+.ca-hero-pure {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background-color: #0c0a09;
+}
+
+.ca-hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  will-change: transform;
+}
+
+.ca-hero-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.ca-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: rgba(10, 9, 8, 0.34);
+  pointer-events: none;
+}
+
+.ca-hero-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  padding-inline: 1.5rem;
+}
+
+.ca-ambient-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(246, 242, 236, 0.55);
+  border-radius: 50%;
+  background-color: transparent;
+  color: #f6f2ec;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.35s ease, color 0.35s ease, background-color 0.35s ease;
+}
+
+.ca-ambient-btn:hover {
+  border-color: var(--primary-gold);
+  color: var(--primary-gold);
+}
+
+.ca-hero-signature {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(3.2rem, 6.4vw, 6.2rem);
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  color: #f6f2ec;
+  margin: 0;
+}
+
+/* Base centrada: Flecha vertical 1px x 26px + micro-texto 2 líneas */
+.ca-hero-scroll-base {
+  position: absolute;
+  left: 50%;
+  bottom: 2.2rem;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: rgba(246, 242, 236, 0.85);
+}
+
+.ca-scroll-arrow {
+  position: relative;
+  width: 1px;
+  height: 26px;
+  background-color: rgba(246, 242, 236, 0.75);
+  display: block;
+}
+
+.ca-scroll-arrow::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid rgba(246, 242, 236, 0.75);
+  border-bottom: 1px solid rgba(246, 242, 236, 0.75);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.ca-scroll-micro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: rgba(246, 242, 236, 0.85);
+  text-align: center;
+}
+
+/* 3. PASO A — HERO-TO-BROKEN-GRID MORPH STAGE (.ca-hero-morph-stage) */
+.ca-hero-morph-stage {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg-base);
+  overflow: hidden;
+  padding-bottom: 5rem;
+}
+
+#ca-hero-morph-box {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 0;
+  border-radius: 0;
+  z-index: 5;
+  overflow: hidden;
+  background-color: #0c0a09;
+  will-change: top, left, width, height;
+}
+
+.ca-morph-respira {
+  position: relative;
+  padding: 5rem 1.5rem 2.5rem;
+  z-index: 3;
+}
+
+.ca-morph-respira .ca-giant-word {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: clamp(4.2rem, 9.5vw, 9.2rem);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  color: rgba(var(--primary-gold-rgb), 0.34);
+  display: block;
+  user-select: none;
+  will-change: transform;
+}
+
+.ca-giant-sub {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(0.95rem, 1.45vw, 1.4rem);
+  letter-spacing: 0.14em;
+  color: var(--text-main);
+  display: block;
+  margin-top: -0.75rem;
+  padding-left: clamp(1.5rem, 8vw, 11rem);
+  position: relative;
+  z-index: 2;
+}
+
+.ca-morph-row-bottom {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-inline: 1.5rem;
+  margin-top: 1.5rem;
+  z-index: 3;
+}
+
+.ca-broken-media-bottom {
+  aspect-ratio: 21 / 8;
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  margin: 0;
+}
+
+.ca-broken-media-bottom img {
+  position: relative;
+  top: -9%;
+  object-fit: cover;
+  width: 100%;
+  height: 118%;
+  display: block;
+  will-change: transform;
+}
+
+.ca-giant-lockup-right {
+  position: relative;
+  min-width: 0;
+  text-align: right;
+}
+
+.ca-giant-lockup-right .ca-giant-word {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: clamp(3.2rem, 6.4vw, 6.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  color: rgba(var(--primary-gold-rgb), 0.34);
+  display: block;
+  text-align: right;
+  user-select: none;
+  will-change: transform;
+}
+
+.ca-giant-title {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(1.8rem, 3.3vw, 3.3rem);
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+  text-align: right;
+  margin-top: 0.6rem;
+  margin-bottom: 0;
+}
+
+.ca-morph-manifesto-foot {
+  position: relative;
+  padding-inline: 1.5rem;
+  margin-top: 4rem;
+  z-index: 3;
+}
+
+/* Párrafo Manifiesto Centrado + Filete Vertical Dorado (56px) */
+.ca-manifesto-copy {
+  max-width: 52ch;
+  margin: 0 auto;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.1vw, 1.85rem);
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.ca-manifesto-hairline {
+  display: block;
+  width: 1px;
+  height: 56px;
+  background-color: var(--primary-gold);
+  margin: 2rem auto 0;
+  opacity: 0.65;
+}
+
+/* Desktop Master Morph Coordinates (min-width: 960px) */
+@media (min-width: 960px) {
+  .ca-hero-morph-stage {
+    height: max(210svh, calc(118svh + 22vw + 24.4vw + 22rem));
+    padding-bottom: 0;
+  }
+
+  #ca-hero-morph-box {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100svh;
+  }
+
+  .ca-morph-respira {
+    position: absolute;
+    left: 6vw;
+    top: 118svh;
+    width: 44vw;
+    padding: 0;
+  }
+
+  .ca-giant-sub {
+    margin-top: -1.05rem;
+    padding-left: clamp(3rem, 9vw, 10rem);
+  }
+
+  .ca-morph-row-bottom {
+    position: absolute;
+    top: max(150svh, calc(118svh + 22vw + 4rem));
+    left: 0;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2vw;
+    padding-left: 0;
+    padding-right: 6vw;
+    margin-top: 0;
+  }
+
+  .ca-broken-media-bottom {
+    width: 64vw;
+    flex-shrink: 0;
+  }
+
+  .ca-giant-lockup-right {
+    width: 28vw;
+  }
+
+  .ca-morph-manifesto-foot {
+    position: absolute;
+    top: max(184svh, calc(118svh + 22vw + 24.4vw + 8.5rem));
+    left: 0;
+    width: 100%;
+    margin-top: 0;
+  }
+}
+
+/* 4. ANCLAJE FLOTANTE INFERIOR IZQUIERDO */
+.ca-floating-anchor {
+  position: fixed;
+  left: 2rem;
+  bottom: 2rem;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.ca-float-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 20px;
+  color: var(--text-main);
+  opacity: 0.65;
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  transition: opacity 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.ca-float-icon:hover {
+  opacity: 1;
+  color: var(--primary-gold);
+  transform: translateY(-2px);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .ca-editorial-nav-link {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .ca-broken-row-top,
+  .ca-broken-row-bottom {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .ca-broken-row-bottom {
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .ca-giant-sub {
+    padding-left: clamp(1.25rem, 6vw, 4rem);
+    margin-top: -0.55rem;
+  }
+}
+
+@media (max-width: 959px) {
+  .ca-drawer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .ca-drawer-visual {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ca-nav {
+    height: 72px;
+    padding-inline: 1.15rem;
+  }
+
+  .ca-theme-switch,
+  .ca-nav-circles {
+    display: none;
+  }
+
+  .ca-nav-logo img {
+    height: 30px;
+  }
+
+  .ca-pill-btn {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.68rem;
+  }
+
+  .ca-floating-anchor {
+    left: 1.2rem;
+    bottom: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ca-preloader {
+    display: none;
+  }
+
+  #ca-drawer {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   KINETIC CHOREOGRAPHY SUPPORT (CASANGELINA.COM)
+   PRELOADER, 1PX READING PROGRESS & GSAP FRAME CONTROLS
+   ZERO GRADIENTS · PURE SOLID SURFACES
+   ========================================== */
+
+/* 1px Golden Reading Progress Bar */
+#ca-reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--primary-gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 1200;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Vertical Curtain Preloader (Solid Surface, Zero Gradients) */
+#ca-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: var(--bg-base);
+  display: grid;
+  place-items: center;
+  clip-path: inset(0 0 0% 0);
+  will-change: clip-path;
+}
+
+#ca-preloader.is-done {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.ca-preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.ca-preloader-logo {
+  height: 62px;
+  width: auto;
+  display: block;
+}
+
+.ca-preloader-line {
+  width: 48px;
+  height: 1px;
+  background-color: var(--primary-gold);
+  display: block;
+}
+
+/* Prevent CSS transitions from fighting GSAP scrub parallax & crossfades */
+html.ca-gsap-active .img-frame-editorial img {
+  position: relative;
+  top: -9%;
+  height: 118%;
+  width: 100%;
+  object-fit: cover;
+  transition: none;
+  will-change: transform;
+}
+
+html.ca-gsap-active .img-frame-editorial:hover img {
+  transform: none;
+}
+
+html.ca-gsap-active .place-fig {
+  transition: none;
+  will-change: transform, opacity;
+}
+
+.place-content-block {
+  cursor: pointer;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.place-content-block h3 {
+  will-change: transform;
+}
+
+/* ==========================================
+   PASO 3 DE 5 — ACTO 3: ESCAPARATE DE EXPERIENCIAS 66/34 SIN CAJAS
+   (.ca-experiences-pin · ZERO GRADIENTS · PURE var(--bg-base))
+   ========================================== */
+.ca-experiences-pin {
+  background-color: var(--bg-base);
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  padding-block: clamp(4.5rem, 8vw, 6.5rem);
+}
+
+@media (min-width: 960px) {
+  .ca-experiences-pin {
+    height: 100svh;
+    padding-block: 0;
+    grid-template-columns: 66fr 34fr;
+    gap: 0;
+    align-items: center;
+  }
+}
+
+/* Columna Izquierda: Visor Fotográfico Full-Bleed Lateral (66%) */
+.ca-exp-stage {
+  width: 100%;
+  height: 54vh;
+  min-height: 320px;
+  margin-left: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  overflow: hidden;
+  position: relative;
+  background-color: #0c0a09;
+}
+
+@media (min-width: 960px) {
+  .ca-exp-stage {
+    height: 80vh;
+    min-height: 520px;
+  }
+}
+
+.ca-exp-media {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  clip-path: inset(100% 0% 0% 0%);
+  z-index: 1;
+  will-change: clip-path;
+}
+
+.ca-exp-media.is-active {
+  clip-path: inset(0% 0% 0% 0%);
+  z-index: 2;
+}
+
+.ca-exp-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+/* Columna Derecha: Narrativa Flotante sin Cajas (34%) */
+.ca-exp-panel {
+  padding-inline: clamp(1.5rem, 4.5vw, 5rem);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.ca-exp-watermark {
+  position: absolute;
+  top: -3rem;
+  right: clamp(1.5rem, 4vw, 4rem);
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: clamp(6.5rem, 12vw, 11rem);
+  line-height: 0.85;
+  color: rgba(var(--primary-gold-rgb), 0.14);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.ca-exp-eyebrow {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  color: var(--primary-gold);
+  text-transform: uppercase;
+}
+
+/* Slides de texto superpuestos en grid 1/1 para altura constante sin saltos */
+.ca-exp-slides {
+  position: relative;
+  z-index: 1;
+  display: grid;
+}
+
+.ca-exp-slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.ca-exp-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ca-exp-slide h3 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 3.8vw, 3.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+  margin-block: 1rem 1.25rem;
+}
+
+.ca-exp-desc {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--text-muted);
+  margin: 0 0 1.5rem 0;
+}
+
+.ca-exp-amenities {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin: 0 0 2rem 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+/* Controles de Capítulo en la Base */
+.ca-exp-controls {
+  position: relative;
+  z-index: 1;
+  margin-top: 2.8rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--hairline-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.ca-exp-chapters {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.ca-exp-dot {
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: 0 0 0.3rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.ca-exp-dot:hover {
+  color: var(--text-main);
+}
+
+.ca-exp-dot.is-active {
+  color: var(--primary-gold);
+  border-bottom-color: var(--primary-gold);
+}
+
+.ca-exp-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.ca-exp-nav-btn {
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.ca-exp-nav-btn:hover {
+  color: var(--primary-gold);
+}
+
+.ca-exp-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* ==========================================
+   PASO 4 DE 5 — ACTO 4: BANDA PANORÁMICA + 3 PILARES (01 / 02 / 03)
+   ZERO GRADIENTS · OPEN EDITORIAL ARCHITECTURE
+   ========================================== */
+.ca-pillars-act {
+  background-color: var(--bg-base);
+  position: relative;
+}
+
+.ca-panoramic-band {
+  width: 100%;
+  height: 58vh;
+  min-height: 420px;
+  overflow: hidden;
+  position: relative;
+  background-color: #0c0a09;
+}
+
+.ca-panoramic-band img {
+  width: 100%;
+  height: 124%;
+  object-fit: cover;
+  margin-top: -6%;
+  display: block;
+  will-change: transform;
+}
+
+.ca-pillars-wrap {
+  padding-block: clamp(5.5rem, 9vw, 8.5rem);
+  background-color: var(--bg-base);
+}
+
+/* Índice Horizontal Editorial (reemplaza las 3 columnas tradicionales) */
+.ca-pillars-index {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-top: 1px solid var(--hairline-border);
+}
+
+.ca-pillar-row {
+  display: grid;
+  grid-template-columns: 80px 1.1fr 1.4fr;
+  align-items: baseline;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-block: clamp(2.1rem, 3.6vw, 3.2rem);
+  border-bottom: 1px solid var(--hairline-border);
+  background: transparent;
+  transition: border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ca-pillar-row:hover {
+  border-bottom-color: var(--primary-gold);
+}
+
+.ca-pillar-index {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--primary-gold);
+  line-height: 1;
+}
+
+.ca-pillar-row-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+  margin: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+
+.ca-pillar-row:hover .ca-pillar-row-title {
+  transform: translateX(14px);
+  color: var(--primary-gold);
+}
+
+.ca-pillar-desc {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ==========================================
+   PASO 4 DE 5 — ACTO 5: GALERÍA ESCALONADA ASIMÉTRICA (STAGGERED GALLERY)
+   SOLID var(--bg-base) · ZERO GRADIENTS
+   ========================================== */
+.ca-staggered-therapies {
+  background-color: var(--bg-base);
+  width: 100%;
+  padding-block: clamp(7.5rem, 12vw, 12rem);
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.ca-stagger-header {
+  text-align: left;
+  margin-bottom: clamp(4rem, 7vw, 6.5rem);
+}
+
+.ca-stagger-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 4.5vw, 4.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+  margin: 1rem 0 1.35rem 0;
+}
+
+.ca-stagger-subtitle {
+  max-width: 54ch;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.ca-stagger-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.85fr 1fr;
+  gap: clamp(2rem, 4.5vw, 5rem);
+  align-items: start;
+}
+
+.ca-stagger-col {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: none;
+  will-change: transform;
+}
+
+.ca-stagger-col-1 {
+  margin-top: 0;
+}
+
+.ca-stagger-col-2 {
+  margin-top: clamp(4.5rem, 8vw, 8.5rem);
+}
+
+.ca-stagger-col-3 {
+  margin-top: clamp(2rem, 4vw, 4.2rem);
+}
+
+.ca-stagger-media {
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  margin: 0 0 1.85rem 0;
+  background-color: var(--bg-elevated-solid);
+  will-change: clip-path;
+}
+
+.ca-ratio-3-4 {
+  aspect-ratio: 3 / 4;
+}
+
+.ca-ratio-4-5 {
+  aspect-ratio: 4 / 5;
+}
+
+.ca-stagger-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+.ca-stagger-item-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.3vw, 2.2rem);
+  line-height: 1.18;
+  color: var(--text-main);
+  margin: 0 0 0.85rem 0;
+}
+
+.ca-stagger-item-desc {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--text-muted);
+  margin: 0 0 1.5rem 0;
+}
+
+/* Responsive < 900px para Actos 4 y 5 */
+@media (max-width: 899px) {
+  .ca-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ca-pillar-item,
+  .ca-pillar-item:first-child,
+  .ca-pillar-item:last-child {
+    padding-inline: 0;
+    padding-block: 2rem;
+  }
+
+  .ca-pillar-item:nth-child(2),
+  .ca-pillar-item:nth-child(3) {
+    border-left: none;
+    border-top: 1px solid var(--hairline-border);
+  }
+
+  .ca-stagger-grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  .ca-stagger-col-1,
+  .ca-stagger-col-2,
+  .ca-stagger-col-3 {
+    margin-top: 0;
+  }
+}
+
+/* ==========================================
+   PASO 5 DE 5 — ACTO 6A: LIBÉLULA RESTAURANTE (5/7 SANGRADO DERECHO)
+   ZERO GRADIENTS · CASA ANGELINA DINING ARCHITECTURE
+   ========================================== */
+.ca-gastronomy {
+  background-color: var(--bg-base);
+  padding-block: clamp(7rem, 12vw, 12rem);
+  border-top: 1px solid var(--hairline-border);
+  overflow: hidden;
+}
+
+.ca-gastronomy-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 6rem);
+  padding-left: max(5%, calc((100vw - 1440px) / 2));
+  padding-right: 0;
+}
+
+.ca-gastronomy-content {
+  padding-right: clamp(0.5rem, 2vw, 2rem);
+}
+
+.ca-gastronomy-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.6rem, 4.5vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--text-main);
+  margin: 1rem 0 1.65rem 0;
+}
+
+.ca-gastronomy-desc {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin: 0 0 1.25rem 0;
+  max-width: 48ch;
+}
+
+.ca-gastronomy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2.25rem;
+  margin-top: 2.25rem;
+}
+
+.ca-gastronomy-media {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  margin: 0;
+  background-color: var(--bg-elevated-solid);
+  will-change: clip-path;
+}
+
+.ca-gastronomy-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+/* ==========================================
+   PASO 5 DE 5 — ACTO 6B: GALARDONES MUSEOGRÁFICOS
+   ========================================== */
+.ca-awards-showcase {
+  position: relative;
+  min-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+  overflow: hidden;
+  background-color: #0c0a09;
+}
+
+.ca-awards-bg {
+  position: absolute;
+  inset: -12% 0;
+  width: 100%;
+  height: 124%;
+  object-fit: cover;
+  z-index: 0;
+  will-change: transform;
+}
+
+.ca-awards-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: rgba(10, 9, 8, 0.56);
+  pointer-events: none;
+}
+
+.ca-awards-top {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+}
+
+.ca-awards-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-eyebrow);
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--primary-gold);
+}
+
+.ca-awards-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.6rem, 4.8vw, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: #f6f2ec;
+  margin: 1rem 0 1.65rem 0;
+}
+
+.ca-awards-desc {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(246, 242, 236, 0.88);
+  max-width: 58ch;
+  margin: 0 0 1.25rem 0;
+}
+
+.ca-awards-desc strong {
+  color: #f6f2ec;
+  font-weight: 500;
+}
+
+.ca-awards-cta {
+  margin-top: 2.25rem;
+}
+
+.ca-awards-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.05rem 2.3rem;
+  border-radius: 0;
+  border: 1px solid rgba(246, 242, 236, 0.58);
+  background-color: transparent;
+  color: #f6f2ec;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.45s ease,
+              color 0.45s ease;
+}
+
+.ca-awards-btn:hover {
+  background-color: var(--primary-gold);
+  border-color: var(--primary-gold);
+  color: #0c0a09;
+}
+
+.ca-awards-museum {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(246, 242, 236, 0.22);
+  padding-top: 2.5rem;
+  margin-top: 4rem;
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  flex-wrap: wrap;
+}
+
+.ca-museum-badge {
+  height: 68px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* ==========================================
+   PASO 5 DE 5 — ACTO 7: BOUTIQUE MINERAL, SUSCRIPCIÓN Y FOOTER ARQUITECTÓNICO
+   ========================================== */
+.ca-boutique-closing {
+  background-color: var(--bg-base);
+  padding-block: clamp(6.5rem, 11vw, 10.5rem);
+  border-top: 1px solid var(--hairline-border);
+}
+
+.ca-boutique-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+
+.ca-boutique-col {
+  padding-right: clamp(2rem, 5vw, 5.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ca-boutique-media {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  margin: 0 0 2.5rem 0;
+}
+
+.ca-newsletter-col {
+  border-left: 1px solid var(--hairline-border);
+  padding-left: clamp(2rem, 5vw, 5.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ca-closing-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 3.4vw, 3.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+  margin: 1rem 0 1.4rem 0;
+}
+
+.ca-closing-desc {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--text-muted);
+  margin: 0 0 1.15rem 0;
+  max-width: 48ch;
+}
+
+.ca-closing-desc-spaced {
+  margin-bottom: 2.25rem;
+}
+
+.ca-newsletter-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.5rem;
+  max-width: 520px;
+}
+
+.ca-newsletter-input {
+  flex: 1 1 240px;
+  border: none;
+  border-bottom: 1px solid var(--hairline-border);
+  background: transparent;
+  border-radius: 0;
+  padding: 0.9rem 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.35s ease;
+}
+
+.ca-newsletter-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.ca-newsletter-input:focus {
+  border-bottom-color: var(--primary-gold);
+}
+
+/* Footer Arquitectónico */
+.footer-lux.ca-footer {
+  background-color: var(--bg-base);
+  border-top: 1px solid var(--hairline-border);
+  padding-block: clamp(4.5rem, 8vw, 7rem) 2.5rem;
+}
+
+.ca-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.85fr 0.85fr 1.1fr;
+  gap: clamp(2.5rem, 4vw, 4rem);
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.ca-footer-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--primary-gold);
+  margin: 0 0 1.5rem 0;
+}
+
+.ca-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ca-footer-list a {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.ca-footer-list a:hover {
+  color: var(--primary-gold);
+}
+
+.ca-footer-text {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin: 0 0 1rem 0;
+}
+
+.ca-footer-schedule {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--primary-gold);
+  margin: 0 0 0.5rem 0;
+}
+
+.ca-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-top: 2rem;
+}
+
+.ca-footer-copy {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Responsive Actos 6 y 7 */
+@media (max-width: 959px) {
+  .ca-gastronomy-grid {
+    grid-template-columns: 1fr;
+    padding-inline: clamp(1.5rem, 5vw, 3rem);
+    gap: 3rem;
+  }
+
+  .ca-gastronomy-content {
+    padding-right: 0;
+  }
+
+  .ca-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 899px) {
+  .ca-boutique-grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  .ca-boutique-col {
+    padding-right: 0;
+  }
+
+  .ca-newsletter-col {
+    border-left: none;
+    border-top: 1px solid var(--hairline-border);
+    padding-left: 0;
+    padding-top: 3.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .ca-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ca-museum-badge {
+    height: 54px;
+  }
+}
+
+@media (max-width: 899px) {
+  .ca-pillar-row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+/* ==========================================
+   FOOTER SPLIT INTERACTIVO 100SVH — ESTILO CASANGELINA.COM
+   50% FOTOGRAFÍA FULL-BLEED | 50% BITÁCORA EDITORIAL SÓLIDA
+   ZERO GRADIENTS · PURE SOLIDS & FLAT RGBA
+   ========================================== */
+.ca-footer-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100svh;
+  width: 100%;
+  background-color: var(--bg-base);
+  border-top: 1px solid var(--hairline-border);
+  overflow: hidden;
+}
+
+/* Mitad Izquierda: Full-bleed Fotográfico con Velo Plano */
+.ca-footer-visual {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background-color: #0c0a09;
+  color: #f6f2ec;
+}
+
+.ca-footer-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.ca-footer-scrim {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(10, 9, 8, 0.38);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ca-footer-visual-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(86px + clamp(1.5rem, 2.5vw, 2.5rem)) clamp(2.5rem, 4.5vw, 4.5rem) clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.ca-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ca-footer-brand-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.ca-footer-signature {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  letter-spacing: 0.02em;
+  color: #f6f2ec;
+}
+
+.ca-footer-visual-lower {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.ca-footer-address-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ca-footer-address-line {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: #f6f2ec;
+  margin: 0;
+}
+
+.ca-footer-address-line a {
+  color: #f6f2ec;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(246, 242, 236, 0.4);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.ca-footer-address-line a:hover {
+  color: var(--primary-gold);
+  border-bottom-color: var(--primary-gold);
+}
+
+.ca-footer-legal {
+  margin: 1.75rem 0 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: rgba(246, 242, 236, 0.72);
+}
+
+.ca-footer-vertical-socials {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.ca-footer-vertical-socials a {
+  color: #f6f2ec;
+  font-size: 1.1rem;
+  opacity: 0.85;
+  text-decoration: none;
+  transition: color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.ca-footer-vertical-socials a:hover {
+  color: var(--primary-gold);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* Mitad Derecha: Panel Editorial Tipo Bitácora Casa Angelina */
+.ca-footer-journal {
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  padding: calc(86px + clamp(1.5rem, 2.5vw, 2.5rem)) clamp(2.5rem, 4.5vw, 4.5rem) clamp(2.5rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  will-change: clip-path;
+}
+
+.ca-journal-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ca-journal-year {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: clamp(3.8rem, 6vw, 5.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--text-muted);
+  display: block;
+}
+
+.ca-journal-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 1.45vw, 1.35rem);
+  color: var(--text-main);
+  margin: 0;
+}
+
+/* Tabs Interactivos de Horarios */
+.ca-schedule-box {
+  border-top: 1px solid var(--hairline-border);
+  border-bottom: 1px solid var(--hairline-border);
+  padding-block: 1.5rem;
+}
+
+.ca-schedule-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.ca-schedule-tab {
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: 0 0 0.4rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.ca-schedule-tab:hover {
+  color: var(--text-main);
+}
+
+.ca-schedule-tab.is-active {
+  color: var(--primary-gold);
+  border-bottom-color: var(--primary-gold);
+}
+
+.ca-schedule-hours {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.75rem, 2.6vw, 2.4rem);
+  line-height: 1.15;
+  color: var(--text-main);
+}
+
+.ca-schedule-note {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+/* Matriz de 6 Datos Reales del Santuario (2 filas x 3 columnas) */
+.ca-fact-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem 1.25rem;
+}
+
+.ca-fact-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ca-fact-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--primary-gold);
+  margin-bottom: 0.2rem;
+}
+
+.ca-fact-label {
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ca-fact-value {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 400;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+/* Suscripción Minimalista + Enlaces Rápidos */
+.ca-journal-connect {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ca-journal-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.25rem;
+}
+
+.ca-journal-submit {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--primary-gold);
+  padding: 0.9rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.ca-journal-submit:hover {
+  color: var(--primary-gold);
+}
+
+.ca-journal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.ca-journal-links a {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.ca-journal-links a:hover {
+  color: var(--primary-gold);
+}
+
+/* Franja Inferior de 3 Sellos Oficiales */
+.ca-journal-awards {
+  border-top: 1px solid var(--hairline-border);
+  padding-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  flex-wrap: wrap;
+}
+
+.ca-journal-badge {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Responsive Footer Split */
+@media (max-width: 959px) {
+  .ca-footer-split {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .ca-footer-visual,
+  .ca-footer-visual-inner {
+    min-height: 62vh;
+  }
+}
+
+@media (max-width: 600px) {
+  .ca-fact-matrix {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ca-journal-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ==========================================
+   PASO B — CARRUSEL HORIZONTAL FIJADO (.ca-extras-pinned)
+   ESTILO "THE EXTRAS THAT COUNT" CASANGELINA.COM · ZERO GRADIENTS
+   ========================================== */
+.ca-extras-pinned {
+  --primary-gold: #d4af37;
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 680px;
+  overflow: hidden;
+  background-color: #0c0a09;
+  color: #f6f2ec;
+}
+
+.ca-extras-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(22px) saturate(0.75);
+  transform: scale(1.08);
+  z-index: 0;
+}
+
+.ca-extras-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: rgba(10, 9, 8, 0.56);
+  pointer-events: none;
+}
+
+/* Encabezado Flotante Superior Derecho */
+.ca-extras-header {
+  position: absolute;
+  top: clamp(5.8rem, 10.5vh, 7rem);
+  right: clamp(2rem, 6vw, 6.5rem);
+  z-index: 5;
+  max-width: 680px;
+  text-align: right;
+  color: #f6f2ec;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+
+.ca-extras-eyebrow {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.25rem;
+  color: var(--primary-gold);
+  line-height: 1.1;
+}
+
+.ca-extras-sub {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 236, 0.85);
+}
+
+.ca-extras-title {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: clamp(1.9rem, 3.3vw, 3.2rem);
+  line-height: 1.06;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f6f2ec;
+  margin: 0.2rem 0 0 0;
+  max-width: 22ch;
+}
+
+/* Cinta Horizontal Deslizable (#ca-extras-track) */
+.ca-extras-track {
+  position: absolute;
+  bottom: clamp(2rem, 4.2vh, 3.75rem);
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(3.25rem, 5.5vw, 6rem);
+  padding-left: 12vw;
+  padding-right: 18vw;
+  z-index: 4;
+  will-change: transform;
+}
+
+.ca-extra-card {
+  flex: 0 0 auto;
+  width: clamp(260px, 24vw, 340px);
+  padding-left: 2.25rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ca-extra-media-wrap {
+  position: relative;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+/* Firma visual de Casa Angelina: etiqueta vertical rotada -90deg al borde inferior izquierdo */
+.ca-extra-vlabel {
+  position: absolute;
+  left: -2.25rem;
+  bottom: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: clamp(1.15rem, 1.7vw, 1.65rem);
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: #f6f2ec;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+.ca-extra-frame {
+  width: 100%;
+  height: clamp(240px, 34vh, 330px);
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background-color: #0c0a09;
+  max-height: 37svh;
+}
+
+.ca-extra-h1 .ca-extra-frame {
+  height: min(270px, 32svh);
+}
+
+.ca-extra-h2 .ca-extra-frame {
+  height: min(330px, 37svh);
+}
+
+.ca-extra-h3 .ca-extra-frame {
+  height: min(285px, 33svh);
+}
+
+.ca-extra-h4 .ca-extra-frame {
+  height: min(320px, 36svh);
+}
+
+.ca-extra-h5 .ca-extra-frame {
+  height: min(275px, 32.5svh);
+}
+
+.ca-extra-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ca-extra-card:hover .ca-extra-frame img {
+  transform: scale(1.05);
+}
+
+.ca-extra-card-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 1.75vw, 1.65rem);
+  line-height: 1.15;
+  color: #f6f2ec;
+  margin: 1rem 0 0.45rem 0;
+}
+
+.ca-extra-card-desc {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: rgba(246, 242, 236, 0.85);
+  margin: 0 0 0.85rem 0;
+}
+
+.ca-extra-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.ca-extras-pinned .btn-editorial-link {
+  color: var(--primary-gold);
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  padding-bottom: 0.3rem;
+}
+
+.ca-extras-pinned .btn-editorial-link:hover {
+  color: #f6f2ec;
+}
+
+.ca-extras-pinned .btn-editorial-link::after {
+  background: var(--primary-gold);
+}
+
+/* Fallback limpio en Móvil (< 960px) */
+@media (max-width: 959px) {
+  .ca-extras-pinned {
+    height: auto;
+    min-height: 0;
+    padding-block: 5.5rem 4rem;
+  }
+
+  .ca-extras-header {
+    position: relative;
+    top: auto;
+    right: auto;
+    padding-inline: 1.5rem;
+    margin-bottom: 2.75rem;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .ca-extras-track {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    overflow-x: auto;
+    padding-inline: 1.5rem;
+    gap: 2.25rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .ca-extras-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ca-extra-frame {
+    max-height: 360px;
+  }
+}
+
+/* ==========================================
+   PASO C — SECCIÓN GASTRONOMÍA & BOUTIQUE STICKY (.ca-taste-sticky)
+   ESTILO "TASTE" CASANGELINA.COM · SOLID #0c0a09 · ZERO GRADIENTS
+   ========================================== */
+.ca-taste-sticky {
+  background-color: #0c0a09;
+  color: #f6f2ec;
+  padding-block: clamp(7rem, 12vw, 12rem);
+  position: relative;
+  overflow-x: clip;
+}
+
+.ca-taste-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  width: min(90%, 1440px);
+  margin-inline: auto;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .ca-taste-grid {
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: clamp(3rem, 6vw, 7rem);
+  }
+}
+
+/* Columna Izquierda: Galería Vertical */
+.ca-taste-feed {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4.5rem, 8vw, 8rem);
+}
+
+.ca-taste-item {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: none;
+}
+
+.ca-taste-pano {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  margin: 0;
+  background-color: #161311;
+}
+
+.ca-taste-caption {
+  text-align: center;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ca-taste-item-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.8rem, 2.7vw, 2.5rem);
+  line-height: 1.12;
+  color: #f6f2ec;
+  margin: 0;
+}
+
+.ca-taste-item-sub {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 236, 0.62);
+  margin: 0;
+}
+
+.ca-taste-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+  padding-bottom: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f6f2ec;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(246, 242, 236, 0.45);
+  transition: color 0.35s ease, border-color 0.35s ease;
+}
+
+.ca-taste-link:hover {
+  color: var(--primary-gold);
+  border-bottom-color: var(--primary-gold);
+}
+
+/* Bloque 2: Dos fotografías en paralelo (4/5) */
+.ca-taste-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 640px) {
+  .ca-taste-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ca-taste-pair-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ca-taste-portrait {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  background-color: #161311;
+}
+
+.ca-taste-pair-caption {
+  margin-top: 1.15rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.1rem;
+  color: rgba(246, 242, 236, 0.8);
+  text-align: center;
+}
+
+/* Columna Derecha: Narrativa Sticky */
+.ca-taste-sticky-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (min-width: 960px) {
+  .ca-taste-sticky-col {
+    position: sticky;
+    top: 18vh;
+  }
+}
+
+.ca-taste-eyebrow {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(2.4rem, 3.8vw, 3.6rem);
+  line-height: 1.05;
+  color: #f6f2ec;
+  display: block;
+}
+
+.ca-taste-copy-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.ca-taste-desc {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.82;
+  color: rgba(246, 242, 236, 0.84);
+  margin: 0;
+}
+
+.ca-taste-desc strong {
+  color: #f6f2ec;
+  font-weight: 500;
+}
+
+.ca-taste-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.ca-taste-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 1.85rem;
+  border-radius: 0;
+  border: 1px solid rgba(246, 242, 236, 0.52);
+  background-color: transparent;
+  color: #f6f2ec;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.4s ease,
+              color 0.4s ease;
+}
+
+.ca-taste-btn:hover {
+  background-color: var(--primary-gold);
+  border-color: var(--primary-gold);
+  color: #0c0a09;
+}
+
+/* ==========================================
+   PASO C — FOOTER EN DOS ESTADOS ANIMADOS (.ca-footer-stage)
+   100% FULL-BLEED BASE -> TELÓN DERECHO DESLIZABLE 2026
+   ZERO GRADIENTS · PURE SOLIDS & FLAT RGBA
+   ========================================== */
+.ca-footer-stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 680px;
+  overflow: hidden;
+  background-color: #0c0a09;
+}
+
+/* Capa 1: Fotografía Full-Bleed Base (100vw x 100svh) */
+.ca-footer-base {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  color: #f6f2ec;
+}
+
+.ca-footer-base .ca-footer-scrim {
+  background-color: rgba(10, 9, 8, 0.36);
+}
+
+.ca-footer-base-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(86px + clamp(1.5rem, 2.5vw, 2.5rem)) clamp(2rem, 4.5vw, 4.5rem) clamp(2.25rem, 4vw, 3.5rem);
+}
+
+/* Capa 2: Telón Derecho Deslizable (#ca-footer-drawer, 50vw x 100svh) */
+.ca-footer-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50vw;
+  height: 100svh;
+  z-index: 2;
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  border-left: 1px solid var(--hairline-border);
+  padding: calc(86px + clamp(1.25rem, 2vw, 2rem)) clamp(2.5rem, 4.5vw, 4.5rem) clamp(2rem, 3.5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.65rem;
+  overflow-y: auto;
+  transform: translateX(100%);
+  will-change: transform;
+}
+
+/* Estado overlay cuando el usuario pulsa "reservar ↗" desde cualquier parte de la página */
+.ca-footer-drawer.is-overlay-open {
+  position: fixed;
+  z-index: 1050;
+  transform: translateX(0%) !important;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ca-journal-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ca-drawer-close-btn {
+  display: none;
+  background: none;
+  border: 1px solid var(--hairline-border);
+  width: 36px;
+  height: 36px;
+  color: var(--text-main);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.ca-drawer-close-btn:hover {
+  color: var(--primary-gold);
+  border-color: var(--primary-gold);
+}
+
+.ca-footer-drawer.is-overlay-open .ca-drawer-close-btn {
+  display: inline-flex;
+}
+
+/* Ajuste año monumental 2026 en #ca-footer-drawer */
+.ca-footer-drawer .ca-journal-year {
+  font-size: clamp(3.6rem, 5.5vw, 5.4rem);
+  line-height: 0.9;
+}
+
+/* Responsive Móvil (< 960px): Base + Telón apilados limpiamente sin bloquear acceso */
+@media (max-width: 959px) {
+  .ca-footer-stage {
+    height: auto;
+    min-height: 0;
+  }
+
+  .ca-footer-base {
+    min-height: 68vh;
+  }
+
+  .ca-footer-base-inner {
+    min-height: 68vh;
+  }
+
+  .ca-footer-drawer {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    height: auto;
+    transform: none;
+    border-left: none;
+    border-top: 1px solid var(--hairline-border);
+    padding: 3rem 1.5rem;
+  }
+
+  .ca-footer-drawer.is-overlay-open {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100vw;
+    height: 100svh;
+    padding: calc(86px + 1.5rem) 1.5rem 2.5rem;
+  }
 }
