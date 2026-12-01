@@ -16,280 +16,170 @@
   
   <!-- Core Design System -->
   <link rel="stylesheet" href="index.css">
-  
-  <style>
-    /* Hero Section Specifics (Editorial Full-Bleed - Casa Angelina) */
-    .hero-home {
-      min-height: 100svh;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 0;
-      overflow: hidden;
-    }
-
-    .hero-bg-image {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-      filter: brightness(0.65) saturate(1.05);
-      transition: transform 14s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .hero-home:hover .hero-bg-image {
-      transform: scale(1.04);
-    }
-
-    [data-theme="light"] .hero-bg-image {
-      filter: brightness(0.68) saturate(1.08);
-    }
-
-    /* Velo fotográfico plano (CERO degradados) */
-    .hero-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-      background-color: rgba(10, 9, 8, 0.42);
-      pointer-events: none;
-    }
-
-    [data-theme="light"] .hero-overlay {
-      background-color: rgba(10, 9, 8, 0.42);
-    }
-
-    .hero-content-wrap {
-      max-width: 720px;
-      z-index: 10;
-      position: relative;
-    }
-
-    .hero-home .hero-content-wrap h1 {
-      color: #f6f2ec;
-      font-family: var(--font-serif);
-      font-weight: 300;
-      font-size: clamp(3.4rem, 6.4vw, 6.6rem);
-      line-height: 1.02;
-      letter-spacing: -0.015em;
-      max-width: 14ch;
-      margin: 0.85rem 0 1.5rem 0;
-    }
-
-    .hero-home .hero-content-wrap p {
-      color: rgba(246, 242, 236, 0.88);
-      font-family: var(--font-sans);
-      font-size: var(--fs-body);
-      font-weight: 300;
-      line-height: 1.78;
-      max-width: 52ch;
-      margin-bottom: 2.5rem;
-    }
-
-    .hero-home .hero-content-wrap .eyebrow-lux {
-      color: #f6f2ec;
-      letter-spacing: 0.28em;
-      font-size: var(--fs-eyebrow);
-      text-transform: uppercase;
-      font-weight: 400;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
-
-    .hero-home .hero-content-wrap .eyebrow-line {
-      width: 32px;
-      height: 1px;
-      background-color: var(--primary-gold);
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
-    /* CTAs transparentes sobre fotografía con hover sólido dorado */
-    .hero-home .btn-lux {
-      border-radius: 0;
-      border: 1px solid rgba(246, 242, 236, 0.55);
-      background-color: transparent;
-      color: #f6f2ec;
-      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.45s ease, border-color 0.45s ease;
-    }
-
-    .hero-home .btn-lux:hover {
-      background-color: var(--primary-gold);
-      border-color: var(--primary-gold);
-      color: #0c0a09;
-    }
-
-    .hero-home .btn-lux-secondary {
-      border-color: rgba(246, 242, 236, 0.35);
-      background-color: transparent;
-      color: #f6f2ec;
-    }
-
-    .hero-home .btn-lux-secondary:hover {
-      background-color: var(--primary-gold);
-      border-color: var(--primary-gold);
-      color: #0c0a09;
-    }
-
-    /* Indicador vertical de scroll minimalista (Casa Angelina) */
-    .hero-scroll-indicator {
-      position: absolute;
-      right: clamp(2rem, 5vw, 4rem);
-      bottom: clamp(3rem, 6vh, 5rem);
-      z-index: 10;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .hero-scroll-line {
-      width: 1px;
-      height: 56px;
-      background-color: rgba(246, 242, 236, 0.5);
-      transform-origin: top;
-      animation: heroScrollPulse 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-    }
-
-    @keyframes heroScrollPulse {
-      0% {
-        transform: scaleY(0);
-        transform-origin: top;
-        opacity: 0.3;
-      }
-      50% {
-        transform: scaleY(1);
-        transform-origin: top;
-        opacity: 1;
-      }
-      50.1% {
-        transform-origin: bottom;
-      }
-      100% {
-        transform: scaleY(0);
-        transform-origin: bottom;
-        opacity: 0.3;
-      }
-    }
-
-    /* Teaser & Scroller Elements (Cero Degradados) */
-    .feature-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .split-image-panel {
-      position: relative;
-      border-radius: 0;
-      overflow: hidden;
-      box-shadow: none;
-    }
-
-    .split-image-panel img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .split-image-panel:hover img {
-      transform: scale(1.04);
-    }
-  </style>
 </head>
 <body>
+
+  <!-- INDICADOR DE PROGRESO DE LECTURA ULTRAFINO (1px) -->
+  <div id="ca-reading-progress" aria-hidden="true"></div>
+
+  <!-- PRELOADER DE TELÓN VERTICAL (COLOR SÓLIDO, CERO DEGRADADOS) -->
+  <div id="ca-preloader" aria-hidden="true">
+    <div class="ca-preloader-inner">
+      <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua" class="ca-preloader-logo">
+      <span class="ca-preloader-line"></span>
+    </div>
+  </div>
 
   <!-- Background WebGPU Canvas -->
   <div class="background-canvas-container"></div>
   <div class="volcanic-noise"></div>
 
-  <!-- FIXED LUXURY HEADER -->
-  <header class="header-nav">
-    <a href="index.html" class="nav-logo" aria-label="Piedra de Agua Logo">
-      <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua Logo">
-    </a>
-
-    <!-- Desktop Navigation Links -->
-    <nav class="nav-links">
-      <a href="index.html" class="nav-item active">Home</a>
-      <a href="sobre-nosotros.html" class="nav-item">Nosotros</a>
-      
-      <!-- Experiences Dropdown -->
-      <div class="nav-dropdown">
-        <a href="#" class="nav-item flex-center nav-dropdown-trigger">
-          Experiencias <i class="ph-bold ph-caret-down nav-dropdown-caret"></i>
-        </a>
-        <div class="nav-dropdown-content">
-          <a href="circuito-de-spa.html">Circuito de Spa</a>
-          <a href="roca-dorada.html">Roca Dorada</a>
-          <a href="tour-termal-subterraneo.html">Tour Subterráneo</a>
-          <a href="terapias-especiales.html">Terapias Especiales</a>
-          <a href="masajes-de-relajacion.html">Masajes de Relajación</a>
-          <a href="piscina-termal.html">Piscina Termal</a>
-          <a href="libelula-restaurante.html">Libélula Restaurante</a>
-        </div>
-      </div>
-      
-      <a href="tienda.html" class="nav-item">Tienda</a>
-      <a href="contactos.html" class="nav-item">Contactos</a>
-    </nav>
-
-    <!-- Header Actions (Search, Dark/Light Toggle, Cart) -->
-    <div class="header-utils">
-      <!-- Theme toggle -->
-      <button id="theme-toggle" class="icon-btn" aria-label="Cambiar tema">
-        <i class="ph-bold ph-sun"></i>
+  <!-- CABECERA ULTRA-LIGERA ESTILO CASANGELINA.COM -->
+  <header class="ca-nav" id="ca-nav">
+    <!-- Grupo Izquierdo: 3 líneas ultrafinas + Logo + Selector OSCURO | CLARO -->
+    <div class="ca-nav-left">
+      <button type="button" id="ca-menu-trigger" aria-expanded="false" aria-controls="ca-drawer" aria-label="Abrir menú de navegación">
+        <span class="ca-menu-line" aria-hidden="true"></span>
+        <span class="ca-menu-line" aria-hidden="true"></span>
+        <span class="ca-menu-line" aria-hidden="true"></span>
       </button>
 
-      <!-- Cart Drawer Trigger -->
-      <a href="tienda.html?cart=open" class="icon-btn" aria-label="Ver carrito">
-        <i class="ph-bold ph-shopping-bag-open"></i>
-        <span class="cart-badge">0</span>
+      <a href="index.html" class="ca-nav-logo" aria-label="Piedra de Agua Logo">
+        <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua Logo">
       </a>
 
-      <!-- Mobile Menu Trigger -->
-      <button class="menu-toggle icon-btn" aria-label="Abrir menú">
-        <i class="ph-bold ph-list"></i>
+      <button type="button" id="theme-toggle" class="ca-theme-switch" aria-label="Cambiar tema entre oscuro y claro">
+        <span class="ca-theme-opt" data-theme-opt="dark">OSCURO</span>
+        <span class="ca-theme-divider" aria-hidden="true"></span>
+        <span class="ca-theme-opt is-active" data-theme-opt="light">CLARO</span>
       </button>
     </div>
+
+    <!-- Grupo Derecho: Enlace editorial + 3 círculos + Píldora reservar -->
+    <div class="ca-nav-right">
+      <a href="tienda.html" class="ca-editorial-nav-link">boutique volcánica</a>
+
+      <div class="ca-nav-circles">
+        <a href="tienda.html?cart=open" class="ca-circle-btn" aria-label="Ver carrito">
+          <i class="ph-bold ph-shopping-bag-open"></i>
+          <span class="cart-badge">0</span>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="ca-circle-btn" aria-label="Instagram">
+          <i class="ph-bold ph-instagram-logo"></i>
+        </a>
+        <a href="https://wa.me/593999417574" target="_blank" rel="noopener noreferrer" class="ca-circle-btn" aria-label="WhatsApp">
+          <i class="ph-bold ph-whatsapp-logo"></i>
+        </a>
+      </div>
+
+      <a href="contactos.html" class="ca-pill-btn">reservar ↗</a>
+    </div>
   </header>
+
+  <!-- TELÓN DE NAVEGACIÓN FULL-SCREEN -->
+  <div id="ca-drawer" aria-hidden="true">
+    <div class="ca-drawer-grid">
+      <nav class="ca-drawer-nav" aria-label="Navegación principal">
+        <ul class="ca-drawer-list">
+          <li>
+            <a href="index.html" class="ca-drawer-link" data-preview="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_48_Banner-0-Panoramica-Tablet-992x920-HomePage.jpg">Home</a>
+          </li>
+          <li>
+            <a href="sobre-nosotros.html" class="ca-drawer-link" data-preview="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp">Nosotros</a>
+          </li>
+          <li>
+            <a href="circuito-de-spa.html" class="ca-drawer-link" data-preview="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_35_Home-Spa.webp">Circuito de Spa</a>
+          </li>
+          <li>
+            <a href="roca-dorada.html" class="ca-drawer-link" data-preview="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_21_Home-RocaDorada.webp">Roca Dorada</a>
+          </li>
+          <li>
+            <a href="tour-termal-subterraneo.html" class="ca-drawer-link" data-preview="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp">Tour Subterráneo</a>
+          </li>
+          <li>
+            <a href="terapias-especiales.html" class="ca-drawer-link" data-preview="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_37_Home-TerapiasEspeciales.webp">Terapias Especiales</a>
+          </li>
+          <li>
+            <a href="masajes-de-relajacion.html" class="ca-drawer-link" data-preview="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_43_Home-Masajes.webp">Masajes de Relajación</a>
+          </li>
+          <li>
+            <a href="piscina-termal.html" class="ca-drawer-link" data-preview="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_49_Home-Piscina.webp">Piscina Termal</a>
+          </li>
+          <li>
+            <a href="libelula-restaurante.html" class="ca-drawer-link" data-preview="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp">Libélula Restaurante</a>
+          </li>
+          <li>
+            <a href="tienda.html" class="ca-drawer-link" data-preview="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp">Tienda</a>
+          </li>
+          <li>
+            <a href="contactos.html" class="ca-drawer-link" data-preview="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg">Contactos</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="ca-drawer-visual" aria-hidden="true">
+        <div class="ca-drawer-frame">
+          <img id="ca-drawer-preview" src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp" alt="Vista previa Piedra de Agua">
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- MAIN LAYOUT -->
   <main>
     
-    <!-- HERO SECTION (Editorial Full-Bleed - Casa Angelina) -->
-    <section class="hero-home">
-      <img class="hero-bg-image" src="https://assets.cdn.filesafe.space/vKgJmIGrNvX9v3gNSYZc/media/6a20f5e3da24932f12014c9a.webp" alt="Piedra de Agua Spa Termal Hero" loading="eager" fetchpriority="high">
-      <div class="hero-overlay"></div>
-      
-      <div class="editorial-container hero-editorial-wrap">
-        <div class="hero-content-wrap">
-          <span class="eyebrow-lux"><span class="eyebrow-line"></span>PIEDRA DE AGUA FUENTE TERMAL & SPA</span>
-          <h1>Relájese, respire y renueve su energía</h1>
-          <p>
-            El único Spa Termal en Cuenca desarrollado sobre una vertiente de agua caliente e impresionantes cuevas subterráneas de origen volcánico. Un regalo para el cuerpo y los sentidos.
-          </p>
-          <div class="hero-actions-group">
-            <a href="tienda.html" class="btn-lux" data-cursor-text="Ver Tienda">Reservar Cita</a>
-            <a href="#experiencias" class="btn-lux btn-lux-secondary" data-cursor-text="Explorar">Ver Circuitos</a>
-          </div>
+    <!-- HERO 100% PURO (SIN BLOQUES DE TEXTO LATERALES NI CTAs) -->
+    <section class="ca-hero-pure" id="ca-hero-pure">
+      <img class="ca-hero-media" src="https://assets.cdn.filesafe.space/vKgJmIGrNvX9v3gNSYZc/media/6a20f5e3da24932f12014c9a.webp" alt="Piedra de Agua Fuente Termal & Spa" loading="eager" fetchpriority="high">
+      <div class="ca-hero-scrim" aria-hidden="true"></div>
+
+      <div class="ca-hero-center">
+        <button type="button" id="ca-ambient-toggle" class="ca-ambient-btn ca-hero-reveal" aria-pressed="false" aria-label="Pausar o activar movimiento ambiental">
+          <i class="ph-bold ph-pause"></i>
+        </button>
+        <div class="ca-hero-mask">
+          <h1 class="ca-hero-signature ca-hero-reveal">Piedra de Agua</h1>
         </div>
       </div>
 
-      <!-- Minimalist vertical scroll indicator (Casa Angelina) -->
-      <div class="hero-scroll-indicator" aria-hidden="true">
-        <div class="hero-scroll-line"></div>
+      <a href="#esencia" class="ca-hero-scroll-base ca-hero-reveal" aria-label="Desliza hacia abajo para iniciar la experiencia">
+        <span class="ca-scroll-arrow" aria-hidden="true"></span>
+        <span class="ca-scroll-micro">
+          <span>DESLIZA HACIA ABAJO</span>
+          <span>PARA INICIAR LA EXPERIENCIA</span>
+        </span>
+      </a>
+    </section>
+
+    <!-- ACTO 2 — BROKEN GRID MONUMENTAL CON TIPOGRAFÍA GIGANTE Y PARALLAX -->
+    <section class="ca-broken-manifesto" id="esencia">
+      <!-- Fila Superior Asimétrica: 1.15fr | 0.85fr -->
+      <div class="ca-broken-row-top">
+        <div class="ca-giant-lockup-left">
+          <span class="ca-giant-word" data-drift="right">RESPIRA</span>
+          <span class="ca-giant-sub">MÁS ALLÁ DE LA SUPERFICIE.</span>
+        </div>
+        <figure class="ca-broken-media-top">
+          <img src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_48_Banner-0-Panoramica-Tablet-992x920-HomePage.jpg" alt="Aguas termales volcánicas de Piedra de Agua" loading="lazy">
+        </figure>
       </div>
+
+      <!-- Fila Inferior Asimétrica: 1.45fr (borde izquierdo) | 0.75fr -->
+      <div class="ca-broken-row-bottom">
+        <figure class="ca-broken-media-bottom">
+          <img src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg" alt="Cuevas volcánicas subterráneas de Piedra de Agua" loading="lazy">
+        </figure>
+        <div class="ca-giant-lockup-right">
+          <span class="ca-giant-word" data-drift="left">RENUEVA</span>
+          <h2 class="ca-giant-title">TU ENERGÍA VITAL.</h2>
+        </div>
+      </div>
+
+      <!-- Párrafo Manifiesto Centrado + Filete Vertical Dorado -->
+      <p class="ca-manifesto-copy">
+        El único Spa Termal en Cuenca desarrollado sobre una vertiente de agua caliente e impresionantes cuevas subterráneas de origen volcánico. Un regalo para el cuerpo y los sentidos.
+      </p>
+      <span class="ca-manifesto-hairline" aria-hidden="true"></span>
     </section>
 
     <!-- STATS / 3 PILARES EDITORIALES (Casa Angelina) -->
@@ -607,6 +497,16 @@
       </div>
     </div>
   </footer>
+
+  <!-- ANCLAJE FLOTANTE INFERIOR IZQUIERDO -->
+  <aside class="ca-floating-anchor" aria-label="Accesos rápidos">
+    <a href="contactos.html" class="ca-float-icon" aria-label="Contacto rápido">
+      <i class="ph-bold ph-envelope-simple"></i>
+    </a>
+    <a href="#experiencias" class="ca-float-icon ca-smooth-anchor" aria-label="Explorar experiencias">
+      <i class="ph-bold ph-compass"></i>
+    </a>
+  </aside>
 
   <!-- Core JavaScript Utilities -->
   <script src="main.js"></script>

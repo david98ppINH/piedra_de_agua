@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@200;300;400;500;600;700&display=swap');
 
 /* ==========================================
    CSS CUSTOM VARIABLES & PALETTES
@@ -77,6 +77,7 @@ html {
   scroll-behavior: auto;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 body {
@@ -87,8 +88,16 @@ body {
   font-size: var(--fs-body);
   line-height: 1.78;
   letter-spacing: 0.01em;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s ease;
+}
+
+.footer-logo-img {
+  height: 55px;
+  width: auto;
+  max-width: 100%;
+  display: block;
+  margin-bottom: 1.5rem;
 }
 
 /* Background Canvas Overlay */
@@ -1852,4 +1861,809 @@ footer.footer-lux {
   font-weight: 300;
   color: var(--text-main);
   line-height: 1.6;
+}
+
+/* ==========================================
+   CASA ANGELINA EXACT ARCHITECTURE & KINETIC SYSTEM
+   (.ca-nav, #ca-drawer, .ca-hero-pure, .ca-broken-grid, .ca-floating-anchor)
+   ZERO GRADIENTS · PURE SOLIDS & FLAT RGBA
+   ========================================== */
+
+/* 1. CABECERA ULTRA-LIGERA (.ca-nav) */
+.ca-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 86px;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: clamp(1.5rem, 3.5vw, 3.5rem);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #f6f2ec;
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+.ca-nav.scrolled {
+  background-color: var(--bg-base);
+  border: none;
+  box-shadow: none;
+  color: var(--text-main);
+}
+
+.ca-nav.drawer-open {
+  background-color: transparent;
+  color: var(--text-main);
+}
+
+.ca-nav-left,
+.ca-nav-right {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ca-nav-left {
+  gap: clamp(1rem, 2vw, 1.85rem);
+}
+
+.ca-nav-right {
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+}
+
+/* Botón #ca-menu-trigger: 3 líneas horizontales ultrafinas sin texto */
+#ca-menu-trigger {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ca-menu-line {
+  display: block;
+  width: 28px;
+  height: 1px;
+  background-color: currentColor;
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.3s ease;
+}
+
+#ca-menu-trigger.is-open .ca-menu-line:nth-child(1),
+#ca-menu-trigger[aria-expanded="true"] .ca-menu-line:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+#ca-menu-trigger.is-open .ca-menu-line:nth-child(2),
+#ca-menu-trigger[aria-expanded="true"] .ca-menu-line:nth-child(2) {
+  opacity: 0;
+}
+
+#ca-menu-trigger.is-open .ca-menu-line:nth-child(3),
+#ca-menu-trigger[aria-expanded="true"] .ca-menu-line:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Logo compacto junto al menú */
+.ca-nav-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.ca-nav-logo img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+/* Selector minimalista OSCURO | CLARO (estilo english | italiano) */
+.ca-theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  color: inherit;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ca-theme-opt {
+  opacity: 0.55;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.ca-theme-opt.is-active {
+  opacity: 1;
+  color: var(--primary-gold);
+}
+
+.ca-theme-divider {
+  display: inline-block;
+  width: 1px;
+  height: 11px;
+  background-color: currentColor;
+  opacity: 0.4;
+}
+
+/* Enlace editorial fino "boutique volcánica" */
+.ca-editorial-nav-link {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: inherit;
+  text-decoration: none;
+  margin-right: 0.35rem;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.ca-editorial-nav-link:hover {
+  color: var(--primary-gold);
+}
+
+/* 3 Botones circulares 34x34px (Carrito, Instagram, WhatsApp) */
+.ca-nav-circles {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ca-circle-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  color: inherit;
+  background: transparent;
+  text-decoration: none;
+  transition: background-color 0.35s ease,
+              border-color 0.35s ease,
+              color 0.35s ease;
+}
+
+.ca-circle-btn:hover {
+  background-color: var(--primary-gold);
+  border-color: var(--primary-gold);
+  color: #0c0a09;
+}
+
+.ca-circle-btn .cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 50%;
+  background-color: var(--primary-gold);
+  color: #0c0a09;
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* Botón píldora minimalista "reservar ↗" */
+.ca-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.62rem 1.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  background-color: #f6f2ec;
+  color: #0c0a09;
+  border: none;
+  text-decoration: none;
+  line-height: 1;
+  transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s ease;
+}
+
+.ca-pill-btn:hover {
+  background-color: var(--primary-gold);
+  color: #0c0a09;
+}
+
+.ca-nav.scrolled .ca-pill-btn,
+.ca-nav.drawer-open .ca-pill-btn {
+  background-color: var(--text-main);
+  color: var(--bg-base);
+}
+
+.ca-nav.scrolled .ca-pill-btn:hover,
+.ca-nav.drawer-open .ca-pill-btn:hover {
+  background-color: var(--primary-gold);
+  color: #0c0a09;
+}
+
+/* TELÓN DE NAVEGACIÓN FULL-SCREEN (#ca-drawer) */
+#ca-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+  transition: clip-path 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+#ca-drawer.is-open {
+  clip-path: inset(0 0 0% 0);
+  pointer-events: auto;
+}
+
+.ca-drawer-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  height: 100%;
+  padding: 112px clamp(1.5rem, 5vw, 5rem) 3.5rem;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1520px;
+  margin-inline: auto;
+}
+
+.ca-drawer-nav {
+  max-height: 100%;
+  overflow-y: auto;
+  padding-right: 1rem;
+  scrollbar-width: none;
+}
+
+.ca-drawer-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.ca-drawer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ca-drawer-link {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.35;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.35s ease,
+              opacity 0.35s ease;
+}
+
+.ca-drawer-list:hover .ca-drawer-link {
+  opacity: 0.35;
+}
+
+.ca-drawer-list .ca-drawer-link:hover,
+.ca-drawer-list .ca-drawer-link:focus-visible {
+  opacity: 1;
+  transform: translateX(16px);
+  color: var(--primary-gold);
+}
+
+.ca-drawer-visual {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.ca-drawer-frame {
+  aspect-ratio: 4 / 5;
+  max-height: 68vh;
+  width: 100%;
+  max-width: 460px;
+  border-radius: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline-border);
+  background-color: var(--bg-elevated-solid);
+  position: relative;
+}
+
+.ca-drawer-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ca-drawer-frame img.is-swapping {
+  opacity: 0.25;
+  transform: scale(1.03);
+}
+
+/* 2. HERO 100% PURO SIN BLOQUES DE TEXTO LATERALES (.ca-hero-pure) */
+.ca-hero-pure {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background-color: #0c0a09;
+}
+
+.ca-hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  will-change: transform;
+}
+
+.ca-hero-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.ca-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: rgba(10, 9, 8, 0.34);
+  pointer-events: none;
+}
+
+.ca-hero-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  padding-inline: 1.5rem;
+}
+
+.ca-ambient-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(246, 242, 236, 0.55);
+  border-radius: 50%;
+  background-color: transparent;
+  color: #f6f2ec;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.35s ease, color 0.35s ease, background-color 0.35s ease;
+}
+
+.ca-ambient-btn:hover {
+  border-color: var(--primary-gold);
+  color: var(--primary-gold);
+}
+
+.ca-hero-signature {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(3.2rem, 6.4vw, 6.2rem);
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  color: #f6f2ec;
+  margin: 0;
+}
+
+/* Base centrada: Flecha vertical 1px x 26px + micro-texto 2 líneas */
+.ca-hero-scroll-base {
+  position: absolute;
+  left: 50%;
+  bottom: 2.2rem;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: rgba(246, 242, 236, 0.85);
+}
+
+.ca-scroll-arrow {
+  position: relative;
+  width: 1px;
+  height: 26px;
+  background-color: rgba(246, 242, 236, 0.75);
+  display: block;
+}
+
+.ca-scroll-arrow::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid rgba(246, 242, 236, 0.75);
+  border-bottom: 1px solid rgba(246, 242, 236, 0.75);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.ca-scroll-micro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: rgba(246, 242, 236, 0.85);
+  text-align: center;
+}
+
+/* 3. ACTO 2 — BROKEN GRID MONUMENTAL (.ca-broken-manifesto) */
+.ca-broken-manifesto {
+  background-color: var(--bg-base);
+  padding-block: clamp(7.5rem, 13vw, 13rem);
+  overflow: hidden;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Fila Superior Asimétrica: 1.15fr | 0.85fr */
+.ca-broken-row-top {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: end;
+  gap: clamp(2rem, 5vw, 5rem);
+  width: min(92%, 1480px);
+  margin-inline: auto;
+}
+
+.ca-giant-lockup-left {
+  position: relative;
+  min-width: 0;
+}
+
+.ca-giant-lockup-left .ca-giant-word {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: clamp(4.2rem, 9.8vw, 9.6rem);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  color: rgba(var(--primary-gold-rgb), 0.34);
+  display: block;
+  user-select: none;
+  will-change: transform;
+}
+
+.ca-giant-sub {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(0.95rem, 1.45vw, 1.4rem);
+  letter-spacing: 0.14em;
+  color: var(--text-main);
+  display: block;
+  margin-top: -1.1rem;
+  padding-left: clamp(4rem, 12vw, 13rem);
+  position: relative;
+  z-index: 2;
+}
+
+.ca-broken-media-top {
+  aspect-ratio: 16 / 7;
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  margin: 0;
+}
+
+/* Fila Inferior Asimétrica: 1.45fr (pegada borde izq) | 0.75fr */
+.ca-broken-row-bottom {
+  display: grid;
+  grid-template-columns: 1.45fr 0.75fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(3.5rem, 7vw, 6.5rem);
+  margin-left: 0;
+  padding-right: clamp(1.5rem, 4vw, 4rem);
+}
+
+.ca-broken-media-bottom {
+  aspect-ratio: 21 / 8;
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  margin: 0;
+}
+
+.ca-broken-media-top img,
+.ca-broken-media-bottom img {
+  position: relative;
+  top: -9%;
+  object-fit: cover;
+  width: 100%;
+  height: 118%;
+  display: block;
+  will-change: transform;
+}
+
+.ca-giant-lockup-right {
+  position: relative;
+  min-width: 0;
+}
+
+.ca-giant-lockup-right .ca-giant-word {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: clamp(3.6rem, 8.2vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  color: rgba(var(--primary-gold-rgb), 0.34);
+  display: block;
+  text-align: right;
+  user-select: none;
+  will-change: transform;
+}
+
+.ca-giant-title {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(1.8rem, 3.3vw, 3.3rem);
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+  text-align: right;
+  margin-top: 0.6rem;
+  margin-bottom: 0;
+}
+
+/* Párrafo Manifiesto Centrado + Filete Vertical Dorado */
+.ca-manifesto-copy {
+  max-width: 52ch;
+  margin: clamp(4.5rem, 8vw, 7rem) auto 0;
+  padding-inline: 1.5rem;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.1vw, 1.85rem);
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.ca-manifesto-hairline {
+  display: block;
+  width: 1px;
+  height: 64px;
+  background-color: var(--primary-gold);
+  margin: 2.5rem auto 0;
+  opacity: 0.65;
+}
+
+/* 4. ANCLAJE FLOTANTE INFERIOR IZQUIERDO */
+.ca-floating-anchor {
+  position: fixed;
+  left: 2rem;
+  bottom: 2rem;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.ca-float-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 20px;
+  color: var(--text-main);
+  opacity: 0.65;
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  transition: opacity 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.ca-float-icon:hover {
+  opacity: 1;
+  color: var(--primary-gold);
+  transform: translateY(-2px);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .ca-editorial-nav-link {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .ca-broken-row-top,
+  .ca-broken-row-bottom {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .ca-broken-row-bottom {
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .ca-giant-sub {
+    padding-left: clamp(1.25rem, 6vw, 4rem);
+    margin-top: -0.55rem;
+  }
+}
+
+@media (max-width: 959px) {
+  .ca-drawer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .ca-drawer-visual {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ca-nav {
+    height: 72px;
+    padding-inline: 1.15rem;
+  }
+
+  .ca-theme-switch,
+  .ca-nav-circles {
+    display: none;
+  }
+
+  .ca-nav-logo img {
+    height: 30px;
+  }
+
+  .ca-pill-btn {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.68rem;
+  }
+
+  .ca-floating-anchor {
+    left: 1.2rem;
+    bottom: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ca-preloader {
+    display: none;
+  }
+
+  #ca-drawer {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   KINETIC CHOREOGRAPHY SUPPORT (CASANGELINA.COM)
+   PRELOADER, 1PX READING PROGRESS & GSAP FRAME CONTROLS
+   ZERO GRADIENTS · PURE SOLID SURFACES
+   ========================================== */
+
+/* 1px Golden Reading Progress Bar */
+#ca-reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--primary-gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 1200;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Vertical Curtain Preloader (Solid Surface, Zero Gradients) */
+#ca-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: var(--bg-base);
+  display: grid;
+  place-items: center;
+  clip-path: inset(0 0 0% 0);
+  will-change: clip-path;
+}
+
+#ca-preloader.is-done {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.ca-preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.ca-preloader-logo {
+  height: 62px;
+  width: auto;
+  display: block;
+}
+
+.ca-preloader-line {
+  width: 48px;
+  height: 1px;
+  background-color: var(--primary-gold);
+  display: block;
+}
+
+/* Prevent CSS transitions from fighting GSAP scrub parallax & crossfades */
+html.ca-gsap-active .img-frame-editorial img {
+  position: relative;
+  top: -9%;
+  height: 118%;
+  width: 100%;
+  object-fit: cover;
+  transition: none;
+  will-change: transform;
+}
+
+html.ca-gsap-active .img-frame-editorial:hover img {
+  transform: none;
+}
+
+html.ca-gsap-active .place-fig {
+  transition: none;
+  will-change: transform, opacity;
+}
+
+.place-content-block {
+  cursor: pointer;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.place-content-block h3 {
+  will-change: transform;
 }

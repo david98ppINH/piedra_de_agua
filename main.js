@@ -5,28 +5,51 @@
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initHeader();
+  initCasaAngelinaControls();
   initCursor();
   initBackgroundCanvas();
   initMobileMenu();
-  
-  // Initialize Lenis smooth scroll
-  if (typeof Lenis !== 'undefined') {
+
+  // 1. LENIS SMOOTH SCROLL CON INERCIA PESADA (CASANGELINA.COM)
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.048,
+      duration: 1.6,
       smoothWheel: true,
+      wheelMultiplier: 0.85,
       touchMultiplier: 1.5
     });
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
+    window.__caLenis = lenis;
 
     if (typeof ScrollTrigger !== 'undefined') {
       lenis.on('scroll', ScrollTrigger.update);
     }
+
+    if (typeof gsap !== 'undefined') {
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+
+    // Smooth scroll for in-page anchors (hero cue & floating anchor)
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const targetId = anchor.getAttribute('href');
+        if (!targetId || targetId === '#') return;
+        const targetEl = document.querySelector(targetId);
+        if (!targetEl) return;
+        e.preventDefault();
+        lenis.scrollTo(targetEl, { duration: 1.4 });
+      });
+    });
   }
 
   initScrollAnimations();
@@ -43,16 +66,21 @@ function initTheme() {
   document.documentElement.setAttribute('data-theme', currentTheme);
   updateThemeIcon(toggleBtn, currentTheme);
 
-  toggleBtn.addEventListener('click', () => {
+  toggleBtn.addEventListener('click', (e) => {
     document.body.classList.add('theme-transitioning');
-    
-    let theme = document.documentElement.getAttribute('data-theme');
-    let nextTheme = theme === 'light' ? 'dark' : 'light';
-    
-    document.documentElement.setAttribute('data-theme', nextTheme);
-    localStorage.setItem('theme', nextTheme);
-    updateThemeIcon(toggleBtn, nextTheme);
-    
+
+    const clickedOpt = e.target.closest('[data-theme-opt]');
+    const current = document.documentElement.getAttribute('data-theme');
+    const nextTheme = clickedOpt
+      ? clickedOpt.getAttribute('data-theme-opt')
+      : (current === 'light' ? 'dark' : 'light');
+
+    if (nextTheme !== current) {
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      localStorage.setItem('theme', nextTheme);
+      updateThemeIcon(toggleBtn, nextTheme);
+    }
+
     setTimeout(() => {
       document.body.classList.remove('theme-transitioning');
     }, 850);
@@ -61,13 +89,21 @@ function initTheme() {
 
 function updateThemeIcon(btn, theme) {
   const icon = btn.querySelector('i');
-  if (!icon) return;
-  if (theme === 'light') {
-    icon.className = 'ph-bold ph-moon'; // Moon icon to switch to dark
-    btn.setAttribute('aria-label', 'Cambiar a modo oscuro');
-  } else {
-    icon.className = 'ph-bold ph-sun'; // Sun icon to switch to light
-    btn.setAttribute('aria-label', 'Cambiar a modo claro');
+  if (icon) {
+    if (theme === 'light') {
+      icon.className = 'ph-bold ph-moon';
+      btn.setAttribute('aria-label', 'Cambiar a modo oscuro');
+    } else {
+      icon.className = 'ph-bold ph-sun';
+      btn.setAttribute('aria-label', 'Cambiar a modo claro');
+    }
+  }
+
+  const darkOpt = btn.querySelector('[data-theme-opt="dark"]');
+  const lightOpt = btn.querySelector('[data-theme-opt="light"]');
+  if (darkOpt && lightOpt) {
+    darkOpt.classList.toggle('is-active', theme === 'dark');
+    lightOpt.classList.toggle('is-active', theme === 'light');
   }
 }
 
@@ -75,6 +111,16 @@ function updateThemeIcon(btn, theme) {
    2. FIXED HEADER (SCROLLED STATE - CASA ANGELINA)
    ========================================== */
 function initHeader() {
+  const caNav = document.querySelector('header.ca-nav');
+  if (caNav) {
+    function updateCaNavState() {
+      caNav.classList.toggle('scrolled', window.scrollY > 60);
+    }
+    window.addEventListener('scroll', updateCaNavState, { passive: true });
+    window.addEventListener('resize', updateCaNavState, { passive: true });
+    updateCaNavState();
+  }
+
   const header = document.querySelector('header.header-nav');
   if (!header) return;
 
@@ -92,6 +138,95 @@ function initHeader() {
 
   window.addEventListener('scroll', updateHeaderState, { passive: true });
   updateHeaderState();
+}
+
+/* ==========================================
+   2B. CASA ANGELINA DRAWER & AMBIENT HERO CONTROLS
+   ========================================== */
+function initCasaAngelinaControls() {
+  const nav = document.querySelector('header.ca-nav');
+  const trigger = document.getElementById('ca-menu-trigger');
+  const drawer = document.getElementById('ca-drawer');
+  const previewImg = document.getElementById('ca-drawer-preview');
+
+  if (trigger && drawer) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const setDrawerOpen = (open) => {
+      drawer.classList.toggle('is-open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      trigger.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+      if (nav) nav.classList.toggle('drawer-open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (window.__caLenis) {
+        if (open) window.__caLenis.stop();
+        else window.__caLenis.start();
+      }
+
+      // 6. MENÚ FULL-SCREEN CON REVELADO DE ENLACES ESCALONADO (#ca-drawer)
+      if (open && typeof gsap !== 'undefined' && !prefersReducedMotion) {
+        const drawerLinks = drawer.querySelectorAll('.ca-drawer-link');
+        gsap.fromTo(
+          drawerLinks,
+          { y: 35, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.045,
+            duration: 0.75,
+            delay: 0.18,
+            ease: 'power3.out',
+            overwrite: 'auto',
+            clearProps: 'transform'
+          }
+        );
+      }
+    };
+
+    trigger.addEventListener('click', () => {
+      setDrawerOpen(!drawer.classList.contains('is-open'));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+        setDrawerOpen(false);
+      }
+    });
+
+    drawer.querySelectorAll('.ca-drawer-link[data-preview]').forEach((link) => {
+      const swapPreview = () => {
+        if (!previewImg) return;
+        const nextSrc = link.getAttribute('data-preview');
+        if (!nextSrc || previewImg.getAttribute('src') === nextSrc) return;
+        previewImg.classList.add('is-swapping');
+        window.setTimeout(() => {
+          previewImg.setAttribute('src', nextSrc);
+          previewImg.classList.remove('is-swapping');
+        }, 140);
+      };
+      link.addEventListener('mouseenter', swapPreview);
+      link.addEventListener('focus', swapPreview);
+    });
+  }
+
+  // Hero ambient motion pause / resume control
+  const ambientBtn = document.getElementById('ca-ambient-toggle');
+  const pureHero = document.getElementById('ca-hero-pure');
+  if (ambientBtn && pureHero) {
+    ambientBtn.addEventListener('click', () => {
+      const paused = pureHero.classList.toggle('is-paused');
+      ambientBtn.setAttribute('aria-pressed', String(paused));
+      const icon = ambientBtn.querySelector('i');
+      if (icon) {
+        icon.className = paused ? 'ph-bold ph-play' : 'ph-bold ph-pause';
+      }
+      if (window.__caHeroKenBurns) {
+        if (paused) window.__caHeroKenBurns.pause();
+        else window.__caHeroKenBurns.resume();
+      }
+    });
+  }
 }
 
 /* ==========================================
@@ -575,91 +710,204 @@ function initBackgroundCanvas() {
 }
 
 /* ==========================================
-   6. GSAP PREMIUM SCROLL-TRIGGERED ANIMATIONS (Casa Angelina & COMO Hotels)
+   6. GSAP PREMIUM SCROLL-TRIGGERED ANIMATIONS (CASANGELINA.COM CHOREOGRAPHY)
    ========================================== */
 function initScrollAnimations() {
-  if (typeof gsap === 'undefined') return;
-
-  // Check user motion preferences
+  const preloader = document.getElementById('ca-preloader');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) {
-    // Ensure all elements remain completely visible without transform or opacity gates
+
+  // Fail-safe: never leave preloader or elements stuck if GSAP is unavailable or reduced-motion is set
+  if (typeof gsap === 'undefined' || prefersReducedMotion) {
+    if (preloader) {
+      preloader.classList.add('is-done');
+      preloader.style.display = 'none';
+    }
     return;
   }
 
-  // Register ScrollTrigger plugin if available
+  // Register ScrollTrigger plugin immediately
   if (typeof ScrollTrigger !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
   }
+  document.documentElement.classList.add('ca-gsap-active');
 
-  /* 1. Entrada Cinematográfica del Hero (On Load) */
-  const heroBg = document.querySelector('.hero-bg-image');
-  if (heroBg) {
-    gsap.fromTo(heroBg, 
-      { scale: 1.07 },
-      { scale: 1.0, duration: 2.2, ease: 'power2.out' }
-    );
+  /* ------------------------------------------
+     2. PRELOADER DE TELÓN VERTICAL + ENTRADA DEL HERO
+     ------------------------------------------ */
+  const heroMedia = document.querySelector('.ca-hero-media');
+  const heroRevealTargets = gsap.utils.toArray('.ca-hero-reveal');
+  const pureHero = document.getElementById('ca-hero-pure');
+
+  function startAmbientKenBurns() {
+    if (!heroMedia) return;
+    window.__caHeroKenBurns = gsap.to(heroMedia, {
+      scale: 1.08,
+      duration: 24,
+      ease: 'sine.inOut',
+      repeat: -1,
+      yoyo: true
+    });
+    if (pureHero && pureHero.classList.contains('is-paused')) {
+      window.__caHeroKenBurns.pause();
+    }
   }
 
-  const heroElements = [
-    '.hero-content-wrap .eyebrow-lux',
-    '.hero-content-wrap h1',
-    '.hero-content-wrap p',
-    '.hero-actions-group'
-  ];
-
-  const validHeroElements = heroElements.filter(sel => document.querySelector(sel));
-  if (validHeroElements.length > 0) {
-    gsap.fromTo(validHeroElements,
-      { y: 28, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        stagger: 0.14,
-        duration: 1.1,
-        ease: 'power3.out',
-        delay: 0.2
-      }
-    );
-  }
-
-  /* 2. Revelado Editorial de Fotografías (Cortina fluida) */
-  if (typeof ScrollTrigger !== 'undefined') {
-    gsap.utils.toArray('.img-frame-editorial').forEach(frame => {
-      const img = frame.querySelector('img');
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: frame,
-          start: 'top 85%',
-          toggleActions: 'play none none none',
-          once: true
+  function runHeroEntrance() {
+    if (heroMedia) {
+      gsap.fromTo(
+        heroMedia,
+        { scale: 1.12 },
+        {
+          scale: 1.0,
+          duration: 2.4,
+          ease: 'power3.out',
+          onComplete: startAmbientKenBurns
         }
-      });
-
-      tl.fromTo(frame,
-        { clipPath: 'inset(12% 0% 12% 0%)' },
-        { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.35, ease: 'power3.out' }
       );
+    }
 
-      if (img) {
-        tl.fromTo(img,
-          { scale: 1.08 },
-          { scale: 1.0, duration: 1.35, ease: 'power3.out' },
-          '<'
-        );
+    if (heroRevealTargets.length > 0) {
+      gsap.from(heroRevealTargets, {
+        y: 40,
+        opacity: 0,
+        duration: 1.2,
+        stagger: 0.15,
+        ease: 'power4.out',
+        clearProps: 'transform,opacity'
+      });
+    }
+  }
+
+  if (preloader) {
+    const preloaderInner = preloader.querySelector('.ca-preloader-inner');
+    const preTl = gsap.timeline({
+      onComplete: () => {
+        preloader.classList.add('is-done');
+        preloader.style.display = 'none';
       }
     });
 
-    /* 3. Parallax Arquitectónico Sutil */
-    const heritageBg = document.querySelector('.heritage-bg-img');
-    if (heritageBg) {
-      gsap.fromTo(heritageBg,
-        { yPercent: -6 },
+    if (preloaderInner) {
+      preTl.to(preloaderInner, {
+        y: -18,
+        opacity: 0,
+        duration: 0.45,
+        delay: 0.18,
+        ease: 'power3.in'
+      });
+    }
+
+    preTl.to(preloader, {
+      clipPath: 'inset(0 0 100% 0)',
+      duration: 1.1,
+      ease: 'power4.inOut'
+    }, preloaderInner ? '-=0.1' : 0.15);
+
+    preTl.call(runHeroEntrance, null, '-=0.55');
+  } else {
+    runHeroEntrance();
+  }
+
+  // Legacy hero support for interior pages if present
+  const legacyHeroBg = document.querySelector('.hero-bg-image');
+  if (legacyHeroBg) {
+    gsap.fromTo(legacyHeroBg, { scale: 1.07 }, { scale: 1.0, duration: 2.2, ease: 'power2.out' });
+  }
+
+  if (typeof ScrollTrigger === 'undefined') return;
+
+  /* ------------------------------------------
+     7. INDICADOR DE PROGRESO DE LECTURA ULTRAFINO (1px)
+     ------------------------------------------ */
+  const progressBar = document.getElementById('ca-reading-progress');
+  if (progressBar) {
+    gsap.to(progressBar, {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: document.documentElement,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.3
+      }
+    });
+  }
+
+  /* ------------------------------------------
+     3. ACTO 2 — BROKEN GRID MONUMENTAL (RESPIRA / RENUEVA + CORTINA + PARALLAX DIFERENCIAL)
+     ------------------------------------------ */
+  const brokenManifesto = document.querySelector('.ca-broken-manifesto');
+  if (brokenManifesto) {
+    const driftRight = brokenManifesto.querySelectorAll('[data-drift="right"]');
+    const driftLeft = brokenManifesto.querySelectorAll('[data-drift="left"]');
+
+    driftRight.forEach((word) => {
+      gsap.fromTo(
+        word,
+        { xPercent: -8 },
         {
-          yPercent: 6,
+          xPercent: 8,
           ease: 'none',
           scrollTrigger: {
-            trigger: '.heritage-awards-section',
+            trigger: brokenManifesto,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1.3
+          }
+        }
+      );
+    });
+
+    driftLeft.forEach((word) => {
+      gsap.fromTo(
+        word,
+        { xPercent: 8 },
+        {
+          xPercent: -8,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: brokenManifesto,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1.3
+          }
+        }
+      );
+    });
+
+    // Cortina horizontal clip-path en las 2 fotos panorámicas
+    const brokenFrames = brokenManifesto.querySelectorAll('.ca-broken-media-top, .ca-broken-media-bottom');
+    brokenFrames.forEach((frame) => {
+      gsap.fromTo(
+        frame,
+        { clipPath: 'inset(0 100% 0 0)' },
+        {
+          clipPath: 'inset(0 0% 0 0)',
+          duration: 1.45,
+          ease: 'power4.out',
+          clearProps: 'clipPath',
+          scrollTrigger: {
+            trigger: frame,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+            once: true
+          }
+        }
+      );
+    });
+
+    // Parallax vertical diferencial en direcciones opuestas (-9% superior / +9% inferior)
+    const topBrokenImg = brokenManifesto.querySelector('.ca-broken-media-top img');
+    if (topBrokenImg) {
+      gsap.fromTo(
+        topBrokenImg,
+        { yPercent: 0, scale: 1.04 },
+        {
+          yPercent: -9,
+          scale: 1.04,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.ca-broken-media-top',
             start: 'top bottom',
             end: 'bottom top',
             scrub: true
@@ -668,116 +916,254 @@ function initScrollAnimations() {
       );
     }
 
-    if (heroBg) {
-      gsap.to(heroBg, {
-        yPercent: 12,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero-home',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
-        }
-      });
-    }
-
-    /* 4. Aparición Tipográfica y Filetes 1px */
-    const editorialTextTargets = [
-      'section h2',
-      '.pillar-col',
-      '.heritage-content p',
-      '.awards-strip',
-      '.dining-desc',
-      '.dining-actions',
-      '.shop-block-col > *',
-      '.newsletter-block-col > *'
-    ];
-
-    editorialTextTargets.forEach(target => {
-      gsap.utils.toArray(target).forEach(el => {
-        if (!el) return;
-        gsap.fromTo(el,
-          { y: 24, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.95,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 86%',
-              toggleActions: 'play none none none',
-              once: true
-            }
-          }
-        );
-      });
-    });
-
-    /* 5. Places Split-Screen Interactivity & Sticky Figures */
-    const blocks = document.querySelectorAll('.place-content-block');
-    const figures = document.querySelectorAll('.place-fig');
-
-    blocks.forEach(block => {
-      const index = block.getAttribute('data-index');
-      ScrollTrigger.create({
-        trigger: block,
-        start: 'top 50%',
-        end: 'bottom 50%',
-        onEnter: () => activatePlace(index),
-        onEnterBack: () => activatePlace(index)
-      });
-    });
-
-    function activatePlace(index) {
-      figures.forEach(fig => {
-        if (fig.getAttribute('data-index') === index) {
-          fig.classList.add('active');
-        } else {
-          fig.classList.remove('active');
-        }
-      });
-    }
-
-    // Split-word reveal en los titulares del split
-    function splitTextIntoSpans(selector) {
-      const elements = document.querySelectorAll(selector);
-      elements.forEach(el => {
-        const text = el.textContent.trim();
-        const words = text.split(/\s+/);
-        el.innerHTML = '';
-        words.forEach(word => {
-          const wordWrapper = document.createElement('span');
-          wordWrapper.style.display = 'inline-block';
-          wordWrapper.style.overflow = 'hidden';
-          wordWrapper.style.verticalAlign = 'bottom';
-          
-          const wordInner = document.createElement('span');
-          wordInner.className = 'split-word-inner';
-          wordInner.style.display = 'inline-block';
-          wordInner.textContent = word + ' ';
-          
-          wordWrapper.appendChild(wordInner);
-          el.appendChild(wordWrapper);
-        });
-      });
-    }
-
-    splitTextIntoSpans('.split-reveal-text');
-    blocks.forEach(block => {
-      gsap.fromTo(block.querySelectorAll('.split-word-inner'), 
-        { yPercent: 100 },
+    const bottomBrokenImg = brokenManifesto.querySelector('.ca-broken-media-bottom img');
+    if (bottomBrokenImg) {
+      gsap.fromTo(
+        bottomBrokenImg,
+        { yPercent: 0, scale: 1.04 },
         {
-          yPercent: 0,
-          stagger: 0.03,
-          duration: 0.8,
-          ease: 'power3.out',
+          yPercent: 9,
+          scale: 1.04,
+          ease: 'none',
           scrollTrigger: {
-            trigger: block,
-            start: 'top 75%'
+            trigger: '.ca-broken-media-bottom',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
           }
         }
       );
+    }
+  }
+
+  /* ------------------------------------------
+     4. REVELADO FOTOGRÁFICO CON CORTINA CLIP-PATH + ZOOM INVERSO + PARALLAX VERTICAL
+     ------------------------------------------ */
+  const editorialFrames = gsap.utils.toArray('.img-frame-editorial');
+  editorialFrames.forEach((frame) => {
+    const img = frame.querySelector('img');
+
+    // Cortina de apertura al entrar en viewport
+    gsap.fromTo(
+      frame,
+      { clipPath: 'inset(14% 0% 14% 0%)' },
+      {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        duration: 1.4,
+        ease: 'power4.out',
+        clearProps: 'clipPath',
+        scrollTrigger: {
+          trigger: frame,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+          once: true
+        }
+      }
+    );
+
+    if (img) {
+      // Descompresión simultánea de la imagen interna (1.14 -> 1.0)
+      gsap.fromTo(
+        img,
+        { scale: 1.14 },
+        {
+          scale: 1.0,
+          duration: 1.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: frame,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+            once: true
+          }
+        }
+      );
+
+      // Parallax vertical continuo ligado al scroll (-7% -> +7%)
+      gsap.fromTo(
+        img,
+        { yPercent: -7 },
+        {
+          yPercent: 7,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: frame,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
+          }
+        }
+      );
+    }
+  });
+
+  // Galardones: cortina + zoom inverso + parallax vertical continuo
+  const heritageSection = document.querySelector('.heritage-awards-section');
+  const heritageBg = document.querySelector('.heritage-bg-img');
+  if (heritageSection && heritageBg) {
+    gsap.fromTo(
+      heritageBg,
+      { scale: 1.14 },
+      {
+        scale: 1.0,
+        duration: 1.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: heritageSection,
+          start: 'top 85%',
+          once: true
+        }
+      }
+    );
+
+    gsap.fromTo(
+      heritageBg,
+      { yPercent: -7 },
+      {
+        yPercent: 7,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heritageSection,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true
+        }
+      }
+    );
+  }
+
+  // Showcase de Experiencias: cortina en el panel sticky + parallax sutil en figuras
+  const stickyGallery = document.querySelector('.places-sticky-gallery');
+  if (stickyGallery) {
+    gsap.fromTo(
+      stickyGallery,
+      { clipPath: 'inset(14% 0% 14% 0%)' },
+      {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        duration: 1.4,
+        ease: 'power4.out',
+        clearProps: 'clipPath',
+        scrollTrigger: {
+          trigger: stickyGallery,
+          start: 'top 85%',
+          once: true
+        }
+      }
+    );
+  }
+
+  /* ------------------------------------------
+     5. TRANSICIÓN INTERACTIVA EN EXPERIENCIAS (CROSSFADE + ESCALA + MAGNETISMO)
+     ------------------------------------------ */
+  const blocks = gsap.utils.toArray('.place-content-block');
+  const figures = gsap.utils.toArray('.place-fig');
+  let activePlaceIndex = '1';
+
+  function activatePlace(index, animateFig = true) {
+    if (!index) return;
+    const isSame = activePlaceIndex === index;
+    activePlaceIndex = index;
+
+    figures.forEach((fig) => {
+      const figIndex = fig.getAttribute('data-index');
+      if (figIndex === index) {
+        fig.classList.add('active');
+        if (animateFig && !isSame) {
+          gsap.fromTo(
+            fig,
+            { scale: 1.08, opacity: 0, zIndex: 2 },
+            {
+              scale: 1.0,
+              opacity: 1,
+              duration: 0.85,
+              ease: 'power3.out',
+              overwrite: 'auto'
+            }
+          );
+        } else {
+          gsap.set(fig, { scale: 1.0, opacity: 1, zIndex: 2 });
+        }
+      } else {
+        fig.classList.remove('active');
+        gsap.to(fig, {
+          opacity: 0,
+          zIndex: 0,
+          duration: 0.55,
+          ease: 'power2.out',
+          overwrite: 'auto'
+        });
+      }
+    });
+
+    blocks.forEach((block) => {
+      const blockIndex = block.getAttribute('data-index');
+      const heading = block.querySelector('h3');
+      if (blockIndex === index) {
+        gsap.to(block, { opacity: 1, duration: 0.45, ease: 'power2.out', overwrite: 'auto' });
+        if (heading) {
+          gsap.to(heading, { x: 18, duration: 0.55, ease: 'power3.out', overwrite: 'auto' });
+        }
+      } else {
+        gsap.to(block, { opacity: 0.3, duration: 0.45, ease: 'power2.out', overwrite: 'auto' });
+        if (heading) {
+          gsap.to(heading, { x: 0, duration: 0.45, ease: 'power2.out', overwrite: 'auto' });
+        }
+      }
     });
   }
+
+  if (blocks.length > 0 && figures.length > 0) {
+    activatePlace(blocks[0].getAttribute('data-index') || '1', false);
+
+    blocks.forEach((block) => {
+      const index = block.getAttribute('data-index');
+
+      ScrollTrigger.create({
+        trigger: block,
+        start: 'top 55%',
+        end: 'bottom 45%',
+        onEnter: () => activatePlace(index, true),
+        onEnterBack: () => activatePlace(index, true)
+      });
+
+      block.addEventListener('mouseenter', () => activatePlace(index, true));
+      block.addEventListener('click', () => activatePlace(index, true));
+    });
+  }
+
+  /* Aparición tipográfica segura (gsap.from con clearProps para cero elementos invisibles) */
+  const editorialTextTargets = [
+    'section:not(.ca-broken-manifesto):not(.ca-hero-pure) h2',
+    '.pillar-col',
+    '.ca-manifesto-copy',
+    '.heritage-content p',
+    '.awards-strip',
+    '.dining-desc',
+    '.dining-actions',
+    '.shop-block-col > *',
+    '.newsletter-block-col > *'
+  ];
+
+  editorialTextTargets.forEach((selector) => {
+    gsap.utils.toArray(selector).forEach((el) => {
+      gsap.from(el, {
+        y: 26,
+        opacity: 0,
+        duration: 0.95,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+          once: true
+        }
+      });
+    });
+  });
+
+  // Recalcular triggers una vez que carguen imágenes y fuentes
+  window.addEventListener('load', () => {
+    ScrollTrigger.refresh();
+  });
 }
