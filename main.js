@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFooterScheduleTabs();
   initOreluneInteractions();
   initCartBadgeSync();
+  initActiveDrawerLink();
   initBackgroundCanvas();
   initMobileMenu();
 
@@ -1869,6 +1870,44 @@ function initCartBadgeSync() {
       badge.textContent = String(totalCount);
     });
   } catch (e) {}
+}
+
+function initActiveDrawerLink() {
+  const links = document.querySelectorAll('#ca-drawer .ca-drawer-link');
+  if (!links.length) return;
+
+  const normalizePath = (urlStr) => {
+    try {
+      const u = new URL(urlStr, window.location.href);
+      let p = u.pathname.replace(/\/index\.html$/i, '/');
+      if (!p.endsWith('/')) p += '/';
+      return p;
+    } catch (e) {
+      return '';
+    }
+  };
+
+  const currentPath = normalizePath(window.location.href);
+  links.forEach((link) => {
+    const targetPath = normalizePath(link.getAttribute('href') || '');
+    if (!targetPath || targetPath !== currentPath) return;
+
+    link.classList.add('is-active');
+    link.setAttribute('aria-current', 'page');
+
+    if (!link.querySelector('.ca-drawer-current')) {
+      const badge = document.createElement('span');
+      badge.className = 'ca-drawer-current';
+      badge.textContent = 'Actual';
+      link.appendChild(badge);
+    }
+
+    const preview = link.getAttribute('data-preview');
+    const previewImg = document.getElementById('ca-drawer-preview');
+    if (preview && previewImg) {
+      previewImg.src = preview;
+    }
+  });
 }
 
 function initOreluneInteractions() {
