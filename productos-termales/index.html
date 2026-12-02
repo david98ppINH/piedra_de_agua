@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos Termales | Piedra de Agua Fuente Termal &amp; Spa</title>
+  <meta name="description" content="Línea cosmética volcánica Piedra de Agua: Lodo Termal Rojo, Lodo Termal Azul y Agua Termal envasados directamente en la fuente.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="../index.css">
+</head>
+<body>
+  <div class="background-canvas-container"></div>
+  <div class="volcanic-noise"></div>
+
+  <header class="or-header">
+    <div class="or-header-inner">
+      <button type="button" id="ca-menu-trigger" class="or-header-btn" aria-expanded="false" aria-controls="ca-drawer" aria-label="Abrir menú">
+        <i class="ph-bold ph-list" aria-hidden="true"></i>
+        <span>Menú</span>
+      </button>
+      <a href="../" class="or-header-logo" aria-label="Piedra de Agua Logo">
+        <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua">
+      </a>
+      <div class="or-header-right">
+        <a href="../tienda/?cart=open" class="or-header-theme-btn" aria-label="Ver carrito">
+          <i class="ph-bold ph-shopping-bag-open" aria-hidden="true"></i>
+          <span class="cart-badge">0</span>
+        </a>
+        <button type="button" id="theme-toggle" class="or-header-theme-btn" aria-label="Cambiar tema">
+          <i class="ph-bold ph-moon" aria-hidden="true"></i>
+        </button>
+        <a href="../contactos/" class="or-header-btn">
+          <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
+          <span>Reservar</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div id="ca-drawer" aria-hidden="true">
+    <button type="button" class="ca-drawer-close" aria-label="Cerrar menú">
+      <i class="ph-bold ph-x" aria-hidden="true"></i>
+      <span>Cerrar</span>
+    </button>
+    <div class="ca-drawer-grid">
+      <nav class="ca-drawer-nav" aria-label="Navegación principal">
+        <ul class="ca-drawer-list">
+          <li><a href="../" class="ca-drawer-link" data-preview="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_48_Banner-0-Panoramica-Tablet-992x920-HomePage.jpg">Home</a></li>
+          <li><a href="../sobre-nosotros/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp">Nosotros</a></li>
+          <li><a href="../circuito-de-spa/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_35_Home-Spa.webp">Circuito de Spa</a></li>
+          <li><a href="../paquetes-para-dos/" class="ca-drawer-link" data-preview="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_12_SPA-ARM2-P-400x533.webp">Paquetes para Dos</a></li>
+          <li><a href="../productos-termales/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp">Productos Termales</a></li>
+          <li><a href="../promociones/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_49_Home-Piscina.webp">Promociones</a></li>
+          <li><a href="../gift-cards/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp">Gift Cards</a></li>
+          <li><a href="../membresias/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_37_Home-TerapiasEspeciales.webp">Membresías</a></li>
+          <li><a href="../faq/" class="ca-drawer-link" data-preview="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg">Preguntas Frecuentes</a></li>
+          <li><a href="../tienda/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp">Tienda</a></li>
+          <li><a href="../contactos/" class="ca-drawer-link" data-preview="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg">Contactos</a></li>
+        </ul>
+      </nav>
+      <div class="ca-drawer-visual" aria-hidden="true">
+        <div class="ca-drawer-frame">
+          <img id="ca-drawer-preview" src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp" alt="Vista previa Productos Termales">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="or-about-hero" aria-label="Productos Termales">
+      <img class="or-about-hero-bg" id="or-about-hero-bg" src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp" alt="Productos Termales Volcánicos Piedra de Agua">
+      <div class="or-about-hero-scrim" aria-hidden="true"></div>
+      <div class="or-about-hero-main">
+        <div class="or-about-hero-content">
+          <div class="or-about-stars" aria-label="5 estrellas">
+            <i class="ph-bold ph-star" aria-hidden="true"></i><i class="ph-bold ph-star" aria-hidden="true"></i><i class="ph-bold ph-star" aria-hidden="true"></i><i class="ph-bold ph-star" aria-hidden="true"></i><i class="ph-bold ph-star" aria-hidden="true"></i>
+          </div>
+          <span class="or-eyebrow">COSMÉTICA VOLCÁNICA · 100% NATURAL</span>
+          <h1 class="or-about-hero-title">
+            Nuestro secreto para una piel <em>suave y radiante</em>.
+          </h1>
+        </div>
+      </div>
+      <div class="or-about-hero-footer">
+        <p class="or-about-hero-desc">
+          Productos de origen volcánico libres de aditivos químicos, envasados directamente en nuestra fuente termal para llevar el spa a tu hogar.
+        </p>
+        <button type="button" id="or-about-ambient-btn" class="or-about-pause-btn" aria-label="Pausar movimiento de fondo">
+          <i class="ph-bold ph-pause" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. LÍNEA COSMÉTICA VOLCÁNICA -->
+    <section class="or-services-section" aria-label="Línea de Productos Termales">
+      <div class="or-services-grid">
+        <aside class="or-services-left">
+          <span class="or-eyebrow">
+            <span class="or-eyebrow-dot" aria-hidden="true"></span>
+            SKINCARE VOLCÁNICO
+          </span>
+          <h2 class="or-services-title">Minerales puros para el <em>cuidado facial</em></h2>
+          <p class="or-services-lead">
+            Extraídos de nuestras vetas naturales en Cuenca, ricos en hierro, calcio, magnesio, zinc y potasio.
+          </p>
+          <a href="../tienda/?category=skincare" class="or-btn or-btn--filled">
+            <span class="or-btn-text-wrap"><span class="or-btn-text">Comprar en Tienda</span></span>
+            <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </aside>
+
+        <div class="or-services-list">
+          <article class="or-service-card">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_27_TE-LOD1-P-400x533.webp" alt="Lodo Termal Rojo 50gr" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">01 · ENVASE DE VIDRIO 50GR</span>
+              <h3 class="or-service-name">Lodo Termal Rojo</h3>
+            </div>
+            <p class="or-service-desc">
+              Limpia, exfolia y afirma la piel manteniéndola libre de impurezas. Posee hierro, calcio, magnesio, zinc y potasio con acción remineralizadora y reequilibradora del pH.
+            </p>
+            <ul class="or-service-bullets">
+              <li>Exfoliante natural que disminuye la grasa y mejora pieles con acné</li>
+              <li>Elimina impurezas y suaviza zonas ásperas (rodillas, codos y pies)</li>
+              <li>Favorece la reproducción celular y reafirma el tejido</li>
+            </ul>
+          </article>
+
+          <article class="or-service-card">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_38_MAS-MASC-P-400x533.webp" alt="Lodo Termal Azul 50gr" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">02 · ENVASE DE VIDRIO 50GR</span>
+              <h3 class="or-service-name">Lodo Termal Azul</h3>
+            </div>
+            <p class="or-service-desc">
+              Tratamiento natural óptimo para hidratar, humectar y rejuvenecer la barrera celular del rostro y cuello, atenuando líneas de expresión.
+            </p>
+          </article>
+
+          <article class="or-service-card">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp" alt="Agua Termal Embotellada" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">03 · ENVASADO EN LA FUENTE</span>
+              <h3 class="or-service-name">Agua Termal Volcánica</h3>
+            </div>
+            <p class="or-service-desc">
+              Bruma mineral pura 100% libre de aditivos químicos, ideal para refrescar, calmar irritaciones y fijar la hidratación diaria de la piel.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-lux">
+    <div class="container-lux footer-grid">
+      <div class="footer-col">
+        <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua Logo" style="height: 55px; margin-bottom: 1.5rem;">
+        <p style="max-width: 320px;">Piedra de Agua reúne y concentra servicios basados en agua, vapor y lodo termal de origen volcánico en un ambiente de relajación inigualable.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../sobre-nosotros/">Sobre Nosotros</a></li>
+          <li><a href="../tienda/">Tienda de Spa</a></li>
+          <li><a href="../contactos/">Contactos &amp; Reservas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Experiencias</h4>
+        <ul>
+          <li><a href="../circuito-de-spa/">Circuito de Spa</a></li>
+          <li><a href="../paquetes-para-dos/">Paquetes para Dos</a></li>
+          <li><a href="../productos-termales/">Productos Termales</a></li>
+          <li><a href="../promociones/">Promociones</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Horarios</h4>
+        <p>Atendemos los 365 días del año (incluido feriados).</p>
+        <p style="font-weight: 500; color: var(--primary-gold); margin-bottom: 0.5rem;">Lunes a Sábado: 07:00 - 22:00</p>
+        <p style="font-weight: 500; color: var(--primary-gold);">Domingos: 07:00 - 21:00</p>
+      </div>
+    </div>
+    <div class="container-lux footer-bottom">
+      <div class="footer-legal-group">
+        <p>&copy; 2026 Piedra de Agua Fuente Termal &amp; Spa. Todos los derechos reservados.</p>
+        <div class="footer-legal-links">
+          <a href="../terminos-y-condiciones-reservas/">Términos y Condiciones</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="../politica-de-privacidad/">Política de Privacidad</a>
+        </div>
+      </div>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/piedradeagua/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="../assets/Iconos%20redes/icono%20instagram.png" alt="Instagram" class="or-social-icon"></a>
+        <a href="https://www.facebook.com/piedradeagua/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="../assets/Iconos%20redes/icono%20facebook.png" alt="Facebook" class="or-social-icon"></a>
+        <a href="https://www.tiktok.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="../assets/Iconos%20redes/icono%20tiktok.png" alt="TikTok" class="or-social-icon"></a>
+        <a href="https://www.youtube.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="../assets/Iconos%20redes/icono%20youtube.png" alt="YouTube" class="or-social-icon"></a>
+        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="../assets/Iconos%20redes/icono%20whatsapp.png" alt="WhatsApp" class="or-social-icon"></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../main.js"></script>
+</body>
+</html>

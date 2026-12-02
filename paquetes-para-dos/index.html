@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paquetes para Dos | Piedra de Agua Fuente Termal &amp; Spa</title>
+  <meta name="description" content="Disfruta de nuestra exclusiva selección de experiencias termales para dos personas en Piedra de Agua, Cuenca, Ecuador.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="../index.css">
+</head>
+<body>
+  <div class="background-canvas-container"></div>
+  <div class="volcanic-noise"></div>
+
+  <header class="or-header">
+    <div class="or-header-inner">
+      <button type="button" id="ca-menu-trigger" class="or-header-btn" aria-expanded="false" aria-controls="ca-drawer" aria-label="Abrir menú">
+        <i class="ph-bold ph-list" aria-hidden="true"></i>
+        <span>Menú</span>
+      </button>
+      <a href="../" class="or-header-logo" aria-label="Piedra de Agua Logo">
+        <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua">
+      </a>
+      <div class="or-header-right">
+        <a href="../tienda/?cart=open" class="or-header-theme-btn" aria-label="Ver carrito">
+          <i class="ph-bold ph-shopping-bag-open" aria-hidden="true"></i>
+          <span class="cart-badge">0</span>
+        </a>
+        <button type="button" id="theme-toggle" class="or-header-theme-btn" aria-label="Cambiar tema">
+          <i class="ph-bold ph-moon" aria-hidden="true"></i>
+        </button>
+        <a href="../contactos/" class="or-header-btn">
+          <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
+          <span>Reservar</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div id="ca-drawer" aria-hidden="true">
+    <button type="button" class="ca-drawer-close" aria-label="Cerrar menú">
+      <i class="ph-bold ph-x" aria-hidden="true"></i>
+      <span>Cerrar</span>
+    </button>
+    <div class="ca-drawer-grid">
+      <nav class="ca-drawer-nav" aria-label="Navegación principal">
+        <ul class="ca-drawer-list">
+          <li><a href="../" class="ca-drawer-link" data-preview="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_48_Banner-0-Panoramica-Tablet-992x920-HomePage.jpg">Home</a></li>
+          <li><a href="../sobre-nosotros/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp">Nosotros</a></li>
+          <li><a href="../circuito-de-spa/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_35_Home-Spa.webp">Circuito de Spa</a></li>
+          <li><a href="../paquetes-para-dos/" class="ca-drawer-link" data-preview="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_12_SPA-ARM2-P-400x533.webp">Paquetes para Dos</a></li>
+          <li><a href="../roca-dorada/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_21_Home-RocaDorada.webp">Roca Dorada</a></li>
+          <li><a href="../tour-termal-subterraneo/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp">Tour Subterráneo</a></li>
+          <li><a href="../promociones/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_49_Home-Piscina.webp">Promociones</a></li>
+          <li><a href="../gift-cards/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp">Gift Cards</a></li>
+          <li><a href="../membresias/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_37_Home-TerapiasEspeciales.webp">Membresías</a></li>
+          <li><a href="../tienda/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp">Tienda</a></li>
+          <li><a href="../contactos/" class="ca-drawer-link" data-preview="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg">Contactos</a></li>
+        </ul>
+      </nav>
+      <div class="ca-drawer-visual" aria-hidden="true">
+        <div class="ca-drawer-frame">
+          <img id="ca-drawer-preview" src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_12_SPA-ARM2-P-400x533.webp" alt="Vista previa Paquetes para Dos">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="or-about-hero" aria-label="Paquetes para Dos">
+      <img class="or-about-hero-bg" id="or-about-hero-bg" src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_12_SPA-ARM2-P-400x533.webp" alt="Paquetes para Dos Piedra de Agua">
+      <div class="or-about-hero-scrim" aria-hidden="true"></div>
+      <div class="or-about-hero-main">
+        <div class="or-about-hero-content">
+          <div class="or-about-stars" aria-label="5 estrellas">
+            <i class="ph-bold ph-star" aria-hidden="true"></i><i class="ph-bold ph-star" aria-hidden="true"></i><i class="ph-bold ph-star" aria-hidden="true"></i><i class="ph-bold ph-star" aria-hidden="true"></i><i class="ph-bold ph-star" aria-hidden="true"></i>
+          </div>
+          <span class="or-eyebrow">EXPERIENCIAS EN PAREJA · CUENCA, ECUADOR</span>
+          <h1 class="or-about-hero-title">
+            Experiencias termales diseñadas para <em>compartir de a dos</em>.
+          </h1>
+        </div>
+      </div>
+      <div class="or-about-hero-footer">
+        <p class="or-about-hero-desc">
+          Combinación de terapias exclusivas para dos personas con aguas y lodos termales, flores, hierbas andinas y copa de vino o champagne.
+        </p>
+        <button type="button" id="or-about-ambient-btn" class="or-about-pause-btn" aria-label="Pausar movimiento de fondo">
+          <i class="ph-bold ph-pause" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. PAQUETES PARA DOS (STICKY LEFT + CARDS RIGHT) -->
+    <section class="or-services-section" aria-label="Paquetes para dos personas">
+      <div class="or-services-grid">
+        <aside class="or-services-left">
+          <span class="or-eyebrow">
+            <span class="or-eyebrow-dot" aria-hidden="true"></span>
+            RITUALES EN PAREJA
+          </span>
+          <h2 class="or-services-title">Momentos de descanso <em>juntos</em></h2>
+          <p class="or-services-lead">
+            Nuestros paquetes para dos personas combinan el Circuito de Spa Exterior o el Tour Subterráneo con masajes relajantes, picada de frutas y brindis.
+          </p>
+          <a href="#planes-pareja" class="or-btn or-btn--filled">
+            <span class="or-btn-text-wrap"><span class="or-btn-text">Ver Paquetes</span></span>
+            <i class="ph-bold ph-arrow-down" aria-hidden="true"></i>
+          </a>
+        </aside>
+
+        <div class="or-services-list">
+          <article class="or-service-card">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_14_SPA-BIE1-P-400x533.webp" alt="Pack Bienestar para Dos" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">01 · 02h30 GUIADAS</span>
+              <h3 class="or-service-name">Pack Bienestar para Dos</h3>
+            </div>
+            <p class="or-service-desc">
+              Acceso al Circuito de Spa Exterior (lodoterapia roja y azul, termas de contraste, baños de cajón y terraza de descanso) más masaje de relajación de 25 min, picada de frutas, copa de vino o champagne y piscina japonesa + vapor sin límite de tiempo.
+            </p>
+            <ul class="or-service-bullets">
+              <li>Circuito de Spa Exterior completo</li>
+              <li>Masaje de relajación (25 min) cuello, hombros y espalda</li>
+              <li>Picada de frutas y copa de vino o champagne</li>
+            </ul>
+          </article>
+
+          <article class="or-service-card">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_15_SPA-DES1-P-400x533.webp" alt="Pack Descanso para Dos" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">02 · 02h30 GUIADAS</span>
+              <h3 class="or-service-name">Pack Descanso para Dos</h3>
+            </div>
+            <p class="or-service-desc">
+              Disfruta en pareja del Circuito de Spa Exterior completo acompañado de un masaje corporal extendido de 50 minutos con aceites esenciales, hidratación termal y acceso libre a piscinas exteriores.
+            </p>
+            <ul class="or-service-bullets">
+              <li>Circuito de Spa Exterior completo</li>
+              <li>Masaje corporal relajante de 50 minutos</li>
+              <li>Acceso libre a piscina termal japonesa y vapor</li>
+            </ul>
+          </article>
+
+          <article class="or-service-card">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp" alt="Pack Armonía Pareja" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">03 · EXPERIENCIA PREMIUM</span>
+              <h3 class="or-service-name">Pack Armonía &amp; Tour Pareja</h3>
+            </div>
+            <p class="or-service-desc">
+              El ritual más inmersivo en pareja: circuito completo o Tour Subterráneo en Cueva de Velas combinado con masaje de 50 minutos, mascarilla facial de arcilla volcánica y brindis de cortesía.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PLANES PARA DOS -->
+    <section class="or-pricing-section" id="planes-pareja" aria-label="Tarifas Paquetes para Dos">
+      <div class="or-pricing-inner">
+        <header class="or-pricing-header">
+          <span class="or-eyebrow">
+            <span class="or-eyebrow-dot" aria-hidden="true"></span>
+            TARIFAS PARA DOS PERSONAS
+          </span>
+          <h2 class="or-services-title" style="margin-bottom: 0;">Elige tu paquete <em>en pareja</em></h2>
+        </header>
+
+        <div class="or-pricing-shell">
+          <article class="or-pricing-card">
+            <div>
+              <figure class="or-curtain-frame or-pricing-thumb">
+                <div class="or-curtain-bg" aria-hidden="true"></div>
+                <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_14_SPA-BIE1-P-400x533.webp" alt="Pack Bienestar 2 Personas" loading="lazy">
+              </figure>
+              <h3 class="or-pricing-name">Pack Bienestar</h3>
+              <p class="or-pricing-sub">Circuito de Spa Exterior + Masaje 25 min + Brindis.</p>
+              <div class="or-pricing-price-row">
+                <span class="or-pricing-meta">2 Personas</span>
+                <div class="or-pricing-amount">$160</div>
+                <small>Reserva previa requerida</small>
+              </div>
+              <ul class="or-pricing-list">
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Circuito Exterior de 6 estaciones</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Masaje de 25 min para dos</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Picada de frutas y copa de vino</span></li>
+              </ul>
+            </div>
+            <a href="https://piedradeagua.com.ec/whatsappreservas?service=pack-bienestar-2p" target="_blank" rel="noopener noreferrer" class="or-pricing-cta">
+              <span>Reservar para Dos</span>
+            </a>
+          </article>
+
+          <div class="or-pricing-panel">
+            <article class="or-pricing-card">
+              <div>
+                <figure class="or-curtain-frame or-pricing-thumb">
+                  <div class="or-curtain-bg" aria-hidden="true"></div>
+                  <img src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp" alt="Pack Relax Pareja" loading="lazy">
+                </figure>
+                <h3 class="or-pricing-name">Pack Relax Cueva</h3>
+                <p class="or-pricing-sub">Tour Subterráneo Cueva de Velas + Masaje 25 min.</p>
+                <div class="or-pricing-price-row">
+                  <span class="or-pricing-meta">2 Personas &middot; Masaje 25 min</span>
+                  <div class="or-pricing-amount">$210</div>
+                  <small>Tarifa para pareja</small>
+                </div>
+                <ul class="or-pricing-list">
+                  <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Tour Termal Subterráneo x2</span></li>
+                  <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Masaje focalizado de 25 min</span></li>
+                  <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Piscinas exteriores sin límite</span></li>
+                </ul>
+              </div>
+              <a href="https://piedradeagua.com.ec/whatsappreservas?service=tour-relax-2p" target="_blank" rel="noopener noreferrer" class="or-pricing-cta">
+              <span>Reservar Pack</span>
+              </a>
+            </article>
+
+            <article class="or-pricing-card">
+              <div>
+                <figure class="or-curtain-frame or-pricing-thumb">
+                  <div class="or-curtain-bg" aria-hidden="true"></div>
+                  <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_12_SPA-ARM2-P-400x533.webp" alt="Pack Armonía 2 Personas" loading="lazy">
+                </figure>
+                <h3 class="or-pricing-name">Pack Armonía</h3>
+                <p class="or-pricing-sub">Circuito o Tour + Masaje 50 min + Mascarilla facial.</p>
+                <div class="or-pricing-price-row">
+                  <span class="or-pricing-meta">2 Personas &middot; Masaje 50 min</span>
+                  <div class="or-pricing-amount">$250</div>
+                  <small>Tarifa para pareja</small>
+                </div>
+                <ul class="or-pricing-list">
+                  <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Circuito completo o Cueva de Velas</span></li>
+                  <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Masaje profundo de 50 min</span></li>
+                  <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Mascarilla facial y copa de vino</span></li>
+                </ul>
+              </div>
+              <a href="https://piedradeagua.com.ec/whatsappreservas?service=pack-armonia-2p" target="_blank" rel="noopener noreferrer" class="or-pricing-cta">
+              <span>Reservar Pack</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-lux">
+    <div class="container-lux footer-grid">
+      <div class="footer-col">
+        <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua Logo" style="height: 55px; margin-bottom: 1.5rem;">
+        <p style="max-width: 320px;">Piedra de Agua reúne y concentra servicios basados en agua, vapor y lodo termal de origen volcánico en un ambiente de relajación inigualable.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../sobre-nosotros/">Sobre Nosotros</a></li>
+          <li><a href="../tienda/">Tienda de Spa</a></li>
+          <li><a href="../contactos/">Contactos &amp; Reservas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Experiencias</h4>
+        <ul>
+          <li><a href="../circuito-de-spa/">Circuito de Spa</a></li>
+          <li><a href="../paquetes-para-dos/">Paquetes para Dos</a></li>
+          <li><a href="../gift-cards/">Gift Cards</a></li>
+          <li><a href="../membresias/">Membresías</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Horarios</h4>
+        <p>Atendemos los 365 días del año (incluido feriados).</p>
+        <p style="font-weight: 500; color: var(--primary-gold); margin-bottom: 0.5rem;">Lunes a Sábado: 07:00 - 22:00</p>
+        <p style="font-weight: 500; color: var(--primary-gold);">Domingos: 07:00 - 21:00</p>
+      </div>
+    </div>
+    <div class="container-lux footer-bottom">
+      <div class="footer-legal-group">
+        <p>&copy; 2026 Piedra de Agua Fuente Termal &amp; Spa. Todos los derechos reservados.</p>
+        <div class="footer-legal-links">
+          <a href="../terminos-y-condiciones-reservas/">Términos y Condiciones</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="../politica-de-privacidad/">Política de Privacidad</a>
+        </div>
+      </div>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/piedradeagua/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="../assets/Iconos%20redes/icono%20instagram.png" alt="Instagram" class="or-social-icon"></a>
+        <a href="https://www.facebook.com/piedradeagua/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="../assets/Iconos%20redes/icono%20facebook.png" alt="Facebook" class="or-social-icon"></a>
+        <a href="https://www.tiktok.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="../assets/Iconos%20redes/icono%20tiktok.png" alt="TikTok" class="or-social-icon"></a>
+        <a href="https://www.youtube.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="../assets/Iconos%20redes/icono%20youtube.png" alt="YouTube" class="or-social-icon"></a>
+        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="../assets/Iconos%20redes/icono%20whatsapp.png" alt="WhatsApp" class="or-social-icon"></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../main.js"></script>
+</body>
+</html>

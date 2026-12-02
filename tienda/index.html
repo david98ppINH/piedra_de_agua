@@ -139,8 +139,8 @@
 
     .prod-price {
       font-size: 1.35rem;
-      font-family: var(--font-serif);
-      font-weight: 700;
+      font-family: var(--font-sans);
+      font-weight: 600;
       color: var(--primary-gold);
     }
 
@@ -302,12 +302,17 @@
 
     .modal-box {
       width: 100%;
-      max-width: 780px;
-      border-radius: 24px;
-      padding: 3rem;
+      max-width: 820px;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--hairline-border);
+      border-radius: 14px;
+      padding: 2.25rem;
       position: relative;
-      transform: translateY(30px);
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+      box-shadow: none;
+      transform: translateY(20px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .modal-overlay.active .modal-box {
@@ -316,13 +321,97 @@
 
     .modal-close-btn {
       position: absolute;
-      top: 20px;
-      right: 20px;
-      font-size: 1.5rem;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      font-size: 1.1rem;
       background: transparent;
-      border: none;
+      border: 1px solid var(--hairline-border);
       color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      transition: border-color 0.25s ease, color 0.25s ease;
+      z-index: 2;
+    }
+
+    .modal-close-btn:hover {
+      border-color: var(--primary-gold);
+      color: var(--primary-gold);
+    }
+
+    .or-modal-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 2.25rem;
+      align-items: stretch;
+    }
+
+    .or-modal-media {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 430px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-surface-alt);
+    }
+
+    .or-modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .or-modal-info {
+      display: flex;
+      flex-direction: column;
+      padding-top: 0.25rem;
+    }
+
+    .or-modal-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: auto;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--hairline-border);
+    }
+
+    .or-modal-price {
+      font-family: var(--font-sans);
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1;
+    }
+
+    .or-modal-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 720px) {
+      .modal-box {
+        padding: 1.5rem;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .or-modal-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .or-modal-media {
+        aspect-ratio: 4 / 3;
+        max-height: 260px;
+      }
     }
 
     @media (max-width: 1024px) {
@@ -363,101 +452,132 @@
   <div class="background-canvas-container"></div>
   <div class="volcanic-noise"></div>
 
-  <!-- FIXED LUXURY HEADER -->
-  <header class="header-nav">
-    <a href="../" class="nav-logo" aria-label="Piedra de Agua Logo">
-      <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua Logo">
-    </a>
+  <!-- ORELUNE HEADER -->
+  <header class="or-header">
+    <div class="or-header-inner">
+      <button type="button" id="ca-menu-trigger" class="or-header-btn" aria-expanded="false" aria-controls="ca-drawer" aria-label="Abrir menú">
+        <i class="ph-bold ph-list" aria-hidden="true"></i>
+        <span>Menú</span>
+      </button>
 
-    <!-- Desktop Navigation Links -->
-    <nav class="nav-links">
-      <a href="../" class="nav-item">Home</a>
-      <a href="../sobre-nosotros/" class="nav-item">Nosotros</a>
-      
-      <!-- Experiences Dropdown -->
-      <div class="nav-dropdown">
-        <a href="#" class="nav-item flex-center" style="gap: 0.25rem;">
-          Experiencias <i class="ph-bold ph-caret-down" style="font-size: 0.75rem;"></i>
+      <a href="../" class="or-header-logo" aria-label="Piedra de Agua Logo">
+        <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua">
+      </a>
+
+      <div class="or-header-right">
+        <button type="button" class="or-header-theme-btn" onclick="toggleCart(true)" aria-label="Ver carrito" style="position: relative;">
+          <i class="ph-bold ph-shopping-bag-open" aria-hidden="true"></i>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="or-header-theme-btn" aria-label="Cambiar tema">
+          <i class="ph-bold ph-moon" aria-hidden="true"></i>
+        </button>
+
+        <a href="../contactos/" class="or-header-btn">
+          <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
+          <span>Reservar</span>
         </a>
-        <div class="nav-dropdown-content">
-          <a href="../circuito-de-spa/">Circuito de Spa</a>
-          <a href="../roca-dorada/">Roca Dorada</a>
-          <a href="../tour-termal-subterraneo/">Tour Subterráneo</a>
-          <a href="../terapias-especiales/">Terapias Especiales</a>
-          <a href="../masajes-de-relajacion/">Masajes de Relajación</a>
-          <a href="../piscina-termal/">Piscina Termal</a>
-          <a href="../libelula-restaurante/">Libélula Restaurante</a>
-        </div>
       </div>
-      
-      <a href="../tienda/" class="nav-item active">Tienda</a>
-      <a href="../contactos/" class="nav-item">Contactos</a>
-    </nav>
-
-    <!-- Header Actions (Search, Toggle Theme, Cart) -->
-    <div class="header-utils">
-      <!-- Theme toggle -->
-      <button id="theme-toggle" class="icon-btn" aria-label="Cambiar tema">
-        <i class="ph-bold ph-sun"></i>
-      </button>
-
-      <!-- Cart Drawer Trigger -->
-      <button class="icon-btn" onclick="toggleCart(true)" aria-label="Ver carrito">
-        <i class="ph-bold ph-shopping-bag-open"></i>
-        <span class="cart-badge" id="cart-count">0</span>
-      </button>
-
-      <!-- Mobile Menu Trigger -->
-      <button class="menu-toggle icon-btn" aria-label="Abrir menú">
-        <i class="ph-bold ph-list"></i>
-      </button>
     </div>
   </header>
 
+  <!-- TELÓN DE NAVEGACIÓN FULL-SCREEN -->
+  <div id="ca-drawer" aria-hidden="true">
+    <button type="button" class="ca-drawer-close" aria-label="Cerrar menú">
+      <i class="ph-bold ph-x" aria-hidden="true"></i>
+      <span>Cerrar</span>
+    </button>
+    <div class="ca-drawer-grid">
+      <nav class="ca-drawer-nav" aria-label="Navegación principal">
+        <ul class="ca-drawer-list">
+          <li><a href="../" class="ca-drawer-link" data-preview="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_48_Banner-0-Panoramica-Tablet-992x920-HomePage.jpg">Home</a></li>
+          <li><a href="../sobre-nosotros/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp">Nosotros</a></li>
+          <li><a href="../circuito-de-spa/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_35_Home-Spa.webp">Circuito de Spa</a></li>
+          <li><a href="../roca-dorada/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_21_Home-RocaDorada.webp">Roca Dorada</a></li>
+          <li><a href="../tour-termal-subterraneo/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp">Tour Subterráneo</a></li>
+          <li><a href="../terapias-especiales/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_37_Home-TerapiasEspeciales.webp">Terapias Especiales</a></li>
+          <li><a href="../masajes-de-relajacion/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_43_Home-Masajes.webp">Masajes de Relajación</a></li>
+          <li><a href="../piscina-termal/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_49_Home-Piscina.webp">Piscina Termal</a></li>
+          <li><a href="../libelula-restaurante/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp">Libélula Restaurante</a></li>
+          <li><a href="../tienda/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp">Tienda</a></li>
+          <li><a href="../contactos/" class="ca-drawer-link" data-preview="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg">Contactos</a></li>
+        </ul>
+      </nav>
+      <div class="ca-drawer-visual" aria-hidden="true">
+        <div class="ca-drawer-frame">
+          <img id="ca-drawer-preview" src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp" alt="Vista previa Tienda">
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MAIN CATALOG CONTENT -->
-  <main style="padding-top: 120px;">
-    
-    <section class="section-lux" style="padding-bottom: 8rem;">
-      <div class="container-lux">
-        
-        <!-- Header title -->
-        <div class="text-center" style="margin-bottom: 3rem;">
-          <span class="accent-title">Tienda Oficial de Bienestar</span>
-          <h1>Tienda de Spa & Productos</h1>
+  <main>
+
+    <!-- HERO UNIFICADO (ESQUEMA NOSOTROS) -->
+    <section class="or-about-hero" aria-label="Tienda Online de Bienestar">
+      <img class="or-about-hero-bg" id="or-about-hero-bg" src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp" alt="Boutique Volcánica Piedra de Agua">
+      <div class="or-about-hero-scrim" aria-hidden="true"></div>
+
+      <div class="or-about-hero-main">
+        <div class="or-about-hero-content">
+          <div class="or-about-stars" aria-label="5 estrellas">
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+          </div>
+          <span class="or-eyebrow">TIENDA OFICIAL DE BIENESTAR · BOUTIQUE VOLCÁNICA</span>
+          <h1 class="or-about-hero-title">
+            Tienda de Spa &amp; <em>Productos Volcánicos</em>.
+          </h1>
+        </div>
+      </div>
+
+      <div class="or-about-hero-footer">
+        <p class="or-about-hero-desc">
+          Adquiere pases de spa, membresías, tarjetas de regalo y nuestra línea cosmética natural de arcillas y aguas termales envasadas en la fuente.
+        </p>
+
+        <button type="button" id="or-about-ambient-btn" class="or-about-pause-btn" aria-label="Pausar movimiento de fondo">
+          <i class="ph-bold ph-pause" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <section class="or-store-section">
+      <div class="or-store-inner">
+        <div class="or-store-topbar">
+          <div>
+            <span class="or-eyebrow">&bull; BOUTIQUE VOLC&Aacute;NICA</span>
+            <h2 class="or-h2" style="margin-top: 0.75rem;">Colecci&oacute;n de Bienestar &amp; <em>Rituales</em></h2>
+          </div>
+          <div class="or-store-search-wrap">
+            <i class="ph ph-magnifying-glass"></i>
+            <input type="text" id="shop-search" class="or-store-search" placeholder="Buscar tratamientos, masajes o productos..." oninput="handleSearch(this.value)">
+          </div>
         </div>
 
-        <div class="tienda-container">
-          
-          <!-- SIDEBAR FILTERS -->
-          <div class="sidebar-filters">
-            <button class="filter-btn active" onclick="filterShop('all', this)">Todos los servicios</button>
-            <button class="filter-btn" onclick="filterShop('circuito', this)">Circuito de Spa</button>
-            <button class="filter-btn" onclick="filterShop('tour', this)">Tour Subterráneo</button>
-            <button class="filter-btn" onclick="filterShop('roca', this)">Roca Dorada</button>
-            <button class="filter-btn" onclick="filterShop('terapias', this)">Terapias Especiales</button>
-            <button class="filter-btn" onclick="filterShop('masajes', this)">Masajes Relajantes</button>
-            <button class="filter-btn" onclick="filterShop('piscinas', this)">Experiencia Termal</button>
-            <button class="filter-btn" onclick="filterShop('giftcard', this)">Gift Cards</button>
-            <button class="filter-btn" onclick="filterShop('membresias', this)">Membresías</button>
-            <button class="filter-btn" onclick="filterShop('skincare', this)">Skincare Volcánico</button>
+        <div class="or-store-controls">
+          <div class="or-filter-tabs">
+            <button class="or-filter-tab active" onclick="filterShop('all', this)">Todos</button>
+            <button class="or-filter-tab" onclick="filterShop('circuito', this)">Circuito de Spa</button>
+            <button class="or-filter-tab" onclick="filterShop('tour', this)">Tour Subterr&aacute;neo</button>
+            <button class="or-filter-tab" onclick="filterShop('roca', this)">Roca Dorada</button>
+            <button class="or-filter-tab" onclick="filterShop('terapias', this)">Terapias Especiales</button>
+            <button class="or-filter-tab" onclick="filterShop('masajes', this)">Masajes</button>
+            <button class="or-filter-tab" onclick="filterShop('piscinas', this)">Experiencia Termal</button>
+            <button class="or-filter-tab" onclick="filterShop('giftcard', this)">Gift Cards</button>
+            <button class="or-filter-tab" onclick="filterShop('membresias', this)">Membres&iacute;as</button>
+            <button class="or-filter-tab" onclick="filterShop('skincare', this)">Skincare Volc&aacute;nico</button>
           </div>
+          <span class="or-store-count" id="store-count"></span>
+        </div>
 
-          <!-- PRODUCTS DISPLAY AREA -->
-          <div>
-            <!-- Search & Count row -->
-            <div class="search-bar-wrap">
-              <div style="position: relative; flex-grow: 1; display: flex; align-items: center;">
-                <i class="ph-bold ph-magnifying-glass" style="position: absolute; left: 18px; color: var(--text-muted); font-size: 1.2rem;"></i>
-                <input type="text" id="shop-search" class="search-input-box" placeholder="Buscar tratamientos, masajes o productos..." oninput="handleSearch(this.value)">
-              </div>
-            </div>
-
-            <!-- Products Grid -->
-            <div class="shop-products-grid" id="products-grid">
-              <!-- Dynamically populated by JavaScript -->
-            </div>
-          </div>
-
+        <div class="or-store-grid" id="products-grid">
+          <!-- Dynamically populated by JavaScript -->
         </div>
       </div>
     </section>
@@ -493,21 +613,27 @@
         <span>Total:</span>
         <span id="cart-total-value">$0.00</span>
       </div>
-      <button class="btn-lux" style="width: 100%; padding: 1.15rem;" onclick="checkoutWhatsApp()">
-        Confirmar Cita vía WhatsApp
-      </button>
+      <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+        <a href="../checkout/" class="or-pricing-cta">
+          <i class="ph-bold ph-credit-card" aria-hidden="true"></i>
+          <span>Finalizar Compra (Checkout)</span>
+        </a>
+        <a href="../cart/" class="or-btn" style="width: 100%; border-radius: 0.35rem;">
+          Ver Carrito Completo
+        </a>
+      </div>
     </div>
   </div>
 
   <!-- PRODUCT DETAIL POPUP MODAL -->
   <div class="modal-overlay" id="product-detail-modal" onclick="closeModal(event)">
-    <div class="modal-box glass-panel" id="modal-box-content">
-      <button class="modal-close-btn" onclick="toggleModal(false)">
-        <i class="ph-bold ph-x"></i>
+    <div class="modal-box" id="modal-box-content">
+      <button type="button" class="modal-close-btn" onclick="toggleModal(false)" aria-label="Cerrar detalle">
+        <i class="ph ph-x"></i>
       </button>
       
       <!-- Modal Contents populated dynamically -->
-      <div id="modal-body" class="grid-2" style="align-items: flex-start; gap: 2rem;">
+      <div id="modal-body" class="or-modal-grid">
         <!-- Javascript fills this -->
       </div>
     </div>
@@ -556,12 +682,20 @@
     </div>
     
     <div class="container-lux footer-bottom">
-      <p>&copy; 2026 Piedra de Agua Fuente Termal & Spa. Todos los derechos reservados.</p>
+      <div class="footer-legal-group">
+        <p>&copy; 2026 Piedra de Agua Fuente Termal &amp; Spa. Todos los derechos reservados.</p>
+        <div class="footer-legal-links">
+          <a href="../terminos-y-condiciones-reservas/">Términos y Condiciones</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="../politica-de-privacidad/">Política de Privacidad</a>
+        </div>
+      </div>
       <div class="footer-socials">
-        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="ph-bold ph-instagram-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="ph-bold ph-facebook-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="ph-bold ph-tiktok-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" aria-label="WhatsApp"><i class="ph-bold ph-whatsapp-logo" style="font-size: 1.25rem;"></i></a>
+        <a href="https://www.instagram.com/piedradeagua/" target="_blank" aria-label="Instagram"><img src="../assets/Iconos%20redes/icono%20instagram.png" alt="Instagram" class="or-social-icon"></a>
+        <a href="https://www.facebook.com/piedradeagua/" target="_blank" aria-label="Facebook"><img src="../assets/Iconos%20redes/icono%20facebook.png" alt="Facebook" class="or-social-icon"></a>
+        <a href="https://www.tiktok.com/@piedradeagua" target="_blank" aria-label="TikTok"><img src="../assets/Iconos%20redes/icono%20tiktok.png" alt="TikTok" class="or-social-icon"></a>
+        <a href="https://www.youtube.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="../assets/Iconos%20redes/icono%20youtube.png" alt="YouTube" class="or-social-icon"></a>
+        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" aria-label="WhatsApp"><img src="../assets/Iconos%20redes/icono%20whatsapp.png" alt="WhatsApp" class="or-social-icon"></a>
       </div>
     </div>
   </footer>
@@ -626,12 +760,26 @@
     ];
 
     let cart = [];
+    try { cart = JSON.parse(localStorage.getItem('pda_cart') || '[]'); } catch (e) {}
     let activeCategory = 'all';
     let searchQuery = '';
+
+    const CATEGORY_LABELS = {
+      circuito: 'Circuito de Spa',
+      tour: 'Tour Subterráneo',
+      roca: 'Roca Dorada',
+      terapias: 'Terapias Especiales',
+      masajes: 'Masajes',
+      piscinas: 'Experiencia Termal',
+      giftcard: 'Gift Cards',
+      membresias: 'Membresías',
+      skincare: 'Skincare Volcánico'
+    };
 
     // RENDER PRODUCTS GRID
     function renderProducts() {
       const grid = document.getElementById('products-grid');
+      const countEl = document.getElementById('store-count');
       grid.innerHTML = '';
 
       const filtered = PRODUCTS.filter(p => {
@@ -641,46 +789,49 @@
         return matchesCategory && matchesSearch;
       });
 
+      if (countEl) {
+        countEl.textContent = filtered.length === 1
+          ? '1 experiencia'
+          : `${filtered.length} experiencias`;
+      }
+
       if (filtered.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 4rem; color: var(--text-muted);">
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 4rem 1rem; color: var(--text-muted); font-size: 1rem;">
           No se encontraron productos o tratamientos.
         </div>`;
         return;
       }
 
       filtered.forEach(p => {
-        const card = document.createElement('div');
-        card.className = 'glass-card product-shop-card';
-        card.setAttribute('data-cursor-text', 'Ver Detalle');
+        const card = document.createElement('article');
+        card.className = 'or-store-card';
         card.onclick = () => openDetails(p.id);
 
+        const catLabel = CATEGORY_LABELS[p.category] || p.category;
         card.innerHTML = `
-          <div class="prod-img-wrap">
-            <img src="${p.img}" alt="${p.title}">
+          <div class="or-store-thumb">
+            <img src="${p.img}" alt="${p.title}" loading="lazy">
           </div>
-          <h3 style="font-size: 1.15rem; font-family: var(--font-sans); font-weight: 500; margin-bottom: 0.5rem;">${p.title}</h3>
-          <p style="font-size: 0.85rem; line-height: 1.4; color: var(--text-muted); margin-bottom: 1.5rem;">
-            ${p.desc.substring(0, 75)}...
-          </p>
-          <div class="prod-meta">
-            <span class="prod-price">$${p.price.toFixed(2)}</span>
-            <button class="btn-lux" style="font-size: 0.65rem; padding: 0.45rem 1rem;" onclick="event.stopPropagation(); addToCart('${p.id}')">Añadir</button>
+          <span class="or-store-cat">${catLabel}</span>
+          <h3 class="or-store-name">${p.title}</h3>
+          <p class="or-store-desc">${p.desc}</p>
+          <div class="or-store-foot">
+            <span class="or-store-price">$${p.price.toFixed(2)}</span>
+            <div class="or-store-actions">
+              <a href="../shop/?id=${p.id}" class="or-store-link" onclick="event.stopPropagation();">Ver</a>
+              <button type="button" class="or-store-add" onclick="event.stopPropagation(); addToCart('${p.id}')">Añadir</button>
+            </div>
           </div>
         `;
         grid.appendChild(card);
       });
-
-      // Re-trigger custom cursor listener registration
-      if (typeof initCursor === 'function') {
-        // Clear old list items and add again
-      }
     }
 
     // FILTER CATEGORY
     function filterShop(category, btn) {
       activeCategory = category;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      document.querySelectorAll('.or-filter-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
       renderProducts();
     }
 
@@ -695,18 +846,22 @@
       const p = PRODUCTS.find(prod => prod.id === id);
       if (!p) return;
 
+      const catLabel = CATEGORY_LABELS[p.category] || p.category;
       const modalBody = document.getElementById('modal-body');
       modalBody.innerHTML = `
-        <div class="split-image-panel" style="height: 380px;">
+        <div class="or-modal-media">
           <img src="${p.img}" alt="${p.title}">
         </div>
-        <div style="display: flex; flex-direction: column; height: 100%;">
-          <span class="accent-title" style="margin-bottom: 0.5rem;">${p.category.toUpperCase()}</span>
-          <h2 style="font-family: var(--font-sans); font-size: 1.85rem; font-weight: 600; margin-bottom: 1rem;">${p.title}</h2>
-          <p style="font-size: 0.95rem; margin-bottom: 2rem; flex-grow: 1;">${p.desc}</p>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05);">
-            <span class="prod-price" style="font-size: 1.85rem;">$${p.price.toFixed(2)}</span>
-            <button class="btn-lux" onclick="addToCart('${p.id}'); toggleModal(false);">Añadir al Carrito</button>
+        <div class="or-modal-info">
+          <span class="or-eyebrow" style="margin-bottom: 0.6rem;">&bull; ${catLabel}</span>
+          <h2 class="or-h2" style="font-size: clamp(1.65rem, 2.4vw, 2.15rem); margin-bottom: 1rem;">${p.title}</h2>
+          <p style="font-size: 1rem; line-height: 1.65; color: var(--text-muted); margin-bottom: 1.75rem; flex-grow: 1;">${p.desc}</p>
+          <div class="or-modal-foot">
+            <span class="or-modal-price">$${p.price.toFixed(2)}</span>
+            <div class="or-modal-actions">
+              <a href="../shop/?id=${p.id}" class="or-store-link" style="white-space: nowrap;">Ver ficha</a>
+              <button type="button" class="or-store-add" style="white-space: nowrap; padding: 0.65rem 1.25rem;" onclick="addToCart('${p.id}'); toggleModal(false);">Añadir al carrito</button>
+            </div>
           </div>
         </div>
       `;
@@ -777,6 +932,7 @@
 
       countEl.innerText = totalCount;
       if (badgeHeader) badgeHeader.innerText = totalCount;
+      try { localStorage.setItem('pda_cart', JSON.stringify(cart)); } catch (e) {}
 
       list.innerHTML = '';
       if (cart.length === 0) {
@@ -834,7 +990,7 @@
       const cartParam = params.get('cart');
 
       if (catParam) {
-        const filterButton = Array.from(document.querySelectorAll('.filter-btn')).find(b => 
+        const filterButton = Array.from(document.querySelectorAll('.or-filter-tab')).find(b => 
           b.getAttribute('onclick').includes(`'${catParam}'`)
         );
         if (filterButton) filterButton.click();
@@ -845,6 +1001,8 @@
       if (cartParam === 'open') {
         setTimeout(() => toggleCart(true), 500);
       }
+
+      updateCartUI();
     });
   </script>
 </body>

@@ -116,15 +116,30 @@
         <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua">
       </a>
 
-      <a href="../contactos/" class="or-header-btn or-header-btn--right">
-        <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
-        <span>Reservar</span>
-      </a>
+      <div class="or-header-right">
+        <a href="../tienda/?cart=open" class="or-header-theme-btn" aria-label="Ver carrito">
+          <i class="ph-bold ph-shopping-bag-open" aria-hidden="true"></i>
+          <span class="cart-badge">0</span>
+        </a>
+
+        <button type="button" id="theme-toggle" class="or-header-theme-btn" aria-label="Cambiar tema">
+          <i class="ph-bold ph-moon" aria-hidden="true"></i>
+        </button>
+
+        <a href="../contactos/" class="or-header-btn">
+          <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
+          <span>Reservar</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <!-- TELÓN DE NAVEGACIÓN FULL-SCREEN -->
   <div id="ca-drawer" aria-hidden="true">
+    <button type="button" class="ca-drawer-close" aria-label="Cerrar menú">
+      <i class="ph-bold ph-x" aria-hidden="true"></i>
+      <span>Cerrar</span>
+    </button>
     <div class="ca-drawer-grid">
       <nav class="ca-drawer-nav" aria-label="Navegación principal">
         <ul class="ca-drawer-list">
@@ -168,7 +183,7 @@
           </div>
           <span class="or-eyebrow">GALARDONADOS A NIVEL MUNDIAL · DESDE 2008</span>
           <h1 class="or-about-hero-title">
-            Experiencias termales diseñadas para restaurar tu cuerpo, calmar tu mente y renovar.
+            Experiencias termales diseñadas para <em>restaurar tu cuerpo</em>, calmar tu mente y renovar.
           </h1>
         </div>
       </div>
@@ -192,7 +207,7 @@
             <span class="or-eyebrow-dot" aria-hidden="true"></span>
             NUESTRO ORIGEN
           </span>
-          <h2 class="or-journey-title">Donde nuestro viaje comenzó con intención</h2>
+          <h2 class="or-journey-title">Donde nuestro viaje comenzó <em>con intención</em></h2>
           <blockquote class="or-journey-quote">
             “Nuestra misión es fusionar la ciencia de la hidroterapia moderna con la mística y los beneficios de los lodos y minerales de la Cordillera de los Andes.”
           </blockquote>
@@ -225,7 +240,7 @@
       </div>
     </section>
 
-    <!-- 3. OUR PHILOSOPHY (STICKY HEADER + STACKED STICKY CARDS) -->
+    <!-- 3. OUR PHILOSOPHY (DISTRIBUCIÓN 50/50 ESTILO ORELUNE SERVICES) -->
     <section class="or-philosophy-section" aria-label="Nuestra filosofía">
       <div class="or-philosophy-inner">
         <header class="or-philosophy-header">
@@ -233,40 +248,116 @@
             <span class="or-eyebrow-dot" aria-hidden="true"></span>
             NUESTRA FILOSOFÍA
           </span>
-          <h2 class="or-philosophy-title">Más que un tratamiento, un ritual completo.</h2>
+          <h2 class="or-philosophy-title">Más que un tratamiento, <em>un ritual completo</em>.</h2>
         </header>
 
-        <div class="or-philosophy-stack">
-          <article class="or-philosophy-card" style="--stack-index: 0;">
-            <span class="or-philosophy-num">01</span>
-            <div>
-              <h3>Agua Termal Volcánica Viva</h3>
-              <p>Aguas minerales emergentes entre 36°C y 41°C que alivian tensiones musculares, estimulan la circulación y devuelven el equilibrio natural al cuerpo.</p>
+        <div class="or-philosophy-rows">
+          <!-- Pilar 01 -->
+          <article class="or-philosophy-row">
+            <div class="or-philosophy-info">
+              <span class="or-philosophy-badge" aria-hidden="true">
+                <i class="ph-bold ph-waves"></i>
+              </span>
+              <div class="or-philosophy-body">
+                <h3>Agua Termal Volcánica Viva</h3>
+                <p>Aguas minerales emergentes entre 36°C y 41°C que alivian tensiones musculares, estimulan la circulación y devuelven el equilibrio natural al cuerpo.</p>
+                <a href="../piscina-termal/" class="or-philosophy-link">
+              <span>Ver más</span>
+                </a>
+              </div>
+              <div class="or-philosophy-tags">
+                <span class="or-philosophy-tag">36°C – 41°C Natural</span>
+                <span class="or-philosophy-tag">Minerales volcánicos</span>
+                <span class="or-philosophy-tag">Contraste térmico</span>
+                <span class="or-philosophy-tag">Vertiente propia</span>
+              </div>
             </div>
+            <!-- Espacio para foto 01 -->
+            <figure class="or-curtain-frame or-philosophy-photo">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_49_Home-Piscina.webp" alt="Agua Termal Volcánica Viva" loading="lazy">
+            </figure>
           </article>
 
-          <article class="or-philosophy-card" style="--stack-index: 1;">
-            <span class="or-philosophy-num">02</span>
-            <div>
-              <h3>Lodoterapia Mineral Nativa</h3>
-              <p>Lodos rojo, azul y cenizo extraídos de nuestras propias vetas volcánicas, ricos en oligoelementos para purificar, oxigenar y rejuvenecer la piel.</p>
+          <!-- Pilar 02 -->
+          <article class="or-philosophy-row">
+            <div class="or-philosophy-info">
+              <span class="or-philosophy-badge" aria-hidden="true">
+                <i class="ph-bold ph-drop"></i>
+              </span>
+              <div class="or-philosophy-body">
+                <h3>Lodoterapia Mineral Nativa</h3>
+                <p>Lodos rojo, azul y cenizo extraídos de nuestras propias vetas volcánicas, ricos en oligoelementos para purificar, oxigenar y rejuvenecer la piel.</p>
+                <a href="../circuito-de-spa/" class="or-philosophy-link">
+              <span>Ver más</span>
+                </a>
+              </div>
+              <div class="or-philosophy-tags">
+                <span class="or-philosophy-tag">Lodo Rojo</span>
+                <span class="or-philosophy-tag">Lodo Azul</span>
+                <span class="or-philosophy-tag">Lodo Cenizo</span>
+                <span class="or-philosophy-tag">100% Orgánico</span>
+              </div>
             </div>
+            <!-- Espacio para foto 02 -->
+            <figure class="or-curtain-frame or-philosophy-photo">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_12_SPA-ARM2-P-400x533.webp" alt="Lodoterapia Mineral Nativa" loading="lazy">
+            </figure>
           </article>
 
-          <article class="or-philosophy-card" style="--stack-index: 2;">
-            <span class="or-philosophy-num">03</span>
-            <div>
-              <h3>Arquitectura en Roca Subterránea</h3>
-              <p>Cámaras talladas bajo tierra, iluminación cálida con velas y vapor de eucalipto diseñados para desconectarte por completo del ritmo exterior.</p>
+          <!-- Pilar 03 -->
+          <article class="or-philosophy-row">
+            <div class="or-philosophy-info">
+              <span class="or-philosophy-badge" aria-hidden="true">
+                <i class="ph-bold ph-mountains"></i>
+              </span>
+              <div class="or-philosophy-body">
+                <h3>Arquitectura en Roca Subterránea</h3>
+                <p>Cámaras talladas bajo tierra, iluminación cálida con velas y vapor de eucalipto diseñados para desconectarte por completo del ritmo exterior.</p>
+                <a href="../tour-termal-subterraneo/" class="or-philosophy-link">
+              <span>Ver más</span>
+                </a>
+              </div>
+              <div class="or-philosophy-tags">
+                <span class="or-philosophy-tag">Cuevas naturales</span>
+                <span class="or-philosophy-tag">Cueva de velas</span>
+                <span class="or-philosophy-tag">Vapor de eucalipto</span>
+                <span class="or-philosophy-tag">Silencio profundo</span>
+              </div>
             </div>
+            <!-- Espacio para foto 03 -->
+            <figure class="or-curtain-frame or-philosophy-photo">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp" alt="Arquitectura en Roca Subterránea" loading="lazy">
+            </figure>
           </article>
 
-          <article class="or-philosophy-card" style="--stack-index: 3;">
-            <span class="or-philosophy-num">04</span>
-            <div>
-              <h3>Hospitalidad Andina de Excelencia</h3>
-              <p>Cada visita integra circuitos termales, masajes geotermales y gastronomía de autor en Libélula Restaurante bajo estándares internacionales.</p>
+          <!-- Pilar 04 -->
+          <article class="or-philosophy-row">
+            <div class="or-philosophy-info">
+              <span class="or-philosophy-badge" aria-hidden="true">
+                <i class="ph-bold ph-sparkle"></i>
+              </span>
+              <div class="or-philosophy-body">
+                <h3>Hospitalidad Andina de Excelencia</h3>
+                <p>Cada visita integra circuitos termales, masajes geotermales y gastronomía de autor en Libélula Restaurante bajo estándares internacionales.</p>
+                <a href="../libelula-restaurante/" class="or-philosophy-link">
+              <span>Ver más</span>
+                </a>
+              </div>
+              <div class="or-philosophy-tags">
+                <span class="or-philosophy-tag">Masajes geotermales</span>
+                <span class="or-philosophy-tag">Libélula Restaurante</span>
+                <span class="or-philosophy-tag">Atención 365 días</span>
+                <span class="or-philosophy-tag">Premios Mundiales</span>
+              </div>
             </div>
+            <!-- Espacio para foto 04 -->
+            <figure class="or-curtain-frame or-philosophy-photo">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp" alt="Hospitalidad Andina de Excelencia" loading="lazy">
+            </figure>
           </article>
         </div>
       </div>
@@ -281,7 +372,7 @@
               <span class="or-eyebrow-dot" aria-hidden="true"></span>
               TRAYECTORIA Y CIFRAS
             </span>
-            <h2 class="or-process-title">Miles de momentos de restauración.</h2>
+            <h2 class="or-process-title">Miles de momentos de <em>restauración</em>.</h2>
           </div>
           <p class="or-process-lead">
             Desde nuestra apertura en Cuenca, hemos construido un refugio termal reconocido en toda América por su autenticidad volcánica.
@@ -318,7 +409,7 @@
               <span class="or-eyebrow-dot" aria-hidden="true"></span>
               PREMIOS MUNDIALES
             </span>
-            <h2 class="or-process-title">Reconocimientos y Excelencia Turística</h2>
+            <h2 class="or-process-title">Reconocimientos y <em>Excelencia Turística</em></h2>
           </div>
           <p class="or-process-lead" style="justify-self: end;">
             Nuestra constancia en brindar bienestar de clase mundial nos ha hecho merecedores de galardones internacionales y locales.
@@ -408,7 +499,7 @@
           <span class="or-eyebrow-dot" aria-hidden="true"></span>
           VIVE LA EXPERIENCIA
         </span>
-        <h2 class="or-cta-title">Un lugar mágico espera por ti</h2>
+        <h2 class="or-cta-title">Un lugar mágico <em>espera por ti</em></h2>
         <p class="or-cta-desc">
           Te invitamos a disfrutar de una experiencia única e inolvidable. Reserva tu cita hoy y deja que nosotros nos encarguemos del resto.
         </p>
@@ -474,12 +565,20 @@
     </div>
     
     <div class="container-lux footer-bottom">
-      <p>&copy; 2026 Piedra de Agua Fuente Termal & Spa. Todos los derechos reservados.</p>
+      <div class="footer-legal-group">
+        <p>&copy; 2026 Piedra de Agua Fuente Termal &amp; Spa. Todos los derechos reservados.</p>
+        <div class="footer-legal-links">
+          <a href="../terminos-y-condiciones-reservas/">Términos y Condiciones</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="../politica-de-privacidad/">Política de Privacidad</a>
+        </div>
+      </div>
       <div class="footer-socials">
-        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="ph-bold ph-instagram-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="ph-bold ph-facebook-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="ph-bold ph-tiktok-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" aria-label="WhatsApp"><i class="ph-bold ph-whatsapp-logo" style="font-size: 1.25rem;"></i></a>
+        <a href="https://www.instagram.com/piedradeagua/" target="_blank" aria-label="Instagram"><img src="../assets/Iconos%20redes/icono%20instagram.png" alt="Instagram" class="or-social-icon"></a>
+        <a href="https://www.facebook.com/piedradeagua/" target="_blank" aria-label="Facebook"><img src="../assets/Iconos%20redes/icono%20facebook.png" alt="Facebook" class="or-social-icon"></a>
+        <a href="https://www.tiktok.com/@piedradeagua" target="_blank" aria-label="TikTok"><img src="../assets/Iconos%20redes/icono%20tiktok.png" alt="TikTok" class="or-social-icon"></a>
+        <a href="https://www.youtube.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="../assets/Iconos%20redes/icono%20youtube.png" alt="YouTube" class="or-social-icon"></a>
+        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" aria-label="WhatsApp"><img src="../assets/Iconos%20redes/icono%20whatsapp.png" alt="WhatsApp" class="or-social-icon"></a>
       </div>
     </div>
   </footer>
