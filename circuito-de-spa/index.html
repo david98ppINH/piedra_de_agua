@@ -34,15 +34,30 @@
         <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua">
       </a>
 
-      <a href="../contactos/" class="or-header-btn or-header-btn--right">
-        <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
-        <span>Reservar</span>
-      </a>
+      <div class="or-header-right">
+        <a href="../tienda/?cart=open" class="or-header-theme-btn" aria-label="Ver carrito">
+          <i class="ph-bold ph-shopping-bag-open" aria-hidden="true"></i>
+          <span class="cart-badge">0</span>
+        </a>
+
+        <button type="button" id="theme-toggle" class="or-header-theme-btn" aria-label="Cambiar tema">
+          <i class="ph-bold ph-moon" aria-hidden="true"></i>
+        </button>
+
+        <a href="../contactos/" class="or-header-btn">
+          <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
+          <span>Reservar</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <!-- TELÓN DE NAVEGACIÓN FULL-SCREEN -->
   <div id="ca-drawer" aria-hidden="true">
+    <button type="button" class="ca-drawer-close" aria-label="Cerrar menú">
+      <i class="ph-bold ph-x" aria-hidden="true"></i>
+      <span>Cerrar</span>
+    </button>
     <div class="ca-drawer-grid">
       <nav class="ca-drawer-nav" aria-label="Navegación principal">
         <ul class="ca-drawer-list">
@@ -86,13 +101,8 @@
           </div>
           <span class="or-eyebrow">EL CLUB TERMAL &amp; SPA EXTERIOR</span>
           <h1 class="or-about-hero-title">
-            Un ritual termal para cada momento de tu día.
+            Un ritual termal para <em>cada momento</em> de tu día.
           </h1>
-          <div class="or-services-specs">
-            <span>Recorrido: <strong>6 Estaciones</strong></span>
-            <span>Ritmo: <strong>Libre</strong></span>
-            <span>Desde: <strong>$50.00</strong></span>
-          </div>
         </div>
       </div>
 
@@ -115,7 +125,7 @@
             <span class="or-eyebrow-dot" aria-hidden="true"></span>
             EL RITUAL TERMAL
           </span>
-          <h2 class="or-services-title">Tratamientos diseñados alrededor de cómo te sientes</h2>
+          <h2 class="or-services-title">Tratamientos diseñados alrededor de <em>cómo te sientes</em></h2>
           <p class="or-services-lead">
             Recorre nuestras seis estaciones de hidroterapia y lodoterapia volcánica en el orden que tu cuerpo necesita para purificar, tonificar y descansar.
           </p>
@@ -232,8 +242,8 @@
           <span class="or-eyebrow-dot" aria-hidden="true"></span>
           BENEFICIOS REALES
         </span>
-        <h2 class="or-services-title" style="max-width: 24ch; margin-bottom: 0;">
-          Descubre beneficios que restauran tu cuerpo y calman tu mente.
+        <h2 class="or-services-title" style="max-width: 28ch; margin-bottom: 0;">
+          Descubre beneficios que <em>restauran tu cuerpo</em> y calman tu&nbsp;mente.
         </h2>
 
         <div class="or-why-grid">
@@ -258,70 +268,96 @@
       </div>
     </section>
 
-    <!-- 4. TARIFAS Y PAQUETES (ORELUNE PRICING SECTION) -->
+    <!-- 4. TARIFAS Y PAQUETES (ORELUNE SIMPLE PRICING) -->
     <section class="or-pricing-section" id="tarifas-circuito" aria-label="Tarifas del Circuito de Spa">
       <div class="or-pricing-inner">
-        <div class="or-awards-head" style="margin-bottom: 0;">
-          <div>
-            <span class="or-eyebrow">
-              <span class="or-eyebrow-dot" aria-hidden="true"></span>
-              PASES Y PAQUETES
-            </span>
-            <h2 class="or-services-title" style="margin-bottom: 0;">Elige el tiempo que necesitas para tu restauración</h2>
-          </div>
-          <p class="or-process-lead" style="justify-self: end;">
-            Reserva el pase al circuito básico individual o eleva tu experiencia con nuestros packs combinados de bienestar y masajes.
-          </p>
-        </div>
+        <header class="or-pricing-header">
+          <span class="or-eyebrow">
+            <span class="or-eyebrow-dot" aria-hidden="true"></span>
+            PASES Y PAQUETES
+          </span>
+          <h2 class="or-services-title" style="margin-bottom: 0;">Elige el tiempo que necesitas para <em>restaurarte</em></h2>
+        </header>
 
-        <div class="or-pricing-grid">
+        <div class="or-pricing-shell">
+          <!-- Tarjeta 1 (Izquierda sobre fondo suave) -->
           <article class="or-pricing-card">
             <div>
-              <span class="or-pricing-tag">Pase Básico Individual</span>
+              <figure class="or-curtain-frame or-pricing-thumb">
+                <div class="or-curtain-bg" aria-hidden="true"></div>
+                <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_14_SPA-BIE1-P-400x533.webp" alt="Circuito de Spa" loading="lazy">
+              </figure>
               <h3 class="or-pricing-name">Circuito de Spa</h3>
-              <div class="or-pricing-amount">$50.00</div>
-              <div class="or-pricing-note">Precio por Persona</div>
-              <p class="or-pricing-desc">
-                Incluye las 6 estaciones del circuito (piscina interna, lodoterapia roja y azul, baño de cajón, vapor de cristal, micro lluvia y acceso libre a termas exteriores).
-              </p>
+              <p class="or-pricing-sub">Pase individual completo por nuestras seis estaciones termales.</p>
+              <div class="or-pricing-price-row">
+                <span class="or-pricing-meta">6 Estaciones</span>
+                <div class="or-pricing-amount">$50</div>
+                <small>Precio por persona</small>
+              </div>
+              <ul class="or-pricing-list">
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Piscina termal interior y exterior</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Lodoterapia roja y azul</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Baños de cajón y vapor de cristal</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Bata, toalla y sandalias incluidas</span></li>
+              </ul>
             </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=circuito-spa-basico" target="_blank" rel="noopener noreferrer" class="or-btn">
-              <span class="or-btn-text-wrap"><span class="or-btn-text">Reservar Pase</span></span>
-              <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+            <a href="https://piedradeagua.com.ec/whatsappreservas?service=circuito-spa-basico" target="_blank" rel="noopener noreferrer" class="or-pricing-cta">
+              <span>Reservar Pase</span>
             </a>
           </article>
 
-          <article class="or-pricing-card is-featured">
-            <div>
-              <span class="or-pricing-tag">Circuito + Masaje Especial</span>
-              <h3 class="or-pricing-name">Pack Bienestar</h3>
-              <div class="or-pricing-amount">$85.00 / $160.00</div>
-              <div class="or-pricing-note">1 Persona / 2 Personas</div>
-              <p class="or-pricing-desc">
-                El circuito de spa termal completo de 6 estaciones combinado con un masaje de relajación de 25 minutos para lograr una soltura muscular profunda.
-              </p>
-            </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=pack-bienestar" target="_blank" rel="noopener noreferrer" class="or-btn or-btn--filled">
-              <span class="or-btn-text-wrap"><span class="or-btn-text">Reservar Pack</span></span>
-              <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
-            </a>
-          </article>
+          <!-- Tarjetas 2 y 3 (Agrupadas en panel derecho) -->
+          <div class="or-pricing-panel">
+            <article class="or-pricing-card">
+              <div>
+                <figure class="or-curtain-frame or-pricing-thumb">
+                  <div class="or-curtain-bg" aria-hidden="true"></div>
+                  <img src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_43_Home-Masajes.webp" alt="Pack Bienestar" loading="lazy">
+                </figure>
+                <h3 class="or-pricing-name">Pack Bienestar</h3>
+                <p class="or-pricing-sub">Circuito termal completo combinado con masaje de relajación.</p>
+                <div class="or-pricing-price-row">
+                  <span class="or-pricing-meta">Circuito + Masaje 25 min</span>
+                  <div class="or-pricing-amount">$85 <span class="or-pricing-alt">/ $160 (2 pers.)</span></div>
+                  <small>1 Persona &middot; 2 Personas</small>
+                </div>
+                <ul class="or-pricing-list">
+                  <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Circuito completo de 6 estaciones</span></li>
+                  <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Masaje de relajación de 25 min</span></li>
+                  <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Acceso libre a termas exteriores</span></li>
+                  <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Bata, toalla y casillero privado</span></li>
+                </ul>
+              </div>
+              <a href="https://piedradeagua.com.ec/whatsappreservas?service=pack-bienestar" target="_blank" rel="noopener noreferrer" class="or-pricing-cta">
+              <span>Reservar Pack</span>
+              </a>
+            </article>
 
-          <article class="or-pricing-card">
-            <div>
-              <span class="or-pricing-tag">Circuito + Masaje Premium</span>
-              <h3 class="or-pricing-name">Pack Armonía</h3>
-              <div class="or-pricing-amount">$130.00 / $250.00</div>
-              <div class="or-pricing-note">1 Persona / 2 Personas</div>
-              <p class="or-pricing-desc">
-                Circuito completo de spa de 6 estaciones potenciado con un masaje premium de relajación profunda de 50 minutos con aceites y mascarilla facial termal de arcilla.
-              </p>
-            </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=pack-armonia" target="_blank" rel="noopener noreferrer" class="or-btn">
-              <span class="or-btn-text-wrap"><span class="or-btn-text">Reservar Pack</span></span>
-              <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
-            </a>
-          </article>
+            <article class="or-pricing-card">
+              <div>
+                <figure class="or-curtain-frame or-pricing-thumb">
+                  <div class="or-curtain-bg" aria-hidden="true"></div>
+                  <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_12_SPA-ARM2-P-400x533.webp" alt="Pack Armonía" loading="lazy">
+                </figure>
+                <h3 class="or-pricing-name">Pack Armonía</h3>
+                <p class="or-pricing-sub">Nuestro ritual más inmersivo de restauración corporal y facial.</p>
+                <div class="or-pricing-price-row">
+                  <span class="or-pricing-meta">Circuito + Masaje 50 min</span>
+                  <div class="or-pricing-amount">$130 <span class="or-pricing-alt">/ $250 (2 pers.)</span></div>
+                  <small>1 Persona &middot; 2 Personas</small>
+                </div>
+                <ul class="or-pricing-list">
+                  <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Circuito completo de 6 estaciones</span></li>
+                  <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Masaje profundo de 50 min</span></li>
+                  <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Aceites esenciales y arcilla facial</span></li>
+                  <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Tiempo extendido en jardines termales</span></li>
+                </ul>
+              </div>
+              <a href="https://piedradeagua.com.ec/whatsappreservas?service=pack-armonia" target="_blank" rel="noopener noreferrer" class="or-pricing-cta">
+              <span>Reservar Pack</span>
+              </a>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -334,7 +370,7 @@
             <span class="or-eyebrow-dot" aria-hidden="true"></span>
             ANTES DE LLEGAR
           </span>
-          <h2 class="or-faq-title">Todo lo que necesitas saber antes de tu circuito</h2>
+          <h2 class="or-faq-title">Todo lo que necesitas saber <em>antes de tu circuito</em></h2>
           <p class="or-faq-sub">
             Prepara tu visita sin preocupaciones: nosotros nos encargamos de bata, toalla, sandalias y casillero.
           </p>
@@ -435,12 +471,20 @@
     </div>
     
     <div class="container-lux footer-bottom">
-      <p>&copy; 2026 Piedra de Agua Fuente Termal & Spa. Todos los derechos reservados.</p>
+      <div class="footer-legal-group">
+        <p>&copy; 2026 Piedra de Agua Fuente Termal &amp; Spa. Todos los derechos reservados.</p>
+        <div class="footer-legal-links">
+          <a href="../terminos-y-condiciones-reservas/">Términos y Condiciones</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="../politica-de-privacidad/">Política de Privacidad</a>
+        </div>
+      </div>
       <div class="footer-socials">
-        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="ph-bold ph-instagram-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="ph-bold ph-facebook-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="ph-bold ph-tiktok-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" aria-label="WhatsApp"><i class="ph-bold ph-whatsapp-logo" style="font-size: 1.25rem;"></i></a>
+        <a href="https://www.instagram.com/piedradeagua/" target="_blank" aria-label="Instagram"><img src="../assets/Iconos%20redes/icono%20instagram.png" alt="Instagram" class="or-social-icon"></a>
+        <a href="https://www.facebook.com/piedradeagua/" target="_blank" aria-label="Facebook"><img src="../assets/Iconos%20redes/icono%20facebook.png" alt="Facebook" class="or-social-icon"></a>
+        <a href="https://www.tiktok.com/@piedradeagua" target="_blank" aria-label="TikTok"><img src="../assets/Iconos%20redes/icono%20tiktok.png" alt="TikTok" class="or-social-icon"></a>
+        <a href="https://www.youtube.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="../assets/Iconos%20redes/icono%20youtube.png" alt="YouTube" class="or-social-icon"></a>
+        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" aria-label="WhatsApp"><img src="../assets/Iconos%20redes/icono%20whatsapp.png" alt="WhatsApp" class="or-social-icon"></a>
       </div>
     </div>
   </footer>

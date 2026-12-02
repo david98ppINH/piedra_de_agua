@@ -4,414 +4,370 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Masajes de Relajación | Piedra de Agua Fuente Termal & Spa</title>
-  
-  <!-- SEO Meta Tags -->
   <meta name="description" content="Déjate consentir con los Masajes de Relajación de Piedra de Agua. Piedras calientes, masajes a 4 manos y mascarillas en cuevas naturales en Cuenca.">
-  
-  <!-- Libraries (CDNs) -->
+
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  
-  <!-- Core Design System -->
   <link rel="stylesheet" href="../index.css">
-  
-  <style>
-    /* Category Filter Tabs */
-    .filter-tabs {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin: 3rem 0;
-    }
-
-    .filter-tab {
-      padding: 0.65rem 1.5rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      border: 1px solid var(--border-glass-simple);
-      background: var(--bg-elevated);
-      color: var(--text-muted);
-      border-radius: 30px;
-      cursor: pointer;
-      transition: var(--transition-fast);
-    }
-
-    .filter-tab:hover, .filter-tab.active {
-      border-color: var(--primary-gold);
-      color: var(--primary-gold);
-      background: rgba(var(--primary-gold-rgb), 0.05);
-    }
-
-    /* Massage items grid */
-    .massage-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2.5rem;
-    }
-
-    .massage-card {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      padding: 1.5rem;
-      transition: var(--transition-smooth);
-    }
-
-    .massage-img-wrap {
-      width: 100%;
-      height: 240px;
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 1.25rem;
-      position: relative;
-    }
-
-    .massage-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: var(--transition-smooth);
-    }
-
-    .massage-card:hover .massage-img-wrap img {
-      transform: scale(1.06);
-    }
-
-    .massage-card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 0.5rem;
-      font-family: var(--font-sans);
-      font-weight: 500;
-    }
-
-    .massage-info {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      flex-grow: 1;
-      margin-bottom: 1.5rem;
-    }
-
-    .massage-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(255,255,255,0.05);
-    }
-
-    [data-theme="light"] .massage-meta {
-      border-top: 1px solid rgba(0,0,0,0.05);
-    }
-
-    .massage-duration {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--primary-gold);
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    .massage-price {
-      font-size: 1.45rem;
-      font-family: var(--font-serif);
-      font-weight: 700;
-    }
-
-    @media (max-width: 992px) {
-      .massage-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2rem;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .massage-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
 </head>
 <body>
-
-  <!-- Background WebGPU Canvas -->
   <div class="background-canvas-container"></div>
   <div class="volcanic-noise"></div>
 
-  <!-- FIXED LUXURY HEADER -->
-  <header class="header-nav">
-    <a href="../" class="nav-logo" aria-label="Piedra de Agua Logo">
-      <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua Logo">
-    </a>
-
-    <!-- Desktop Navigation Links -->
-    <nav class="nav-links">
-      <a href="../" class="nav-item">Home</a>
-      <a href="../sobre-nosotros/" class="nav-item">Nosotros</a>
-      
-      <!-- Experiences Dropdown -->
-      <div class="nav-dropdown">
-        <a href="#" class="nav-item active flex-center" style="gap: 0.25rem;">
-          Experiencias <i class="ph-bold ph-caret-down" style="font-size: 0.75rem;"></i>
-        </a>
-        <div class="nav-dropdown-content">
-          <a href="../circuito-de-spa/">Circuito de Spa</a>
-          <a href="../roca-dorada/">Roca Dorada</a>
-          <a href="../tour-termal-subterraneo/">Tour Subterráneo</a>
-          <a href="../terapias-especiales/">Terapias Especiales</a>
-          <a href="../masajes-de-relajacion/">Masajes de Relajación</a>
-          <a href="../piscina-termal/">Piscina Termal</a>
-          <a href="../libelula-restaurante/">Libélula Restaurante</a>
-        </div>
-      </div>
-      
-      <a href="../tienda/" class="nav-item">Tienda</a>
-      <a href="../contactos/" class="nav-item">Contactos</a>
-    </nav>
-
-    <!-- Header Actions (Search, Dark/Light Toggle, Cart) -->
-    <div class="header-utils">
-      <!-- Theme toggle -->
-      <button id="theme-toggle" class="icon-btn" aria-label="Cambiar tema">
-        <i class="ph-bold ph-sun"></i>
+  <!-- ORELUNE HEADER -->
+  <header class="or-header">
+    <div class="or-header-inner">
+      <button type="button" id="ca-menu-trigger" class="or-header-btn" aria-expanded="false" aria-controls="ca-drawer" aria-label="Abrir menú">
+        <i class="ph-bold ph-list" aria-hidden="true"></i>
+        <span>Menú</span>
       </button>
-
-      <!-- Cart Drawer Trigger -->
-      <a href="../tienda/?cart=open" class="icon-btn" aria-label="Ver carrito">
-        <i class="ph-bold ph-shopping-bag-open"></i>
-        <span class="cart-badge">0</span>
+      <a href="../" class="or-header-logo" aria-label="Piedra de Agua Logo">
+        <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua">
       </a>
+      <div class="or-header-right">
+        <a href="../tienda/?cart=open" class="or-header-theme-btn" aria-label="Ver carrito">
+          <i class="ph-bold ph-shopping-bag-open" aria-hidden="true"></i>
+          <span class="cart-badge">0</span>
+        </a>
 
-      <!-- Mobile Menu Trigger -->
-      <button class="menu-toggle icon-btn" aria-label="Abrir menú">
-        <i class="ph-bold ph-list"></i>
-      </button>
+        <button type="button" id="theme-toggle" class="or-header-theme-btn" aria-label="Cambiar tema">
+          <i class="ph-bold ph-moon" aria-hidden="true"></i>
+        </button>
+
+        <a href="../contactos/" class="or-header-btn">
+          <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
+          <span>Reservar</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- MAIN LAYOUT -->
-  <main style="padding-top: 120px;">
-    
-    <!-- HERO SECTION -->
-    <section class="section-lux" style="padding-bottom: 1rem;">
-      <div class="container-lux text-center">
-        <span class="accent-title">Bienestar Volcánico</span>
-        <h1>Masajes de Relajación</h1>
-        <p style="max-width: 700px; margin: 1.5rem auto 0 auto;">
-          Déjate consentir por las manos expertas de nuestras terapistas en una gran variedad de masajes de relajación realizados dentro de acogedoras cuevas naturales.
+  <!-- TELÓN DE NAVEGACIÓN FULL-SCREEN -->
+  <div id="ca-drawer" aria-hidden="true">
+    <button type="button" class="ca-drawer-close" aria-label="Cerrar menú">
+      <i class="ph-bold ph-x" aria-hidden="true"></i>
+      <span>Cerrar</span>
+    </button>
+    <div class="ca-drawer-grid">
+      <nav class="ca-drawer-nav" aria-label="Navegación principal">
+        <ul class="ca-drawer-list">
+          <li><a href="../" class="ca-drawer-link" data-preview="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_48_Banner-0-Panoramica-Tablet-992x920-HomePage.jpg">Home</a></li>
+          <li><a href="../sobre-nosotros/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp">Nosotros</a></li>
+          <li><a href="../circuito-de-spa/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_35_Home-Spa.webp">Circuito de Spa</a></li>
+          <li><a href="../roca-dorada/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_21_Home-RocaDorada.webp">Roca Dorada</a></li>
+          <li><a href="../tour-termal-subterraneo/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp">Tour Subterráneo</a></li>
+          <li><a href="../terapias-especiales/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_37_Home-TerapiasEspeciales.webp">Terapias Especiales</a></li>
+          <li><a href="../masajes-de-relajacion/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_43_Home-Masajes.webp">Masajes de Relajación</a></li>
+          <li><a href="../piscina-termal/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_49_Home-Piscina.webp">Piscina Termal</a></li>
+          <li><a href="../libelula-restaurante/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp">Libélula Restaurante</a></li>
+          <li><a href="../tienda/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp">Tienda</a></li>
+          <li><a href="../contactos/" class="ca-drawer-link" data-preview="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg">Contactos</a></li>
+        </ul>
+      </nav>
+      <div class="ca-drawer-visual" aria-hidden="true">
+        <div class="ca-drawer-frame">
+          <img id="ca-drawer-preview" src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_43_Home-Masajes.webp" alt="Vista previa Masajes">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="or-about-hero" aria-label="Masajes de Relajación">
+      <img class="or-about-hero-bg" id="or-about-hero-bg" src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_43_Home-Masajes.webp" alt="Masajes de Relajación Piedra de Agua">
+      <div class="or-about-hero-scrim" aria-hidden="true"></div>
+
+      <div class="or-about-hero-main">
+        <div class="or-about-hero-content">
+          <div class="or-about-stars" aria-label="5 estrellas">
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+          </div>
+          <span class="or-eyebrow">BIENESTAR VOLCÁNICO · CUEVAS NATURALES</span>
+          <h1 class="or-about-hero-title">
+            Masajes en cuevas que <em>liberan tu tensión</em>.
+          </h1>
+        </div>
+      </div>
+
+      <div class="or-about-hero-footer">
+        <p class="or-about-hero-desc">
+          Déjate consentir por las manos expertas de nuestras terapistas en una gran variedad de masajes realizados dentro de acogedoras cuevas naturales.
         </p>
+        <button type="button" id="or-about-ambient-btn" class="or-about-pause-btn" aria-label="Pausar movimiento de fondo">
+          <i class="ph-bold ph-pause" aria-hidden="true"></i>
+        </button>
       </div>
     </section>
 
-    <!-- FILTER TABS & MENU -->
-    <section class="section-lux" style="padding-top: 0; padding-bottom: 8rem;">
-      <div class="container-lux">
-        
-        <!-- Interactive Category Selectors -->
-        <div class="filter-tabs">
-          <button class="filter-tab active" onclick="filterCategory('all', this)">Todos</button>
-          <button class="filter-tab" onclick="filterCategory('relax', this)">Relajación</button>
-          <button class="filter-tab" onclick="filterCategory('special', this)">Especiales</button>
-          <button class="filter-tab" onclick="filterCategory('focal', this)">Focalizados</button>
-          <button class="filter-tab" onclick="filterCategory('hands', this)">A 4 Manos</button>
-          <button class="filter-tab" onclick="filterCategory('mask', this)">Mascarillas</button>
-        </div>
+    <!-- 2. CATÁLOGO DE MASAJES CON FILTRO INTERACTIVO (STICKY LEFT + CARDS RIGHT) -->
+    <section class="or-services-section" aria-label="Carta de Masajes">
+      <div class="or-services-grid">
+        <aside class="or-services-left">
+          <span class="or-eyebrow">
+            <span class="or-eyebrow-dot" aria-hidden="true"></span>
+            CARTA DE MASAJES
+          </span>
+          <h2 class="or-services-title">Técnicas diseñadas para <em>soltar y equilibrar</em></h2>
+          <p class="or-services-lead">
+            Filtra por categoría y elige entre masajes clásicos, geotermales con piedras volcánicas, velas calientes, a 4 manos o tratamientos faciales.
+          </p>
 
-        <!-- Massage Menu Catalog -->
-        <div class="massage-grid">
-          
-          <!-- Relaxation 25 -->
-          <div class="glass-card massage-card" data-category="relax">
-            <div class="massage-img-wrap">
-              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_39_MAS-REL25-P-400x533.webp" alt="Masaje Relajación 25 min">
+          <div class="or-filter-tabs" role="tablist" aria-label="Filtrar masajes">
+            <button type="button" class="or-filter-tab active" onclick="filterCategory('all', this)">Todos</button>
+            <button type="button" class="or-filter-tab" onclick="filterCategory('relajacion', this)">Relajación</button>
+            <button type="button" class="or-filter-tab" onclick="filterCategory('especiales', this)">Especiales</button>
+            <button type="button" class="or-filter-tab" onclick="filterCategory('focalizados', this)">Focalizados</button>
+            <button type="button" class="or-filter-tab" onclick="filterCategory('4manos', this)">A 4 Manos</button>
+            <button type="button" class="or-filter-tab" onclick="filterCategory('mascarillas', this)">Mascarillas</button>
+          </div>
+        </aside>
+
+        <div class="or-services-list">
+          <article class="or-service-card massage-card" data-category="relajacion">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_39_MAS-REL25-P-400x533.webp" alt="Masaje de Relajación 25 min" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">25 MIN · $35.00</span>
+              <h3 class="or-service-name">Masaje de Relajación</h3>
             </div>
-            <h3>Masaje de Relajación</h3>
-            <p class="massage-info">
+            <p class="or-service-desc">
               Masaje corporal suave y armónico ideal para aliviar la fatiga muscular acumulada diaria, soltar nudos leves y calmar el cansancio.
             </p>
-            <div class="massage-meta">
-              <span class="massage-duration"><i class="ph-bold ph-clock"></i> 25 Min.</span>
-              <span class="massage-price">$35.00</span>
+            <div>
+              <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-relax-25" target="_blank" rel="noopener noreferrer" class="or-philosophy-link">
+              <span>Reservar Masaje</span>
+              </a>
             </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-relax-25" target="_blank" class="btn-lux" style="font-size: 0.7rem; padding: 0.65rem; width: 100%; margin-top: 1rem;">Reservar</a>
-          </div>
+          </article>
 
-          <!-- Relaxation 50 -->
-          <div class="glass-card massage-card" data-category="relax">
-            <div class="massage-img-wrap">
-              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_40_MAS-REL50-P-400x533.webp" alt="Masaje Relajación 50 min">
+          <article class="or-service-card massage-card" data-category="relajacion">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_40_MAS-REL50-P-400x533.webp" alt="Masaje de Relajación 50 min" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">50 MIN · $60.00</span>
+              <h3 class="or-service-name">Masaje de Relajación Profunda</h3>
             </div>
-            <h3>Masaje de Relajación</h3>
-            <p class="massage-info">
+            <p class="or-service-desc">
               Tratamiento corporal extendido que abarca piernas, espalda, cuello y brazos. Restablece la soltura muscular profunda y aquieta el sistema nervioso.
             </p>
-            <div class="massage-meta">
-              <span class="massage-duration"><i class="ph-bold ph-clock"></i> 50 Min.</span>
-              <span class="massage-price">$60.00</span>
+            <div>
+              <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-relax-50" target="_blank" rel="noopener noreferrer" class="or-philosophy-link">
+              <span>Reservar Masaje</span>
+              </a>
             </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-relax-50" target="_blank" class="btn-lux" style="font-size: 0.7rem; padding: 0.65rem; width: 100%; margin-top: 1rem;">Reservar</a>
-          </div>
+          </article>
 
-          <!-- Geothermal -->
-          <div class="glass-card massage-card" data-category="special">
-            <div class="massage-img-wrap">
-              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_41_MAS-GEO-P-400x533.webp" alt="Masaje Geotermal">
+          <article class="or-service-card massage-card" data-category="especiales">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_41_MAS-GEO-P-400x533.webp" alt="Masaje Geotermal" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">50 MIN · $75.00</span>
+              <h3 class="or-service-name">Masaje Geotermal</h3>
             </div>
-            <h3>Masaje Geotermal</h3>
-            <p class="massage-info">
+            <p class="or-service-desc">
               Terapia mística utilizando piedras volcánicas calientes colocadas en puntos energéticos clave. El calor de la piedra alivia la rigidez y desinflama.
             </p>
-            <div class="massage-meta">
-              <span class="massage-duration"><i class="ph-bold ph-clock"></i> 50 Min.</span>
-              <span class="massage-price">$75.00</span>
+            <div>
+              <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-geotermal" target="_blank" rel="noopener noreferrer" class="or-philosophy-link">
+              <span>Reservar Masaje</span>
+              </a>
             </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-geotermal" target="_blank" class="btn-lux" style="font-size: 0.7rem; padding: 0.65rem; width: 100%; margin-top: 1rem;">Reservar</a>
-          </div>
+          </article>
 
-          <!-- Candlemelt -->
-          <div class="glass-card massage-card" data-category="special">
-            <div class="massage-img-wrap">
-              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_42_MAS-VEL-P-400x533.webp" alt="Masaje con Velas">
+          <article class="or-service-card massage-card" data-category="especiales">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_42_MAS-VEL-P-400x533.webp" alt="Masaje con Velas Calientes" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">50 MIN · $70.00</span>
+              <h3 class="or-service-name">Masaje con Velas Calientes</h3>
             </div>
-            <h3>Masaje con Velas Calientes</h3>
-            <p class="massage-info">
-              Realizado con cera derretida tibia de velas cosméticas de manteca de karité y soja. Ofrece una hidratación sublime y fragancias sumamente relajantes.
+            <p class="or-service-desc">
+              Realizado con cera derretida tibia de velas cosméticas de manteca de karité y soja. Ofrece hidratación sublime y fragancias sumamente relajantes.
             </p>
-            <div class="massage-meta">
-              <span class="massage-duration"><i class="ph-bold ph-clock"></i> 50 Min.</span>
-              <span class="massage-price">$70.00</span>
+            <div>
+              <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-velas" target="_blank" rel="noopener noreferrer" class="or-philosophy-link">
+              <span>Reservar Masaje</span>
+              </a>
             </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-velas" target="_blank" class="btn-lux" style="font-size: 0.7rem; padding: 0.65rem; width: 100%; margin-top: 1rem;">Reservar</a>
-          </div>
+          </article>
 
-          <!-- Aromatherapy -->
-          <div class="glass-card massage-card" data-category="special">
-            <div class="massage-img-wrap">
-              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_43_MAS-ARO-P-400x533.webp" alt="Aromaterapia">
+          <article class="or-service-card massage-card" data-category="especiales">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_43_MAS-ARO-P-400x533.webp" alt="Masaje de Aromaterapia" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">50 MIN · $65.00</span>
+              <h3 class="or-service-name">Masaje de Aromaterapia</h3>
             </div>
-            <h3>Masaje de Aromaterapia</h3>
-            <p class="massage-info">
+            <p class="or-service-desc">
               Integración de pases relajantes manuales con aceites esenciales destilados de lavanda, romero o menta para reequilibrar emociones y cuerpo.
             </p>
-            <div class="massage-meta">
-              <span class="massage-duration"><i class="ph-bold ph-clock"></i> 50 Min.</span>
-              <span class="massage-price">$65.00</span>
+            <div>
+              <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-aroma" target="_blank" rel="noopener noreferrer" class="or-philosophy-link">
+              <span>Reservar Masaje</span>
+              </a>
             </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-aroma" target="_blank" class="btn-lux" style="font-size: 0.7rem; padding: 0.65rem; width: 100%; margin-top: 1rem;">Reservar</a>
-          </div>
+          </article>
 
-          <!-- 4 hands 25 -->
-          <div class="glass-card massage-card" data-category="hands">
-            <div class="massage-img-wrap">
-              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_36_MAS-4MAN25-P-400x533.webp" alt="4 Manos 25 min">
+          <article class="or-service-card massage-card" data-category="4manos">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_36_MAS-4MAN25-P-400x533.webp" alt="Masaje a 4 Manos 25 min" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">25 MIN · $65.00</span>
+              <h3 class="or-service-name">Masaje a 4 Manos (25 min)</h3>
             </div>
-            <h3>Masaje a 4 Manos</h3>
-            <p class="massage-info">
-              Terapia coordinada al unísono por dos terapeutas expertas. Ofrece un estímulo rítmico doble que confunde al cerebro induciendo soltura inmediata.
+            <p class="or-service-desc">
+              Terapia coordinada al unísono por dos terapeutas expertas. Ofrece un estímulo rítmico doble que induce soltura inmediata.
             </p>
-            <div class="massage-meta">
-              <span class="massage-duration"><i class="ph-bold ph-clock"></i> 25 Min.</span>
-              <span class="massage-price">$65.00</span>
+            <div>
+              <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-4manos-25" target="_blank" rel="noopener noreferrer" class="or-philosophy-link">
+              <span>Reservar Masaje</span>
+              </a>
             </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-4manos-25" target="_blank" class="btn-lux" style="font-size: 0.7rem; padding: 0.65rem; width: 100%; margin-top: 1rem;">Reservar</a>
-          </div>
+          </article>
 
-          <!-- 4 hands 50 -->
-          <div class="glass-card massage-card" data-category="hands">
-            <div class="massage-img-wrap">
-              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_37_MAS-4MAN50-P-400x533.webp" alt="4 Manos 50 min">
+          <article class="or-service-card massage-card" data-category="4manos">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_37_MAS-4MAN50-P-400x533.webp" alt="Masaje a 4 Manos 50 min" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">50 MIN · $110.00</span>
+              <h3 class="or-service-name">Masaje a 4 Manos (50 min)</h3>
             </div>
-            <h3>Masaje a 4 Manos</h3>
-            <p class="massage-info">
+            <p class="or-service-desc">
               Itinerario completo coordinado por dos terapeutas sincronizadas. Un lujo de relajación física y neurológica para resetear cuerpo y mente.
             </p>
-            <div class="massage-meta">
-              <span class="massage-duration"><i class="ph-bold ph-clock"></i> 50 Min.</span>
-              <span class="massage-price">$110.00</span>
+            <div>
+              <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-4manos-50" target="_blank" rel="noopener noreferrer" class="or-philosophy-link">
+              <span>Reservar Masaje</span>
+              </a>
             </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-4manos-50" target="_blank" class="btn-lux" style="font-size: 0.7rem; padding: 0.65rem; width: 100%; margin-top: 1rem;">Reservar</a>
-          </div>
+          </article>
 
-          <!-- Facial mask -->
-          <div class="glass-card massage-card" data-category="mask">
-            <div class="massage-img-wrap">
-              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_38_MAS-MASC-P-400x533.webp" alt="Mascarilla facial">
+          <article class="or-service-card massage-card" data-category="mascarillas">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_38_MAS-MASC-P-400x533.webp" alt="Mascarilla Facial Termal" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">25 MIN · $25.00</span>
+              <h3 class="or-service-name">Mascarilla Facial Termal</h3>
             </div>
-            <h3>Mascarilla Facial Termal</h3>
-            <p class="massage-info">
-              Tratamiento facial con aplicación de arcilla termal roja o azul purificada. Remineraliza, exfolia suavemente, nutre y otorga brillo a la piel del rostro.
+            <p class="or-service-desc">
+              Tratamiento facial con aplicación de arcilla termal roja o azul purificada. Remineraliza, exfolia suavemente, nutre y otorga brillo al rostro.
             </p>
-            <div class="massage-meta">
-              <span class="massage-duration"><i class="ph-bold ph-clock"></i> 25 Min.</span>
-              <span class="massage-price">$25.00</span>
+            <div>
+              <a href="https://piedradeagua.com.ec/whatsappreservas?service=mascarilla-facial" target="_blank" rel="noopener noreferrer" class="or-philosophy-link">
+              <span>Reservar Mascarilla</span>
+              </a>
             </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=mascarilla-facial" target="_blank" class="btn-lux" style="font-size: 0.7rem; padding: 0.65rem; width: 100%; margin-top: 1rem;">Reservar</a>
-          </div>
+          </article>
 
-          <!-- Craniofacial -->
-          <div class="glass-card massage-card" data-category="focal">
-            <div class="massage-img-wrap">
-              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_35_MAS-CRA-P-400x533.webp" alt="Masaje craneofacial">
+          <article class="or-service-card massage-card" data-category="focalizados">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_35_MAS-CRA-P-400x533.webp" alt="Masaje Craneofacial" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">25 MIN · $30.00</span>
+              <h3 class="or-service-name">Masaje Craneofacial</h3>
             </div>
-            <h3>Masaje Craneofacial</h3>
-            <p class="massage-info">
+            <p class="or-service-desc">
               Masaje concentrado en la cabeza, sienes, cuello y hombros. Excelente para disipar migrañas, aliviar el bruxismo y relajar tensiones por estrés.
             </p>
-            <div class="massage-meta">
-              <span class="massage-duration"><i class="ph-bold ph-clock"></i> 25 Min.</span>
-              <span class="massage-price">$30.00</span>
+            <div>
+              <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-craneo" target="_blank" rel="noopener noreferrer" class="or-philosophy-link">
+              <span>Reservar Masaje</span>
+              </a>
             </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-craneo" target="_blank" class="btn-lux" style="font-size: 0.7rem; padding: 0.65rem; width: 100%; margin-top: 1rem;">Reservar</a>
-          </div>
+          </article>
 
-          <!-- Foot massage -->
-          <div class="glass-card massage-card" data-category="focal">
-            <div class="massage-img-wrap">
-              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_44_MAS-FOOT-P-400x533.webp" alt="Foot massage">
+          <article class="or-service-card massage-card" data-category="focalizados">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_44_MAS-FOOT-P-400x533.webp" alt="Foot Reflexology" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">25 MIN · $30.00</span>
+              <h3 class="or-service-name">Foot Reflexology</h3>
             </div>
-            <h3>Foot Reflexology</h3>
-            <p class="massage-info">
-              Masaje focalizado en puntos de reflexología del pie empleando aceites esenciales. Alivia el cansancio de piernas y promueve una relajación general.
+            <p class="or-service-desc">
+              Masaje focalizado en puntos de reflexología del pie empleando aceites esenciales relajantes para restaurar el flujo energético y aliviar piernas cansadas.
             </p>
-            <div class="massage-meta">
-              <span class="massage-duration"><i class="ph-bold ph-clock"></i> 25 Min.</span>
-              <span class="massage-price">$30.00</span>
+            <div>
+              <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-pies" target="_blank" rel="noopener noreferrer" class="or-philosophy-link">
+              <span>Reservar Reflexología</span>
+              </a>
             </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=masaje-pies" target="_blank" class="btn-lux" style="font-size: 0.7rem; padding: 0.65rem; width: 100%; margin-top: 1rem;">Reservar</a>
-          </div>
-
+          </article>
         </div>
       </div>
     </section>
 
+    <!-- 3. BENEFICIOS -->
+    <section class="or-why-section" aria-label="Beneficios de nuestros masajes">
+      <div class="or-why-inner">
+        <span class="or-eyebrow">
+          <span class="or-eyebrow-dot" aria-hidden="true"></span>
+          MANOS EXPERTAS
+        </span>
+        <h2 class="or-services-title" style="max-width: 28ch; margin-bottom: 0;">
+          Cabinas en cueva natural para <em>profundizar tu descanso</em>.
+        </h2>
+        <div class="or-why-grid">
+          <article class="or-why-card">
+            <i class="ph-bold ph-hand-heart or-why-icon" aria-hidden="true"></i>
+            <h3>Terapeutas Certificadas</h3>
+            <p>Presión personalizada y técnicas adaptadas a la tensión de tu espalda, cuello o piernas.</p>
+          </article>
+          <article class="or-why-card">
+            <i class="ph-bold ph-fire or-why-icon" aria-hidden="true"></i>
+            <h3>Piedras Volcánicas</h3>
+            <p>Nuestras piedras geotermales conservan el calor mineral natural para relajar fibras profundas.</p>
+          </article>
+          <article class="or-why-card">
+            <i class="ph-bold ph-sparkle or-why-icon" aria-hidden="true"></i>
+            <h3>Combínalo con Circuito</h3>
+            <p>Potencia cualquier masaje realizando previamente el Circuito de Spa o las piscinas termales.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- LUXURY FOOTER -->
   <footer class="footer-lux">
     <div class="container-lux footer-grid">
       <div class="footer-col">
         <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua Logo" style="height: 55px; margin-bottom: 1.5rem;">
-        <p style="max-width: 320px;">
-          Piedra de Agua reúne y concentra servicios basados en agua, vapor y lodo termal de origen volcánico en un ambiente de relajación inigualable.
-        </p>
+        <p style="max-width: 320px;">Piedra de Agua reúne y concentra servicios basados en agua, vapor y lodo termal de origen volcánico en un ambiente de relajación inigualable.</p>
       </div>
-      
       <div class="footer-col">
         <h4>Navegación</h4>
         <ul>
           <li><a href="../">Home</a></li>
           <li><a href="../sobre-nosotros/">Sobre Nosotros</a></li>
           <li><a href="../tienda/">Tienda de Spa</a></li>
-          <li><a href="../contactos/">Contactos & Reservas</a></li>
+          <li><a href="../contactos/">Contactos &amp; Reservas</a></li>
         </ul>
       </div>
-      
       <div class="footer-col">
         <h4>Experiencias</h4>
         <ul>
@@ -421,55 +377,43 @@
           <li><a href="../libelula-restaurante/">Libélula Restaurante</a></li>
         </ul>
       </div>
-      
       <div class="footer-col">
         <h4>Horarios</h4>
         <p>Atendemos los 365 días del año (incluido feriados).</p>
-        <p style="font-weight: 500; color: var(--primary-gold); margin-bottom: 0.5rem;">
-          Lunes a Sábado: 07:00 - 22:00
-        </p>
-        <p style="font-weight: 500; color: var(--primary-gold);">
-          Domingos: 07:00 - 21:00
-        </p>
+        <p style="font-weight: 500; color: var(--primary-gold); margin-bottom: 0.5rem;">Lunes a Sábado: 07:00 - 22:00</p>
+        <p style="font-weight: 500; color: var(--primary-gold);">Domingos: 07:00 - 21:00</p>
       </div>
     </div>
-    
     <div class="container-lux footer-bottom">
-      <p>&copy; 2026 Piedra de Agua Fuente Termal & Spa. Todos los derechos reservados.</p>
+      <div class="footer-legal-group">
+        <p>&copy; 2026 Piedra de Agua Fuente Termal &amp; Spa. Todos los derechos reservados.</p>
+        <div class="footer-legal-links">
+          <a href="../terminos-y-condiciones-reservas/">Términos y Condiciones</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="../politica-de-privacidad/">Política de Privacidad</a>
+        </div>
+      </div>
       <div class="footer-socials">
-        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="ph-bold ph-instagram-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="ph-bold ph-facebook-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="ph-bold ph-tiktok-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" aria-label="WhatsApp"><i class="ph-bold ph-whatsapp-logo" style="font-size: 1.25rem;"></i></a>
+        <a href="https://www.instagram.com/piedradeagua/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="../assets/Iconos%20redes/icono%20instagram.png" alt="Instagram" class="or-social-icon"></a>
+        <a href="https://www.facebook.com/piedradeagua/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="../assets/Iconos%20redes/icono%20facebook.png" alt="Facebook" class="or-social-icon"></a>
+        <a href="https://www.tiktok.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="../assets/Iconos%20redes/icono%20tiktok.png" alt="TikTok" class="or-social-icon"></a>
+        <a href="https://www.youtube.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="../assets/Iconos%20redes/icono%20youtube.png" alt="YouTube" class="or-social-icon"></a>
+        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="../assets/Iconos%20redes/icono%20whatsapp.png" alt="WhatsApp" class="or-social-icon"></a>
       </div>
     </div>
   </footer>
 
-  <!-- Core JavaScript Utilities -->
-  <script src="../main.js"></script>
-  
   <script>
-    // Live filter function
     function filterCategory(category, tabBtn) {
-      // Manage active tab class
-      document.querySelectorAll('.filter-tab').forEach(btn => {
-        btn.classList.remove('active');
-      });
+      document.querySelectorAll('.or-filter-tab').forEach((btn) => btn.classList.remove('active'));
       tabBtn.classList.add('active');
-
-      // Manage visible cards
-      document.querySelectorAll('.massage-card').forEach(card => {
+      document.querySelectorAll('.massage-card').forEach((card) => {
         const itemCat = card.getAttribute('data-category');
-        if (category === 'all' || itemCat === category) {
-          card.style.display = 'flex';
-          // trigger layout entry transitions
-          card.style.opacity = '1';
-          card.style.transform = 'scale(1)';
-        } else {
-          card.style.display = 'none';
-        }
+        card.style.display = (category === 'all' || itemCat === category) ? 'flex' : 'none';
       });
+      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
     }
   </script>
+  <script src="../main.js"></script>
 </body>
 </html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito de Compras | Piedra de Agua Fuente Termal &amp; Spa</title>
+  <meta name="description" content="Revisa los servicios, pases y productos en tu carrito de compras de Piedra de Agua.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="../index.css">
+  <style>
+    .or-cart-table { display: flex; flex-direction: column; border-top: 1px solid var(--hairline-border); }
+    .or-cart-row { display: grid; grid-template-columns: 88px 1fr auto auto auto; gap: 1.25rem; align-items: center; padding: 1.25rem 0; border-bottom: 1px solid var(--hairline-border); }
+    .or-cart-row img { width: 88px; height: 88px; object-fit: cover; border-radius: 0.5rem; }
+    .or-cart-remove { background: none; border: none; color: var(--text-muted); font-size: 1.2rem; cursor: pointer; padding: 0.35rem; transition: color 0.3s ease; }
+    .or-cart-remove:hover { color: var(--primary-gold); }
+    @media (max-width: 768px) {
+      .or-cart-row { grid-template-columns: 72px 1fr; }
+      .or-cart-row img { width: 72px; height: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-canvas-container"></div>
+  <div class="volcanic-noise"></div>
+
+  <header class="or-header or-header--light">
+    <div class="or-header-inner">
+      <button type="button" id="ca-menu-trigger" class="or-header-btn" aria-expanded="false" aria-controls="ca-drawer" aria-label="Abrir menú">
+        <i class="ph-bold ph-list" aria-hidden="true"></i>
+        <span>Menú</span>
+      </button>
+      <a href="../" class="or-header-logo" aria-label="Piedra de Agua Logo">
+        <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua">
+      </a>
+      <div class="or-header-right">
+        <a href="../cart/" class="or-header-theme-btn" aria-label="Ver carrito">
+          <i class="ph-bold ph-shopping-bag-open" aria-hidden="true"></i>
+          <span class="cart-badge">0</span>
+        </a>
+        <button type="button" id="theme-toggle" class="or-header-theme-btn" aria-label="Cambiar tema">
+          <i class="ph-bold ph-moon" aria-hidden="true"></i>
+        </button>
+        <a href="../checkout/" class="or-header-btn">
+          <i class="ph-bold ph-credit-card" aria-hidden="true"></i>
+          <span>Finalizar Compra</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div id="ca-drawer" aria-hidden="true">
+    <button type="button" class="ca-drawer-close" aria-label="Cerrar menú">
+      <i class="ph-bold ph-x" aria-hidden="true"></i>
+      <span>Cerrar</span>
+    </button>
+    <div class="ca-drawer-grid">
+      <nav class="ca-drawer-nav" aria-label="Navegación principal">
+        <ul class="ca-drawer-list">
+          <li><a href="../" class="ca-drawer-link" data-preview="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_48_Banner-0-Panoramica-Tablet-992x920-HomePage.jpg">Home</a></li>
+          <li><a href="../sobre-nosotros/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp">Nosotros</a></li>
+          <li><a href="../circuito-de-spa/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_35_Home-Spa.webp">Circuito de Spa</a></li>
+          <li><a href="../tienda/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp">Tienda</a></li>
+          <li><a href="../checkout/" class="ca-drawer-link" data-preview="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg">Checkout</a></li>
+          <li><a href="../contactos/" class="ca-drawer-link" data-preview="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg">Contactos</a></li>
+        </ul>
+      </nav>
+      <div class="ca-drawer-visual" aria-hidden="true">
+        <div class="ca-drawer-frame">
+          <img id="ca-drawer-preview" src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp" alt="Vista previa Carrito">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="or-contact-section" aria-label="Carrito de compras">
+      <div class="or-contact-inner">
+        <nav class="or-breadcrumb" aria-label="Ruta de navegación">
+          <a href="../">Home</a>
+          <span>/</span>
+          <a href="../tienda/">Tienda</a>
+          <span>/</span>
+          <span>Carrito</span>
+        </nav>
+
+        <div class="or-contact-split" style="grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);">
+          <div>
+            <span class="or-eyebrow">
+              <span class="or-eyebrow-dot" aria-hidden="true"></span>
+              TU SELECCIÓN DE BIENESTAR
+            </span>
+            <h1 class="or-contact-title" style="margin-bottom: 2rem;">Carrito de <em>compras</em></h1>
+
+            <div id="cart-page-list" class="or-cart-table"></div>
+          </div>
+
+          <aside class="or-contact-form-box" style="position: sticky; top: 6rem;">
+            <span class="or-eyebrow">
+              <span class="or-eyebrow-dot" aria-hidden="true"></span>
+              RESUMEN DEL PEDIDO
+            </span>
+            <div style="display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem 0; border-top: 1px solid var(--hairline-border); border-bottom: 1px solid var(--hairline-border); margin-bottom: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; font-size: 1rem; color: var(--text-muted);">
+                <span>Subtotal (IVA incluido)</span>
+                <strong id="cart-page-subtotal" style="color: var(--text-main);">$0.00</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 1.35rem; font-family: var(--font-sans); font-weight: 500;">
+                <span>Total</span>
+                <strong id="cart-page-total" style="color: var(--primary-gold);">$0.00</strong>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <a href="../checkout/" id="cart-checkout-btn" class="or-pricing-cta">
+              <span>Finalizar Compra</span>
+              </a>
+              <a href="../tienda/" class="or-btn" style="width: 100%; border-radius: 0.35rem;">
+                Seguir Explorando Tienda
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-lux">
+    <div class="container-lux footer-grid">
+      <div class="footer-col">
+        <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua Logo" style="height: 55px; margin-bottom: 1.5rem;">
+        <p style="max-width: 320px;">Piedra de Agua reúne y concentra servicios basados en agua, vapor y lodo termal de origen volcánico en un ambiente de relajación inigualable.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../sobre-nosotros/">Sobre Nosotros</a></li>
+          <li><a href="../tienda/">Tienda de Spa</a></li>
+          <li><a href="../contactos/">Contactos &amp; Reservas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legales</h4>
+        <ul>
+          <li><a href="../terminos-y-condiciones-reservas/">Términos y Condiciones</a></li>
+          <li><a href="../politica-de-privacidad/">Política de Privacidad</a></li>
+          <li><a href="../faq/">Preguntas Frecuentes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Horarios</h4>
+        <p>Atendemos los 365 días del año (incluido feriados).</p>
+        <p style="font-weight: 500; color: var(--primary-gold); margin-bottom: 0.5rem;">Lunes a Sábado: 07:00 - 22:00</p>
+        <p style="font-weight: 500; color: var(--primary-gold);">Domingos: 07:00 - 21:00</p>
+      </div>
+    </div>
+    <div class="container-lux footer-bottom">
+      <div class="footer-legal-group">
+        <p>&copy; 2026 Piedra de Agua Fuente Termal &amp; Spa. Todos los derechos reservados.</p>
+        <div class="footer-legal-links">
+          <a href="../terminos-y-condiciones-reservas/">Términos y Condiciones</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="../politica-de-privacidad/">Política de Privacidad</a>
+        </div>
+      </div>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/piedradeagua/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="../assets/Iconos%20redes/icono%20instagram.png" alt="Instagram" class="or-social-icon"></a>
+        <a href="https://www.facebook.com/piedradeagua/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="../assets/Iconos%20redes/icono%20facebook.png" alt="Facebook" class="or-social-icon"></a>
+        <a href="https://www.tiktok.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="../assets/Iconos%20redes/icono%20tiktok.png" alt="TikTok" class="or-social-icon"></a>
+        <a href="https://www.youtube.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="../assets/Iconos%20redes/icono%20youtube.png" alt="YouTube" class="or-social-icon"></a>
+        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="../assets/Iconos%20redes/icono%20whatsapp.png" alt="WhatsApp" class="or-social-icon"></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../main.js"></script>
+  <script>
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem('pda_cart') || '[]'); } catch (e) {}
+
+    function renderCartPage() {
+      const list = document.getElementById('cart-page-list');
+      const subtotalEl = document.getElementById('cart-page-subtotal');
+      const totalEl = document.getElementById('cart-page-total');
+      const checkoutBtn = document.getElementById('cart-checkout-btn');
+
+      const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+      document.querySelectorAll('.cart-badge').forEach((b) => { b.textContent = String(totalCount); });
+      subtotalEl.textContent = `$${totalPrice.toFixed(2)}`;
+      totalEl.textContent = `$${totalPrice.toFixed(2)}`;
+
+      list.innerHTML = '';
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div style="padding: 3.5rem 0; text-align: center; color: var(--text-muted);">
+            <p style="font-size: 1.05rem; margin-bottom: 1.5rem;">Tu carrito está vacío por el momento.</p>
+            <a href="../tienda/" class="or-btn or-btn--filled"><span class="or-btn-text-wrap"><span class="or-btn-text">Ir a la Tienda</span></span></a>
+          </div>`;
+        checkoutBtn.style.opacity = '0.5';
+        checkoutBtn.style.pointerEvents = 'none';
+        return;
+      }
+
+      checkoutBtn.style.opacity = '1';
+      checkoutBtn.style.pointerEvents = 'auto';
+
+      cart.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'or-cart-row';
+        row.innerHTML = `
+          <img src="${item.img}" alt="${item.title}">
+          <div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; margin-bottom: 0.25rem;">${item.title}</h3>
+            <span style="color: var(--text-muted); font-size: 0.95rem;">$${item.price.toFixed(2)} c/u</span>
+          </div>
+          <div class="or-qty-control">
+            <button type="button" onclick="updateQty(${idx}, -1)" aria-label="Disminuir">&minus;</button>
+            <span>${item.qty}</span>
+            <button type="button" onclick="updateQty(${idx}, 1)" aria-label="Aumentar">+</button>
+          </div>
+          <strong style="font-family: var(--font-sans); font-size: 1.25rem; font-weight: 500; color: var(--primary-gold);">$${(item.price * item.qty).toFixed(2)}</strong>
+          <button type="button" class="or-cart-remove" onclick="removeItem(${idx})" aria-label="Eliminar producto">
+            <i class="ph-bold ph-trash"></i>
+          </button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function updateQty(idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      try { localStorage.setItem('pda_cart', JSON.stringify(cart)); } catch (e) {}
+      renderCartPage();
+    }
+
+    function removeItem(idx) {
+      cart.splice(idx, 1);
+      try { localStorage.setItem('pda_cart', JSON.stringify(cart)); } catch (e) {}
+      renderCartPage();
+    }
+
+    renderCartPage();
+  </script>
+</body>
+</html>

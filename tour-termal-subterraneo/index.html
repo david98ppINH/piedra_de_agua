@@ -4,336 +4,396 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tour Termal Subterráneo | Piedra de Agua Fuente Termal & Spa</title>
-  
-  <!-- SEO Meta Tags -->
   <meta name="description" content="Vive el místico Tour Termal Subterráneo de Piedra de Agua. Baños termales, lodo volcánico y exfoliaciones de café bajo la luz de las velas.">
-  
-  <!-- Libraries (CDNs) -->
+
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  
-  <!-- Core Design System -->
   <link rel="stylesheet" href="../index.css">
 </head>
 <body>
-
-  <!-- Background WebGPU Canvas -->
   <div class="background-canvas-container"></div>
   <div class="volcanic-noise"></div>
 
-  <!-- FIXED LUXURY HEADER -->
-  <header class="header-nav">
-    <a href="../" class="nav-logo" aria-label="Piedra de Agua Logo">
-      <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua Logo">
-    </a>
-
-    <!-- Desktop Navigation Links -->
-    <nav class="nav-links">
-      <a href="../" class="nav-item">Home</a>
-      <a href="../sobre-nosotros/" class="nav-item">Nosotros</a>
-      
-      <!-- Experiences Dropdown -->
-      <div class="nav-dropdown">
-        <a href="#" class="nav-item active flex-center">
-          Experiencias <i class="ph-bold ph-caret-down"></i>
-        </a>
-        <div class="nav-dropdown-content">
-          <a href="../circuito-de-spa/">Circuito de Spa</a>
-          <a href="../roca-dorada/">Roca Dorada</a>
-          <a href="../tour-termal-subterraneo/">Tour Subterráneo</a>
-          <a href="../terapias-especiales/">Terapias Especiales</a>
-          <a href="../masajes-de-relajacion/">Masajes de Relajación</a>
-          <a href="../piscina-termal/">Piscina Termal</a>
-          <a href="../libelula-restaurante/">Libélula Restaurante</a>
-        </div>
-      </div>
-      
-      <a href="../tienda/" class="nav-item">Tienda</a>
-      <a href="../contactos/" class="nav-item">Contactos</a>
-    </nav>
-
-    <!-- Header Actions (Search, Dark/Light Toggle, Cart) -->
-    <div class="header-utils">
-      <!-- Theme toggle -->
-      <button id="theme-toggle" class="icon-btn" aria-label="Cambiar tema">
-        <i class="ph-bold ph-sun"></i>
+  <!-- ORELUNE HEADER -->
+  <header class="or-header">
+    <div class="or-header-inner">
+      <button type="button" id="ca-menu-trigger" class="or-header-btn" aria-expanded="false" aria-controls="ca-drawer" aria-label="Abrir menú">
+        <i class="ph-bold ph-list" aria-hidden="true"></i>
+        <span>Menú</span>
       </button>
-
-      <!-- Cart Drawer Trigger -->
-      <a href="../tienda/?cart=open" class="icon-btn" aria-label="Ver carrito">
-        <i class="ph-bold ph-shopping-bag-open"></i>
-        <span class="cart-badge">0</span>
+      <a href="../" class="or-header-logo" aria-label="Piedra de Agua Logo">
+        <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua">
       </a>
+      <div class="or-header-right">
+        <a href="../tienda/?cart=open" class="or-header-theme-btn" aria-label="Ver carrito">
+          <i class="ph-bold ph-shopping-bag-open" aria-hidden="true"></i>
+          <span class="cart-badge">0</span>
+        </a>
 
-      <!-- Mobile Menu Trigger -->
-      <button class="menu-toggle icon-btn" aria-label="Abrir menú">
-        <i class="ph-bold ph-list"></i>
-      </button>
+        <button type="button" id="theme-toggle" class="or-header-theme-btn" aria-label="Cambiar tema">
+          <i class="ph-bold ph-moon" aria-hidden="true"></i>
+        </button>
+
+        <a href="../contactos/" class="or-header-btn">
+          <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
+          <span>Reservar</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- MAIN LAYOUT -->
-  <main>
-    
-    <!-- EDITORIAL HERO SECTION -->
-    <section class="editorial-page-hero">
-      <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg" alt="Tour Subterráneo Caverna" class="hero-page-bg">
-      <div class="hero-page-overlay"></div>
-      
-      <div class="editorial-container hero-page-content">
-        <div class="eyebrow-lux">
-          <span class="eyebrow-line"></span>
-          <span>Ritual Ancestral</span>
+  <!-- TELÓN DE NAVEGACIÓN FULL-SCREEN -->
+  <div id="ca-drawer" aria-hidden="true">
+    <button type="button" class="ca-drawer-close" aria-label="Cerrar menú">
+      <i class="ph-bold ph-x" aria-hidden="true"></i>
+      <span>Cerrar</span>
+    </button>
+    <div class="ca-drawer-grid">
+      <nav class="ca-drawer-nav" aria-label="Navegación principal">
+        <ul class="ca-drawer-list">
+          <li><a href="../" class="ca-drawer-link" data-preview="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_48_Banner-0-Panoramica-Tablet-992x920-HomePage.jpg">Home</a></li>
+          <li><a href="../sobre-nosotros/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp">Nosotros</a></li>
+          <li><a href="../circuito-de-spa/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_35_Home-Spa.webp">Circuito de Spa</a></li>
+          <li><a href="../roca-dorada/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_21_Home-RocaDorada.webp">Roca Dorada</a></li>
+          <li><a href="../tour-termal-subterraneo/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp">Tour Subterráneo</a></li>
+          <li><a href="../terapias-especiales/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_37_Home-TerapiasEspeciales.webp">Terapias Especiales</a></li>
+          <li><a href="../masajes-de-relajacion/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_43_Home-Masajes.webp">Masajes de Relajación</a></li>
+          <li><a href="../piscina-termal/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_49_Home-Piscina.webp">Piscina Termal</a></li>
+          <li><a href="../libelula-restaurante/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp">Libélula Restaurante</a></li>
+          <li><a href="../tienda/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp">Tienda</a></li>
+          <li><a href="../contactos/" class="ca-drawer-link" data-preview="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg">Contactos</a></li>
+        </ul>
+      </nav>
+      <div class="ca-drawer-visual" aria-hidden="true">
+        <div class="ca-drawer-frame">
+          <img id="ca-drawer-preview" src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp" alt="Vista previa Tour Subterráneo">
         </div>
-        <h1 class="display-hero">Tour Subterráneo</h1>
-        <p class="hero-subtitle">
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="or-about-hero" aria-label="Tour Termal Subterráneo">
+      <img class="or-about-hero-bg" id="or-about-hero-bg" src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg" alt="Tour Termal Subterráneo Cueva de Velas">
+      <div class="or-about-hero-scrim" aria-hidden="true"></div>
+
+      <div class="or-about-hero-main">
+        <div class="or-about-hero-content">
+          <div class="or-about-stars" aria-label="5 estrellas">
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+          </div>
+          <span class="or-eyebrow">RITUAL ANCESTRAL · CUEVA DE VELAS</span>
+          <h1 class="or-about-hero-title">
+            El poder del <em>fuego interno</em> en roca volcánica.
+          </h1>
+        </div>
+      </div>
+
+      <div class="or-about-hero-footer">
+        <p class="or-about-hero-desc">
           Una experiencia mágica e inolvidable desarrollada en una cueva natural subterránea templada, ambientada exclusivamente con velas y esencias.
         </p>
-        <div class="hero-specs-strip">
-          <span>Atmósfera: <strong>Cueva Iluminada con Velas</strong></span>
-          <span>Ritual: <strong>Lodos, Termas de Contraste & Café</strong></span>
-          <span>Tarifa desde: <strong>$85.00</strong></span>
-        </div>
+        <button type="button" id="or-about-ambient-btn" class="or-about-pause-btn" aria-label="Pausar movimiento de fondo">
+          <i class="ph-bold ph-pause" aria-hidden="true"></i>
+        </button>
       </div>
     </section>
 
-    <!-- MAIN NARRATIVE (EDITORIAL SPLIT ROW) -->
-    <section class="section-editorial">
-      <div class="editorial-container">
-        
-        <article class="editorial-split-row" style="padding-top: 0;">
-          <div>
-            <div class="eyebrow-lux">
-              <span class="eyebrow-line"></span>
-              <span>Misticismo & Piedra</span>
-            </div>
-            <h2 class="display-section">El Poder del Fuego Interno</h2>
-            <p class="editorial-split-desc">
-              El Tour Termal Subterráneo es una travesía inolvidable que lo transporta al interior de la tierra. A lo largo de galerías excavadas de forma natural en la roca volcánica, la luz titilante de las velas y los aromas purificantes de aceites esenciales crean un entorno mágico que aquieta la mente de inmediato.
-            </p>
-            <p class="editorial-split-desc">
-              Guiado por el calor natural de las fuentes geotermales, este recorrido combina lodoterapia corporal, piscinas de contraste térmico, baños de vapor y una envoltura exfoliante de café andino para nutrir la dermis y eliminar toxinas.
-            </p>
-          </div>
-          <div class="img-frame-editorial">
-            <img src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp" alt="Tour Subterráneo Cueva" loading="lazy">
-          </div>
-        </article>
-
-        <!-- DETAILS OF THE EXPERIENCES (EDITORIAL SPLIT ROWS) -->
-        <div style="margin-top: clamp(3rem, 5vw, 5rem);">
-          <div class="editorial-header text-center">
-            <div class="eyebrow-lux">
-              <span class="eyebrow-line"></span>
-              <span>Itinerario Subterráneo</span>
-            </div>
-            <h2 class="display-section">Fases del Tour de Cueva de Velas</h2>
-          </div>
-
-          <!-- Phase 1: Lodos Rojo & Azul -->
-          <article class="editorial-split-row">
-            <div>
-              <span class="editorial-step-num">01</span>
-              <div class="eyebrow-lux">
-                <span class="eyebrow-line"></span>
-                <span>Lodoterapia Volcánica</span>
-              </div>
-              <h2 class="display-section">Lodos Rojo & Azul</h2>
-              <p class="editorial-split-desc">
-                Aplicación de capas densas de lodo rojo volcánico en el tronco (para limpiar profundamente, activar la microcirculación y reafirmar) y lodo azul purificado en el rostro y cuello (para hidratar intensamente y contrarrestar líneas de expresión), logrando un pulido cutáneo integral.
-              </p>
-              <ul class="tariff-inclusions">
-                <li>Lodo Rojo para tonificación corporal</li>
-                <li>Lodo Azul nutritivo e hidratante facial</li>
-                <li>Secado natural al calor de la caverna</li>
-              </ul>
-            </div>
-            <div class="img-frame-editorial">
-              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_12_SPA-ARM2-P-400x533.webp" alt="Lodos Rojo y Azul" loading="lazy">
-            </div>
-          </article>
-
-          <!-- Phase 2: Termas de Contraste -->
-          <article class="editorial-split-row reverse-desktop">
-            <div>
-              <span class="editorial-step-num">02</span>
-              <div class="eyebrow-lux">
-                <span class="eyebrow-line"></span>
-                <span>Contraste Geotermal</span>
-              </div>
-              <h2 class="display-section">Termas de Contraste Subterráneo</h2>
-              <p class="editorial-split-desc">
-                Inmersión alterna en pozas de roca natural: primero en una terma caliente alimentada por la vertiente de agua volcánica a 38°C, y luego una inmersión breve en una tina de agua helada mineralizada a 15°C. Un ejercicio vascular estimulante que relaja el músculo al instante.
-              </p>
-              <ul class="tariff-inclusions">
-                <li>Agua Volcánica Caliente a 38°C</li>
-                <li>Poza de Choque Frío a 15°C</li>
-                <li>Estimulación del retorno sanguíneo</li>
-              </ul>
-            </div>
-            <div class="img-frame-editorial">
-              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_14_SPA-BIE1-P-400x533.webp" alt="Termas de Contraste" loading="lazy">
-            </div>
-          </article>
-
-          <!-- Phase 3: Baños de Cajón -->
-          <article class="editorial-split-row">
-            <div>
-              <span class="editorial-step-num">03</span>
-              <div class="eyebrow-lux">
-                <span class="eyebrow-line"></span>
-                <span>Desintoxicación de Vapor</span>
-              </div>
-              <h2 class="display-section">Baños de Cajón Subterráneos</h2>
-              <p class="editorial-split-desc">
-                Disfruta de nuestros baños de cajón en madera dentro de la atmósfera húmeda de la cueva. El calor del vapor natural abre los poros, estimulando la sudoración para expulsar impurezas metabólicas y limpiar las vías respiratorias.
-              </p>
-              <ul class="tariff-inclusions">
-                <li>Vapor termal canalizado directo de la vertiente</li>
-                <li>Purificación y apertura de vías respiratorias</li>
-                <li>Desintoxicación celular profunda</li>
-              </ul>
-            </div>
-            <div class="img-frame-editorial">
-              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_13_SPA-P-400x533.webp" alt="Baños de Cajón" loading="lazy">
-            </div>
-          </article>
-
-          <!-- Phase 4: Exfoliación de Café -->
-          <article class="editorial-split-row reverse-desktop">
-            <div>
-              <span class="editorial-step-num">04</span>
-              <div class="eyebrow-lux">
-                <span class="eyebrow-line"></span>
-                <span>Energía y Aroma</span>
-              </div>
-              <h2 class="display-section">Exfoliación de Café & Sales</h2>
-              <p class="editorial-split-desc">
-                Ritual de cierre del tour subterráneo. Un suave masaje exfoliante a base de granos finos de café andino molido mezclado con sales minerales y aceites hidratantes. La cafeína activa la lipólisis cutánea, reduce la retención de líquidos y deja la piel suave y perfumada.
-              </p>
-              <ul class="tariff-inclusions">
-                <li>Exfoliante natural de grano de café andino</li>
-                <li>Eliminación de células y estimulación dérmica</li>
-                <li>Aromaterapia vigorizante de café y vainilla</li>
-              </ul>
-            </div>
-            <div class="img-frame-editorial">
-              <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg" alt="Exfoliación de Café y Sales" loading="lazy">
-            </div>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- PRICING & BOOKING SECTION -->
-    <section class="section-editorial hairline-top">
-      <div class="editorial-container">
-        
-        <div class="editorial-header text-center">
-          <div class="eyebrow-lux">
-            <span class="eyebrow-line"></span>
-            <span>Packs Subterráneos</span>
-          </div>
-          <h2 class="display-section">Tarifas del Tour Termal</h2>
-          <p class="editorial-split-desc" style="max-width: 580px; margin: 1rem auto 0 auto;">
-            Elige el paquete que mejor se adapte a tus planes de relajación individual o en pareja.
+    <!-- 2. FASES DEL TOUR (STICKY LEFT + CARDS RIGHT) -->
+    <section class="or-services-section" aria-label="Itinerario subterráneo">
+      <div class="or-services-grid">
+        <aside class="or-services-left">
+          <span class="or-eyebrow">
+            <span class="or-eyebrow-dot" aria-hidden="true"></span>
+            ITINERARIO SUBTERRÁNEO
+          </span>
+          <h2 class="or-services-title">Fases del Tour en <em>Cueva de Velas</em></h2>
+          <p class="or-services-lead">
+            A lo largo de galerías excavadas en roca volcánica, la luz titilante de las velas y el calor geotermal guían un recorrido de purificación total.
           </p>
+          <a href="#tarifas-tour" class="or-btn or-btn--filled">
+            <span class="or-btn-text-wrap"><span class="or-btn-text">Ver Packs del Tour</span></span>
+            <i class="ph-bold ph-arrow-down" aria-hidden="true"></i>
+          </a>
+        </aside>
+
+        <div class="or-services-list">
+          <article class="or-service-card">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_12_SPA-ARM2-P-400x533.webp" alt="Lodos Rojo y Azul" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">01</span>
+              <h3 class="or-service-name">Lodos Rojo &amp; Azul</h3>
+            </div>
+            <p class="or-service-desc">
+              Aplicación de capas densas de lodo rojo volcánico en el cuerpo para activar la microcirculación y reafirmar, y lodo azul purificado en rostro y cuello para hidratar intensamente.
+            </p>
+            <ul class="or-service-bullets">
+              <li>Lodo Rojo para tonificación corporal</li>
+              <li>Lodo Azul nutritivo e hidratante facial</li>
+              <li>Secado natural al calor de la caverna</li>
+            </ul>
+          </article>
+
+          <article class="or-service-card">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_14_SPA-BIE1-P-400x533.webp" alt="Termas de Contraste" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">02</span>
+              <h3 class="or-service-name">Termas de Contraste Subterráneo</h3>
+            </div>
+            <p class="or-service-desc">
+              Inmersión alterna en pozas de roca natural: terma caliente alimentada por la vertiente volcánica a 38°C y tina de agua helada mineralizada a 15°C para relajar el músculo al instante.
+            </p>
+            <ul class="or-service-bullets">
+              <li>Agua volcánica caliente a 38°C</li>
+              <li>Poza de choque frío a 15°C</li>
+              <li>Estimulación del retorno sanguíneo</li>
+            </ul>
+          </article>
+
+          <article class="or-service-card">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_13_SPA-P-400x533.webp" alt="Baños de Cajón Subterráneos" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">03</span>
+              <h3 class="or-service-name">Baños de Cajón Subterráneos</h3>
+            </div>
+            <p class="or-service-desc">
+              Baños de cajón en madera dentro de la atmósfera húmeda de la cueva. El vapor natural canalizado directo de la vertiente abre los poros y purifica las vías respiratorias.
+            </p>
+            <ul class="or-service-bullets">
+              <li>Vapor termal canalizado directo de la vertiente</li>
+              <li>Purificación y apertura de vías respiratorias</li>
+              <li>Desintoxicación celular profunda</li>
+            </ul>
+          </article>
+
+          <article class="or-service-card">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg" alt="Exfoliación de Café y Sales" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">04</span>
+              <h3 class="or-service-name">Exfoliación de Café Andino &amp; Sales</h3>
+            </div>
+            <p class="or-service-desc">
+              Envoltura exfoliante de café andino aromático y sales minerales para pulir la piel, activar el drenaje natural y cerrar el ritual con una sensación sedosa incomparable.
+            </p>
+          </article>
         </div>
-
-        <div class="editorial-tariff-grid cols-4">
-          <!-- Pack 1 -->
-          <div class="editorial-tariff-card">
-            <div>
-              <span class="tariff-badge">1 Persona</span>
-              <h3 class="tariff-name">Pack Purificación</h3>
-              <div class="tariff-price-wrap">
-                <div class="tariff-price">$85.00</div>
-                <div class="tariff-price-note">Tarifa Individual</div>
-              </div>
-              <p class="tariff-desc">
-                Incluye el recorrido guiado Tour Termal de la Cueva de Velas, lodoterapia roja y azul, termas de contraste subterráneo, baños de cajón, exfoliación de café andino y acceso a piscinas exteriores.
-              </p>
-            </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=tour-purificacion-1p" target="_blank" class="btn-lux">Reservar Pack</a>
-          </div>
-
-          <!-- Pack 2 -->
-          <div class="editorial-tariff-card featured">
-            <div>
-              <span class="tariff-badge">2 Personas</span>
-              <h3 class="tariff-name">Pack Resplandor</h3>
-              <div class="tariff-price-wrap">
-                <div class="tariff-price">$160.00</div>
-                <div class="tariff-price-note">Tarifa para Pareja</div>
-              </div>
-              <p class="tariff-desc">
-                La experiencia purificante del Tour Termal Subterráneo completo de la Cueva de Velas diseñado en un itinerario especial para compartir en pareja.
-              </p>
-            </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=tour-resplandor-2p" target="_blank" class="btn-lux">Reservar Pack</a>
-          </div>
-
-          <!-- Pack 3 -->
-          <div class="editorial-tariff-card">
-            <div>
-              <span class="tariff-badge">2 Personas + Masaje</span>
-              <h3 class="tariff-name">Pack Relax</h3>
-              <div class="tariff-price-wrap">
-                <div class="tariff-price">$210.00</div>
-                <div class="tariff-price-note">Pareja + Masaje 25 Min</div>
-              </div>
-              <p class="tariff-desc">
-                Tour Subterráneo de la Cueva de Velas para dos personas, sumado a un relajante masaje focalizado de 25 minutos con aceites esenciales calientes dentro de la cueva.
-              </p>
-            </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=tour-relax-2p" target="_blank" class="btn-lux">Reservar Pack</a>
-          </div>
-
-          <!-- Pack 4 -->
-          <div class="editorial-tariff-card">
-            <div>
-              <span class="tariff-badge">2 Personas + Skincare</span>
-              <h3 class="tariff-name">Pack Purificación</h3>
-              <div class="tariff-price-wrap">
-                <div class="tariff-price">$250.00</div>
-                <div class="tariff-price-note">Pareja + Masaje 50 Min</div>
-              </div>
-              <p class="tariff-desc">
-                Itinerario completo para dos personas con masaje premium de 50 minutos con aceites esenciales, mascarilla de cuarzo y copa de vino espumoso de cortesía.
-              </p>
-            </div>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=tour-purificacion-2p" target="_blank" class="btn-lux">Reservar Pack</a>
-          </div>
-        </div>
-
       </div>
     </section>
 
+    <!-- 3. BENEFICIOS -->
+    <section class="or-why-section" aria-label="Beneficios del Tour">
+      <div class="or-why-inner">
+        <span class="or-eyebrow">
+          <span class="or-eyebrow-dot" aria-hidden="true"></span>
+          MISTICISMO Y PIEDRA
+        </span>
+        <h2 class="or-services-title" style="max-width: 28ch; margin-bottom: 0;">
+          Un recorrido guiado que <em>aquieta la mente</em> y nutre tu&nbsp;piel.
+        </h2>
+
+        <div class="or-why-grid">
+          <article class="or-why-card">
+            <i class="ph-bold ph-flame or-why-icon" aria-hidden="true"></i>
+            <h3>Iluminación con Velas</h3>
+            <p>Cero distracciones digitales ni luz artificial agresiva: solo roca volcánica, velas y aromas esenciales.</p>
+          </article>
+          <article class="or-why-card">
+            <i class="ph-bold ph-coffee or-why-icon" aria-hidden="true"></i>
+            <h3>Exfoliación de Café</h3>
+            <p>El café andino molido junto con sales minerales reactiva la microcirculación y deja la piel luminosa.</p>
+          </article>
+          <article class="or-why-card">
+            <i class="ph-bold ph-heart or-why-icon" aria-hidden="true"></i>
+            <h3>Ideal en Pareja</h3>
+            <p>Nuestros packs para dos personas integran masajes dentro de la cueva, mascarilla de cuarzo y copa de vino.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TARIFAS -->
+    <section class="or-pricing-section" id="tarifas-tour" aria-label="Tarifas del Tour Termal">
+      <div class="or-pricing-inner">
+        <header class="or-pricing-header">
+          <span class="or-eyebrow">
+            <span class="or-eyebrow-dot" aria-hidden="true"></span>
+            PACKS SUBTERRÁNEOS
+          </span>
+          <h2 class="or-services-title" style="margin-bottom: 0;">Elige tu pack de <em>Tour Termal</em></h2>
+        </header>
+
+        <div class="or-pricing-shell or-pricing-shell--4">
+          <article class="or-pricing-card">
+            <div>
+              <figure class="or-curtain-frame or-pricing-thumb">
+                <div class="or-curtain-bg" aria-hidden="true"></div>
+                <img src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp" alt="Pack Purificación Individual" loading="lazy">
+              </figure>
+              <h3 class="or-pricing-name">Pack Purificación</h3>
+              <p class="or-pricing-sub">Recorrido guiado individual completo en la Cueva de Velas.</p>
+              <div class="or-pricing-price-row">
+                <span class="or-pricing-meta">1 Persona</span>
+                <div class="or-pricing-amount">$85</div>
+                <small>Tarifa individual</small>
+              </div>
+              <ul class="or-pricing-list">
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Lodoterapia roja y azul</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Termas de contraste 38°C / 15°C</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Exfoliación de café y acceso exterior</span></li>
+              </ul>
+            </div>
+            <a href="https://piedradeagua.com.ec/whatsappreservas?service=tour-purificacion-1p" target="_blank" rel="noopener noreferrer" class="or-pricing-cta">
+              <span>Reservar Pack</span>
+            </a>
+          </article>
+
+          <article class="or-pricing-card">
+            <div>
+              <figure class="or-curtain-frame or-pricing-thumb">
+                <div class="or-curtain-bg" aria-hidden="true"></div>
+                <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg" alt="Pack Resplandor" loading="lazy">
+              </figure>
+              <h3 class="or-pricing-name">Pack Resplandor</h3>
+              <p class="or-pricing-sub">Itinerario completo del Tour Subterráneo para compartir en pareja.</p>
+              <div class="or-pricing-price-row">
+                <span class="or-pricing-meta">2 Personas</span>
+                <div class="or-pricing-amount">$160</div>
+                <small>Tarifa para pareja</small>
+              </div>
+              <ul class="or-pricing-list">
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Tour Termal Cueva de Velas x2</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Baños de cajón y lodos volcánicos</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Acceso libre a piscinas exteriores</span></li>
+              </ul>
+            </div>
+            <a href="https://piedradeagua.com.ec/whatsappreservas?service=tour-resplandor-2p" target="_blank" rel="noopener noreferrer" class="or-pricing-cta">
+              <span>Reservar Pack</span>
+            </a>
+          </article>
+
+          <article class="or-pricing-card">
+            <div>
+              <figure class="or-curtain-frame or-pricing-thumb">
+                <div class="or-curtain-bg" aria-hidden="true"></div>
+                <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_39_MAS-REL25-P-400x533.webp" alt="Pack Relax" loading="lazy">
+              </figure>
+              <h3 class="or-pricing-name">Pack Relax</h3>
+              <p class="or-pricing-sub">Tour Subterráneo para dos sumado a masaje focalizado en cueva.</p>
+              <div class="or-pricing-price-row">
+                <span class="or-pricing-meta">Pareja + Masaje 25 min</span>
+                <div class="or-pricing-amount">$210</div>
+                <small>Tarifa para 2 personas</small>
+              </div>
+              <ul class="or-pricing-list">
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Tour Termal Subterráneo x2</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Masaje de 25 min con aceites tibios</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Bata, toalla y sandalias incluidas</span></li>
+              </ul>
+            </div>
+            <a href="https://piedradeagua.com.ec/whatsappreservas?service=tour-relax-2p" target="_blank" rel="noopener noreferrer" class="or-pricing-cta">
+              <span>Reservar Pack</span>
+            </a>
+          </article>
+
+          <article class="or-pricing-card">
+            <div>
+              <figure class="or-curtain-frame or-pricing-thumb">
+                <div class="or-curtain-bg" aria-hidden="true"></div>
+                <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_40_MAS-REL50-P-400x533.webp" alt="Pack Purificación Pareja" loading="lazy">
+              </figure>
+              <h3 class="or-pricing-name">Pack Purificación</h3>
+              <p class="or-pricing-sub">Itinerario completo para dos con masaje 50 min y copa de vino.</p>
+              <div class="or-pricing-price-row">
+                <span class="or-pricing-meta">Pareja + Masaje 50 min</span>
+                <div class="or-pricing-amount">$250</div>
+                <small>Tarifa para 2 personas</small>
+              </div>
+              <ul class="or-pricing-list">
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Tour Termal Subterráneo x2</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Masaje 50 min + mascarilla de cuarzo</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Copa de vino espumoso de cortesía</span></li>
+              </ul>
+            </div>
+            <a href="https://piedradeagua.com.ec/whatsappreservas?service=tour-purificacion-2p" target="_blank" rel="noopener noreferrer" class="or-pricing-cta">
+              <span>Reservar Pack</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section class="or-faq-section" aria-label="Preguntas frecuentes Tour Subterráneo">
+      <div class="or-faq-inner">
+        <div class="or-faq-left">
+          <span class="or-eyebrow">
+            <span class="or-eyebrow-dot" aria-hidden="true"></span>
+            ANTES DE LLEGAR
+          </span>
+          <h2 class="or-faq-title">Dudas frecuentes sobre el <em>Tour Subterráneo</em></h2>
+          <p class="or-faq-sub">El Tour Subterráneo es guiado y opera con cupos limitados por horario.</p>
+          <a href="../contactos/" class="or-btn or-btn--filled">
+            <span class="or-btn-text-wrap"><span class="or-btn-text">Reservar Horario</span></span>
+            <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="or-faq-list">
+          <div class="or-faq-item is-open">
+            <button type="button" class="or-faq-trigger" aria-expanded="true">
+              <span>¿Es necesario reservar el Tour Subterráneo?</span>
+              <span class="or-faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="or-faq-panel"><div class="or-faq-panel-inner">
+              <p class="or-faq-answer">Sí, recomendamos reservar con anticipación para asegurar tu turno guiado dentro de la Cueva de Velas, especialmente fines de semana y feriados.</p>
+            </div></div>
+          </div>
+          <div class="or-faq-item">
+            <button type="button" class="or-faq-trigger" aria-expanded="false">
+              <span>¿Incluye acceso a las piscinas exteriores?</span>
+              <span class="or-faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="or-faq-panel"><div class="or-faq-panel-inner">
+              <p class="or-faq-answer">Sí, todos los packs del Tour Termal Subterráneo incluyen el acceso posterior a nuestras piscinas termales exteriores y baños de vapor de eucalipto.</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- LUXURY FOOTER -->
   <footer class="footer-lux">
     <div class="container-lux footer-grid">
       <div class="footer-col">
         <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua Logo" style="height: 55px; margin-bottom: 1.5rem;">
-        <p style="max-width: 320px;">
-          Piedra de Agua reúne y concentra servicios basados en agua, vapor y lodo termal de origen volcánico en un ambiente de relajación inigualable.
-        </p>
+        <p style="max-width: 320px;">Piedra de Agua reúne y concentra servicios basados en agua, vapor y lodo termal de origen volcánico en un ambiente de relajación inigualable.</p>
       </div>
-      
       <div class="footer-col">
         <h4>Navegación</h4>
         <ul>
           <li><a href="../">Home</a></li>
           <li><a href="../sobre-nosotros/">Sobre Nosotros</a></li>
           <li><a href="../tienda/">Tienda de Spa</a></li>
-          <li><a href="../contactos/">Contactos & Reservas</a></li>
+          <li><a href="../contactos/">Contactos &amp; Reservas</a></li>
         </ul>
       </div>
-      
       <div class="footer-col">
         <h4>Experiencias</h4>
         <ul>
@@ -343,31 +403,32 @@
           <li><a href="../libelula-restaurante/">Libélula Restaurante</a></li>
         </ul>
       </div>
-      
       <div class="footer-col">
         <h4>Horarios</h4>
         <p>Atendemos los 365 días del año (incluido feriados).</p>
-        <p style="font-weight: 500; color: var(--primary-gold); margin-bottom: 0.5rem;">
-          Lunes a Sábado: 07:00 - 22:00
-        </p>
-        <p style="font-weight: 500; color: var(--primary-gold);">
-          Domingos: 07:00 - 21:00
-        </p>
+        <p style="font-weight: 500; color: var(--primary-gold); margin-bottom: 0.5rem;">Lunes a Sábado: 07:00 - 22:00</p>
+        <p style="font-weight: 500; color: var(--primary-gold);">Domingos: 07:00 - 21:00</p>
       </div>
     </div>
-    
     <div class="container-lux footer-bottom">
-      <p>&copy; 2026 Piedra de Agua Fuente Termal & Spa. Todos los derechos reservados.</p>
+      <div class="footer-legal-group">
+        <p>&copy; 2026 Piedra de Agua Fuente Termal &amp; Spa. Todos los derechos reservados.</p>
+        <div class="footer-legal-links">
+          <a href="../terminos-y-condiciones-reservas/">Términos y Condiciones</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="../politica-de-privacidad/">Política de Privacidad</a>
+        </div>
+      </div>
       <div class="footer-socials">
-        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="ph-bold ph-instagram-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="ph-bold ph-facebook-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="ph-bold ph-tiktok-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" aria-label="WhatsApp"><i class="ph-bold ph-whatsapp-logo" style="font-size: 1.25rem;"></i></a>
+        <a href="https://www.instagram.com/piedradeagua/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="../assets/Iconos%20redes/icono%20instagram.png" alt="Instagram" class="or-social-icon"></a>
+        <a href="https://www.facebook.com/piedradeagua/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="../assets/Iconos%20redes/icono%20facebook.png" alt="Facebook" class="or-social-icon"></a>
+        <a href="https://www.tiktok.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="../assets/Iconos%20redes/icono%20tiktok.png" alt="TikTok" class="or-social-icon"></a>
+        <a href="https://www.youtube.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="../assets/Iconos%20redes/icono%20youtube.png" alt="YouTube" class="or-social-icon"></a>
+        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="../assets/Iconos%20redes/icono%20whatsapp.png" alt="WhatsApp" class="or-social-icon"></a>
       </div>
     </div>
   </footer>
 
-  <!-- Core JavaScript Utilities -->
   <script src="../main.js"></script>
 </body>
 </html>

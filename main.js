@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCasaAngelinaControls();
   initFooterScheduleTabs();
   initOreluneInteractions();
-  initCursor();
+  initCartBadgeSync();
   initBackgroundCanvas();
   initMobileMenu();
 
@@ -190,6 +190,13 @@ function initCasaAngelinaControls() {
       setDrawerOpen(!drawer.classList.contains('is-open'));
     });
 
+    const closeBtn = drawer.querySelector('.ca-drawer-close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        setDrawerOpen(false);
+      });
+    }
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
         setDrawerOpen(false);
@@ -235,66 +242,7 @@ function initCasaAngelinaControls() {
    3. GEOMETRIC CURSOR FOLLOWER & DYNAMIC TEXT
    ========================================== */
 function initCursor() {
-  // Disable custom cursor on touch devices
-  if (window.matchMedia('(max-width: 1024px)').matches) return;
-
-  const cursor = document.createElement('div');
-  cursor.className = 'custom-cursor';
-  document.body.appendChild(cursor);
-
-  const follower = document.createElement('div');
-  follower.className = 'custom-cursor-follower';
-  const followerText = document.createElement('span');
-  followerText.innerText = '';
-  follower.appendChild(followerText);
-  document.body.appendChild(follower);
-
-  let mouseX = 0, mouseY = 0;
-  let followerX = 0, followerY = 0;
-
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    
-    // Direct dot positioning
-    cursor.style.left = `${mouseX}px`;
-    cursor.style.top = `${mouseY}px`;
-  });
-
-  // Smooth lerp animation for the follower circle
-  function animateFollower() {
-    // Lerp factor = 0.12 for lag effect
-    followerX += (mouseX - followerX) * 0.12;
-    followerY += (mouseY - followerY) * 0.12;
-    
-    follower.style.left = `${followerX}px`;
-    follower.style.top = `${followerY}px`;
-    
-    requestAnimationFrame(animateFollower);
-  }
-  animateFollower();
-
-  // Hover triggers
-  const hoverables = document.querySelectorAll('button, .btn-lux, [data-cursor-text]');
-  
-  hoverables.forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      document.body.classList.add('cursor-hover');
-      
-      // Look for custom text attributes
-      const text = el.getAttribute('data-cursor-text');
-      if (text) {
-        followerText.innerText = text;
-      } else {
-        followerText.innerText = '';
-      }
-    });
-
-    el.addEventListener('mouseleave', () => {
-      document.body.classList.remove('cursor-hover');
-      followerText.innerText = '';
-    });
-  });
+  return;
 }
 
 /* ==========================================
@@ -432,7 +380,7 @@ function _legacyInitBackgroundCanvasUnused() {
   let height = canvas.height = Math.floor(container.clientHeight * scaleFactor);
 
   let mouse = { x: width / 2, y: height / 2, targetX: width / 2, targetY: height / 2 };
-  
+
   window.addEventListener('mousemove', (e) => {
     mouse.targetX = e.clientX * scaleFactor;
     mouse.targetY = e.clientY * scaleFactor;
@@ -479,10 +427,10 @@ function _legacyInitBackgroundCanvasUnused() {
         throw new Error('No WebGPU adapter found');
       }
       const device = await adapter.requestDevice();
-      
+
       const context = canvasElement.getContext('webgpu');
       const format = navigator.gpu.getPreferredCanvasFormat();
-      
+
       context.configure({
         device: device,
         format: format,
@@ -761,11 +709,11 @@ function _legacyInitBackgroundCanvasUnused() {
 
     const vertices = new Float32Array([
       -1, -1,
-       1, -1,
-      -1,  1,
-      -1,  1,
-       1, -1,
-       1,  1
+      1, -1,
+      -1, 1,
+      -1, 1,
+      1, -1,
+      1, 1
     ]);
 
     const buffer = gl.createBuffer();
@@ -939,8 +887,8 @@ function initScrollAnimations() {
   const morphStage = document.querySelector('.ca-hero-morph-stage');
   if (morphStage) {
     const morphBox = document.getElementById('ca-hero-morph-box');
-    const heroFadeEls = morphStage.querySelectorAll('.ca-hero-center, .ca-hero-scroll-base');
-    const heroScrim = morphStage.querySelector('.ca-hero-scrim');
+    const heroFadeEls = morphStage.querySelectorAll('.ca-hero-center, .ca-hero-scroll-base, .or-about-hero-main, .or-about-hero-footer');
+    const heroScrim = morphStage.querySelector('.ca-hero-scrim, .or-about-hero-scrim');
     const respiraLockup = morphStage.querySelector('.ca-morph-respira');
 
     // Morph continuo en Desktop (min-width: 960px)
@@ -1643,9 +1591,9 @@ function initScrollAnimations() {
       const fixed = parseFloat(val.toFixed(decimalPlaces));
       return useCommas
         ? fixed.toLocaleString('en-US', {
-            minimumFractionDigits: decimalPlaces,
-            maximumFractionDigits: decimalPlaces
-          })
+          minimumFractionDigits: decimalPlaces,
+          maximumFractionDigits: decimalPlaces
+        })
         : fixed.toFixed(decimalPlaces);
     };
 
@@ -1669,7 +1617,7 @@ function initScrollAnimations() {
     });
   });
 
-  // 2. Cortina vertical de revelado (.or-curtain-frame) + zoom inverso
+  // 2. Revelado de imágenes estilo Berg&Berg (.or-curtain-frame: cortina + blur-to-sharp + descompresión)
   gsap.utils.toArray('.or-curtain-frame').forEach((frame) => {
     const curtain = frame.querySelector('.or-curtain-bg');
     const img = frame.querySelector('img');
@@ -1680,12 +1628,12 @@ function initScrollAnimations() {
         { scaleY: 1 },
         {
           scaleY: 0,
-          duration: 1.15,
-          ease: 'power4.inOut',
+          duration: 1.05,
+          ease: 'power3.inOut',
           transformOrigin: '50% 0%',
           scrollTrigger: {
             trigger: frame,
-            start: 'top 85%',
+            start: 'top 86%',
             toggleActions: 'play none none none',
             once: true
           }
@@ -1696,21 +1644,104 @@ function initScrollAnimations() {
     if (img) {
       gsap.fromTo(
         img,
-        { scale: 1.12 },
+        { scale: 1.08, filter: 'blur(10px)', opacity: 0.35 },
         {
           scale: 1,
-          duration: 1.45,
+          filter: 'blur(0px)',
+          opacity: 1,
+          duration: 1.35,
           ease: 'power3.out',
-          clearProps: 'transform',
+          clearProps: 'transform,filter,opacity',
           scrollTrigger: {
             trigger: frame,
-            start: 'top 85%',
+            start: 'top 86%',
             toggleActions: 'play none none none',
             once: true
           }
         }
       );
     }
+  });
+
+  // 2B. Entrada de fondo del Hero editorial (.or-about-hero-bg) estilo Berg&Berg
+  const aboutHeroBg = document.getElementById('or-about-hero-bg');
+  if (aboutHeroBg) {
+    gsap.fromTo(
+      aboutHeroBg,
+      { scale: 1.09, filter: 'blur(10px)', opacity: 0.65 },
+      {
+        scale: 1,
+        filter: 'blur(0px)',
+        opacity: 1,
+        duration: 1.45,
+        ease: 'power3.out',
+        clearProps: 'filter,opacity'
+      }
+    );
+  }
+
+  // 2C. Revelado palabra por palabra con blur(10px) + y(12px) estilo Berg&Berg
+  function splitToBergbergWords(el) {
+    if (!el || el.dataset.bbSplit === '1') return;
+    el.dataset.bbSplit = '1';
+
+    function wrapTextNodes(node) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const parts = node.textContent.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        parts.forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            const span = document.createElement('span');
+            span.className = 'bb-word';
+            span.textContent = part;
+            frag.appendChild(span);
+          }
+        });
+        node.parentNode.replaceChild(frag, node);
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        Array.from(node.childNodes).forEach(wrapTextNodes);
+      }
+    }
+
+    Array.from(el.childNodes).forEach(wrapTextNodes);
+  }
+
+  const bergbergHeadings = gsap.utils.toArray(
+    '.or-about-hero-title, .or-services-title, .or-philosophy-title, .or-journey-title, .or-process-title, .or-faq-title, .or-cta-title, .or-contact-title'
+  );
+
+  bergbergHeadings.forEach((heading) => {
+    splitToBergbergWords(heading);
+    const words = heading.querySelectorAll('.bb-word');
+    if (!words.length) return;
+
+    const isHeroTitle = heading.classList.contains('or-about-hero-title');
+    gsap.fromTo(
+      words,
+      { opacity: 0, y: 12, filter: 'blur(10px)' },
+      {
+        opacity: 1,
+        y: 0,
+        filter: 'blur(0px)',
+        duration: 0.85,
+        stagger: 0.036,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity,filter',
+        ...(isHeroTitle
+          ? { delay: 0.12 }
+          : {
+              scrollTrigger: {
+                trigger: heading,
+                start: 'top 88%',
+                toggleActions: 'play none none none',
+                once: true
+              }
+            })
+      }
+    );
   });
 
   // 3. Aparición escalonada de tarjetas de proceso (.or-step-card)
@@ -1757,25 +1788,35 @@ function initScrollAnimations() {
     }
   }
 
-  // 5. Eyebrows y textos introductorios Orelune
-  gsap.utils.toArray('.or-eyebrow, .or-process-lead, .or-faq-sub').forEach((el) => {
-    gsap.from(el, {
-      y: 18,
-      opacity: 0,
-      duration: 0.85,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
-      scrollTrigger: {
-        trigger: el,
-        start: 'top 88%',
-        toggleActions: 'play none none none',
-        once: true
+  // 5. Eyebrows y textos introductorios con blur-to-sharp estilo Berg&Berg
+  gsap.utils.toArray('.or-eyebrow, .or-process-lead, .or-services-lead, .or-faq-sub, .or-contact-lead, .or-about-hero-desc').forEach((el) => {
+    const isHeroEl = Boolean(el.closest('.or-about-hero'));
+    gsap.fromTo(
+      el,
+      { y: 12, opacity: 0, filter: 'blur(8px)' },
+      {
+        y: 0,
+        opacity: 1,
+        filter: 'blur(0px)',
+        duration: 0.9,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity,filter',
+        ...(isHeroEl
+          ? { delay: 0.22 }
+          : {
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 89%',
+                toggleActions: 'play none none none',
+                once: true
+              }
+            })
       }
-    });
+    );
   });
 
-  // 6. Tarjetas de premios en Nosotros (.or-award-item) y Servicios (.or-service-card, .or-why-card, .or-pricing-card)
-  ['.or-awards-grid .or-award-item', '.or-why-grid .or-why-card', '.or-pricing-grid .or-pricing-card'].forEach((sel) => {
+  // 6. Tarjetas de premios, Servicios, Tarifas y Contacto
+  ['.or-awards-grid .or-award-item', '.or-why-grid .or-why-card', '.or-pricing-shell .or-pricing-card', '.or-contact-cards .or-contact-card'].forEach((sel) => {
     const items = gsap.utils.toArray(sel);
     if (items.length > 0) {
       gsap.from(items, {
@@ -1794,11 +1835,42 @@ function initScrollAnimations() {
       });
     }
   });
+
+  // 7. Filas 50/50 de Nuestra Filosofía (.or-philosophy-info)
+  gsap.utils.toArray('.or-philosophy-row').forEach((row) => {
+    const infoCard = row.querySelector('.or-philosophy-info');
+    if (infoCard) {
+      gsap.from(infoCard, {
+        y: 34,
+        opacity: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: row,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+          once: true
+        }
+      });
+    }
+  });
 }
 
 /* ==========================================
    ORELUNE INTERACTIVE FAQ ACCORDION
    ========================================== */
+function initCartBadgeSync() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('pda_cart') || '[]');
+    if (!Array.isArray(saved)) return;
+    const totalCount = saved.reduce((acc, item) => acc + (Number(item.qty) || 0), 0);
+    document.querySelectorAll('.cart-badge').forEach((badge) => {
+      badge.textContent = String(totalCount);
+    });
+  } catch (e) {}
+}
+
 function initOreluneInteractions() {
   // Control ambiental en el hero de Sobre Nosotros
   const aboutBg = document.getElementById('or-about-hero-bg');

@@ -4,260 +4,308 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Piscina Termal | Piedra de Agua Fuente Termal & Spa</title>
-  
-  <!-- SEO Meta Tags -->
   <meta name="description" content="Disfruta de las Piscinas Termales de Piedra de Agua. Piscinas familiares, piscina japonesa de adultos, tinas de contraste y vapor de eucalipto en Cuenca.">
-  
-  <!-- Libraries (CDNs) -->
+
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  
-  <!-- Core Design System -->
   <link rel="stylesheet" href="../index.css">
-  
-  <style>
-    /* Pool detail block */
-    .pool-features-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 3.5rem;
-      margin-top: 4rem;
-    }
-
-    .pool-feature-item {
-      padding: 2.5rem;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .pool-feature-item i {
-      font-size: 2.5rem;
-      color: var(--primary-gold);
-      margin-bottom: 1.25rem;
-    }
-
-    .pool-feature-item h3 {
-      font-size: 1.5rem;
-      margin-bottom: 0.75rem;
-      font-family: var(--font-sans);
-      font-weight: 500;
-    }
-
-    @media (max-width: 992px) {
-      .pool-features-grid {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-      }
-    }
-  </style>
 </head>
 <body>
-
-  <!-- Background WebGPU Canvas -->
   <div class="background-canvas-container"></div>
   <div class="volcanic-noise"></div>
 
-  <!-- FIXED LUXURY HEADER -->
-  <header class="header-nav">
-    <a href="../" class="nav-logo" aria-label="Piedra de Agua Logo">
-      <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua Logo">
-    </a>
-
-    <!-- Desktop Navigation Links -->
-    <nav class="nav-links">
-      <a href="../" class="nav-item">Home</a>
-      <a href="../sobre-nosotros/" class="nav-item">Nosotros</a>
-      
-      <!-- Experiences Dropdown -->
-      <div class="nav-dropdown">
-        <a href="#" class="nav-item active flex-center" style="gap: 0.25rem;">
-          Experiencias <i class="ph-bold ph-caret-down" style="font-size: 0.75rem;"></i>
-        </a>
-        <div class="nav-dropdown-content">
-          <a href="../circuito-de-spa/">Circuito de Spa</a>
-          <a href="../roca-dorada/">Roca Dorada</a>
-          <a href="../tour-termal-subterraneo/">Tour Subterráneo</a>
-          <a href="../terapias-especiales/">Terapias Especiales</a>
-          <a href="../masajes-de-relajacion/">Masajes de Relajación</a>
-          <a href="../piscina-termal/">Piscina Termal</a>
-          <a href="../libelula-restaurante/">Libélula Restaurante</a>
-        </div>
-      </div>
-      
-      <a href="../tienda/" class="nav-item">Tienda</a>
-      <a href="../contactos/" class="nav-item">Contactos</a>
-    </nav>
-
-    <!-- Header Actions (Search, Dark/Light Toggle, Cart) -->
-    <div class="header-utils">
-      <!-- Theme toggle -->
-      <button id="theme-toggle" class="icon-btn" aria-label="Cambiar tema">
-        <i class="ph-bold ph-sun"></i>
+  <!-- ORELUNE HEADER -->
+  <header class="or-header">
+    <div class="or-header-inner">
+      <button type="button" id="ca-menu-trigger" class="or-header-btn" aria-expanded="false" aria-controls="ca-drawer" aria-label="Abrir menú">
+        <i class="ph-bold ph-list" aria-hidden="true"></i>
+        <span>Menú</span>
       </button>
-
-      <!-- Cart Drawer Trigger -->
-      <a href="../tienda/?cart=open" class="icon-btn" aria-label="Ver carrito">
-        <i class="ph-bold ph-shopping-bag-open"></i>
-        <span class="cart-badge">0</span>
+      <a href="../" class="or-header-logo" aria-label="Piedra de Agua Logo">
+        <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua">
       </a>
+      <div class="or-header-right">
+        <a href="../tienda/?cart=open" class="or-header-theme-btn" aria-label="Ver carrito">
+          <i class="ph-bold ph-shopping-bag-open" aria-hidden="true"></i>
+          <span class="cart-badge">0</span>
+        </a>
 
-      <!-- Mobile Menu Trigger -->
-      <button class="menu-toggle icon-btn" aria-label="Abrir menú">
-        <i class="ph-bold ph-list"></i>
-      </button>
+        <button type="button" id="theme-toggle" class="or-header-theme-btn" aria-label="Cambiar tema">
+          <i class="ph-bold ph-moon" aria-hidden="true"></i>
+        </button>
+
+        <a href="../contactos/" class="or-header-btn">
+          <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
+          <span>Reservar</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- MAIN LAYOUT -->
-  <main style="padding-top: 120px;">
-    
-    <!-- HERO SECTION -->
-    <section class="section-lux" style="padding-bottom: 2rem;">
-      <div class="container-lux text-center">
-        <span class="accent-title">Aguas Volcánicas Curativas</span>
-        <h1>Conjunto de Experiencias Termales</h1>
-        <p style="max-width: 700px; margin: 1.5rem auto 0 auto;">
-          Benefíciese de las propiedades medicinales de nuestras fuentes de agua caliente natural, en un ambiente al aire libre idóneo para el descanso y bienestar.
+  <!-- TELÓN DE NAVEGACIÓN FULL-SCREEN -->
+  <div id="ca-drawer" aria-hidden="true">
+    <button type="button" class="ca-drawer-close" aria-label="Cerrar menú">
+      <i class="ph-bold ph-x" aria-hidden="true"></i>
+      <span>Cerrar</span>
+    </button>
+    <div class="ca-drawer-grid">
+      <nav class="ca-drawer-nav" aria-label="Navegación principal">
+        <ul class="ca-drawer-list">
+          <li><a href="../" class="ca-drawer-link" data-preview="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_48_Banner-0-Panoramica-Tablet-992x920-HomePage.jpg">Home</a></li>
+          <li><a href="../sobre-nosotros/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp">Nosotros</a></li>
+          <li><a href="../circuito-de-spa/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_35_Home-Spa.webp">Circuito de Spa</a></li>
+          <li><a href="../roca-dorada/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_21_Home-RocaDorada.webp">Roca Dorada</a></li>
+          <li><a href="../tour-termal-subterraneo/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp">Tour Subterráneo</a></li>
+          <li><a href="../terapias-especiales/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_37_Home-TerapiasEspeciales.webp">Terapias Especiales</a></li>
+          <li><a href="../masajes-de-relajacion/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_43_Home-Masajes.webp">Masajes de Relajación</a></li>
+          <li><a href="../piscina-termal/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_49_Home-Piscina.webp">Piscina Termal</a></li>
+          <li><a href="../libelula-restaurante/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp">Libélula Restaurante</a></li>
+          <li><a href="../tienda/" class="ca-drawer-link" data-preview="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp">Tienda</a></li>
+          <li><a href="../contactos/" class="ca-drawer-link" data-preview="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg">Contactos</a></li>
+        </ul>
+      </nav>
+      <div class="ca-drawer-visual" aria-hidden="true">
+        <div class="ca-drawer-frame">
+          <img id="ca-drawer-preview" src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_49_Home-Piscina.webp" alt="Vista previa Piscina Termal">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="or-about-hero" aria-label="Piscina Termal">
+      <img class="or-about-hero-bg" id="or-about-hero-bg" src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_49_Home-Piscina.webp" alt="Piscinas Termales Piedra de Agua">
+      <div class="or-about-hero-scrim" aria-hidden="true"></div>
+
+      <div class="or-about-hero-main">
+        <div class="or-about-hero-content">
+          <div class="or-about-stars" aria-label="5 estrellas">
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+            <i class="ph-bold ph-star" aria-hidden="true"></i>
+          </div>
+          <span class="or-eyebrow">AGUAS VOLCÁNICAS CURATIVAS · AL AIRE LIBRE</span>
+          <h1 class="or-about-hero-title">
+            Aguas termales vivas entre <em>36°C y 41°C</em>.
+          </h1>
+        </div>
+      </div>
+
+      <div class="or-about-hero-footer">
+        <p class="or-about-hero-desc">
+          Benefíciate de las propiedades medicinales de nuestras fuentes de agua caliente natural, en un ambiente al aire libre rodeado de jardines andinos.
         </p>
+        <button type="button" id="or-about-ambient-btn" class="or-about-pause-btn" aria-label="Pausar movimiento de fondo">
+          <i class="ph-bold ph-pause" aria-hidden="true"></i>
+        </button>
       </div>
     </section>
 
-    <!-- MAIN CORE INFO -->
-    <section class="section-lux" style="padding-top: 2rem;">
-      <div class="container-lux">
-        <div class="grid-2">
-          <div class="split-image-panel" style="height: 400px;">
-            <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_94_TiendaPiscinasHome.webp" alt="Piscina Termal Aire Libre">
-          </div>
-          <div style="display: flex; flex-direction: column; justify-content: center;">
-            <span class="accent-title">Turismo de Salud</span>
-            <h2>Aguas Termales de Origen Volcánico</h2>
-            <p style="margin: 1.5rem 0;">
-              Nuestras aguas emergen directamente desde fracturas geológicas subterráneas profundas de origen volcánico. Ricas en minerales esenciales como azufre, calcio, magnesio y bicarbonato, son reconocidas por su capacidad de calmar dolores musculares y óseos, oxigenar el organismo y suavizar la piel.
-            </p>
-            <p>
-              Ofrecemos un circuito abierto de piscinas con diversas temperaturas y características, permitiéndote armar tu propia rutina de relajación de acuerdo a tus necesidades.
-            </p>
-          </div>
-        </div>
-
-        <!-- DETAILS OF THE EXPERIENCES -->
-        <div class="pool-features-grid">
-          
-          <!-- Pool 1: Piscina Principal -->
-          <div class="glass-card pool-feature-item">
-            <i class="ph-bold ph-waves"></i>
-            <h3>Piscina Principal</h3>
-            <p>
-              Nuestra piscina termal más grande a cielo abierto, rodeada de abundante vegetación andina. Mantenida a una temperatura constante de 36°C, es perfecta para flotar calmadamente y estirar los músculos de forma libre y relajante.
-            </p>
-          </div>
-
-          <!-- Pool 2: Piscina Japonesa -->
-          <div class="glass-card pool-feature-item">
-            <i class="ph-bold ph-tree-evergreen"></i>
-            <h3>Piscina Japonesa (Solo Adultos)</h3>
-            <p>
-              Zona exclusiva de silencio para adultos inspirada en los tradicionales baños Onsen de Japón. Un espacio de meditación silenciosa con aguas a mayor temperatura (39°C) ideal para aliviar tensiones mentales extremas.
-            </p>
-          </div>
-
-          <!-- Pool 3: Piscina Oval -->
-          <div class="glass-card pool-feature-item">
-            <i class="ph-bold ph-users-three"></i>
-            <h3>Piscina Oval (Familiar)</h3>
-            <p>
-              Un espacio circular diseñado para la integración familiar. Permite a adultos y niños disfrutar de los beneficios saludables del agua termal volcánica en un ambiente seguro y social.
-            </p>
-          </div>
-
-          <!-- Pool 4: Tinas de Contraste -->
-          <div class="glass-card pool-feature-item">
-            <i class="ph-bold ph-thermometer-cold"></i>
-            <h3>Termas de Contraste Exterior</h3>
-            <p>
-              Tinas exteriores de choque térmico caliente-frío alternado. Estimula el sistema circulatorio, reduce la fatiga de ligamentos, fortalece las paredes venosas y ayuda a desinflamar después de actividades físicas intensas.
-            </p>
-          </div>
-
-          <!-- Pool 5: Vapor Eucalipto -->
-          <div class="glass-card pool-feature-item" style="grid-column: 1 / -1;">
-            <i class="ph-bold ph-wind" style="margin-bottom: 0.75rem;"></i>
-            <h3>Baños de Vapor con Eucalipto</h3>
-            <p>
-              Cabinas exteriores de vapor termal impregnadas con ramas frescas de eucalipto orgánico local. Ayuda a dilatar las vías respiratorias, actúa como un potente descongestionante natural y estimula la expulsión de toxinas dérmicas mediante la sudoración.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PRICING & BOOKING CARDS -->
-    <section class="section-lux" style="background: rgba(var(--bg-base-rgb), 0.35);">
-      <div class="container-lux">
-        <div class="text-center" style="margin-bottom: 4.5rem;">
-          <span class="accent-title">Entradas de Día</span>
-          <h2>Tarifas de Acceso a Piscinas</h2>
-          <p style="max-width: 550px; margin: 1rem auto 0 auto;">
-            Adquiere tu entrada de día para disfrutar de todas nuestras áreas de piscinas exteriores y baños de vapor de eucalipto.
+    <!-- 2. ESPACIOS TERMALES (STICKY LEFT + CARDS RIGHT) -->
+    <section class="or-services-section" aria-label="Áreas de Piscinas Termales">
+      <div class="or-services-grid">
+        <aside class="or-services-left">
+          <span class="or-eyebrow">
+            <span class="or-eyebrow-dot" aria-hidden="true"></span>
+            TURISMO DE SALUD
+          </span>
+          <h2 class="or-services-title">Aguas termales de <em>origen volcánico</em></h2>
+          <p class="or-services-lead">
+            Emergen desde fracturas geológicas profundas ricas en azufre, calcio, magnesio y bicarbonato para calmar dolores musculares y suavizar la piel.
           </p>
-        </div>
+          <a href="#tarifas-piscinas" class="or-btn or-btn--filled">
+            <span class="or-btn-text-wrap"><span class="or-btn-text">Ver Entradas de Día</span></span>
+            <i class="ph-bold ph-arrow-down" aria-hidden="true"></i>
+          </a>
+        </aside>
 
-        <div class="grid-2" style="max-width: 800px; margin: 0 auto;">
-          <!-- Option 1: Adulto -->
-          <div class="glass-card" style="padding: 3rem 2.5rem; text-align: center; display: flex; flex-direction: column;">
-            <h3>Experiencia Termal – Adulto</h3>
-            <div class="price-value">
-              $20.00
-              <span>Precio por Persona</span>
+        <div class="or-services-list">
+          <article class="or-service-card">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_94_TiendaPiscinasHome.webp" alt="Piscina Principal" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">01 · 36°C</span>
+              <h3 class="or-service-name">Piscina Principal</h3>
             </div>
-            <p style="flex-grow: 1; font-size: 0.95rem; margin-bottom: 2.5rem;">
-              Incluye acceso de día completo a la piscina termal principal, piscina oval familiar, piscina japonesa (solo adultos), termas de contraste exteriores y baños de vapor de eucalipto.
+            <p class="or-service-desc">
+              Nuestra piscina termal más grande a cielo abierto, rodeada de abundante vegetación andina. Mantenida a 36°C constantes, es perfecta para flotar calmadamente y estirar los músculos.
             </p>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=piscina-adulto" target="_blank" class="btn-lux" data-cursor-text="Comprar">Comprar Entrada</a>
-          </div>
+          </article>
 
-          <!-- Option 2: Niño -->
-          <div class="glass-card" style="padding: 3rem 2.5rem; text-align: center; display: flex; flex-direction: column;">
-            <h3>Experiencia Termal – Niño</h3>
-            <div class="price-value">
-              $10.00
-              <span>Para Niños de 3 a 12 años</span>
+          <article class="or-service-card">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_49_Home-Piscina.webp" alt="Piscina Japonesa Solo Adultos" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">02 · 39°C</span>
+              <h3 class="or-service-name">Piscina Japonesa (Solo Adultos)</h3>
             </div>
-            <p style="flex-grow: 1; font-size: 0.95rem; margin-bottom: 2.5rem;">
-              Incluye acceso a las piscinas exteriores y piscina oval familiar bajo la supervisión de un adulto. Una forma divertida y saludable de disfrutar en familia de las aguas termales.
+            <p class="or-service-desc">
+              Zona exclusiva de silencio para adultos inspirada en los tradicionales baños Onsen de Japón. Un espacio de meditación silenciosa con aguas más cálidas para aliviar tensiones profundas.
             </p>
-            <a href="https://piedradeagua.com.ec/whatsappreservas?service=piscina-nino" target="_blank" class="btn-lux" data-cursor-text="Comprar">Comprar Entrada</a>
-          </div>
+          </article>
+
+          <article class="or-service-card">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_48_Banner-0-Panoramica-Tablet-992x920-HomePage.jpg" alt="Piscina Oval Familiar" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">03 · FAMILIAR</span>
+              <h3 class="or-service-name">Piscina Oval (Familiar)</h3>
+            </div>
+            <p class="or-service-desc">
+              Espacio circular diseñado para la integración familiar, permitiendo a adultos y niños disfrutar de los beneficios del agua termal volcánica en un ambiente seguro.
+            </p>
+          </article>
+
+          <article class="or-service-card">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_14_SPA-BIE1-P-400x533.webp" alt="Termas de Contraste Exterior" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">04 · CONTRASTE</span>
+              <h3 class="or-service-name">Termas de Contraste Exterior</h3>
+            </div>
+            <p class="or-service-desc">
+              Tinas exteriores de choque térmico caliente-frío alternado que estimulan la circulación, reducen la fatiga de ligamentos y ayudan a desinflamar tras el ejercicio.
+            </p>
+          </article>
+
+          <article class="or-service-card">
+            <figure class="or-curtain-frame or-service-media">
+              <div class="or-curtain-bg" aria-hidden="true"></div>
+              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_11_SPA-DES2-P-400x533.webp" alt="Baños de Vapor con Eucalipto" loading="lazy">
+            </figure>
+            <div class="or-service-meta">
+              <span class="or-service-num">05 · EUCALIPTO</span>
+              <h3 class="or-service-name">Baños de Vapor con Eucalipto</h3>
+            </div>
+            <p class="or-service-desc">
+              Cabinas exteriores de vapor termal impregnadas con ramas frescas de eucalipto orgánico local para dilatar las vías respiratorias y expulsar toxinas.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
+    <!-- 3. BENEFICIOS -->
+    <section class="or-why-section" aria-label="Beneficios del agua termal">
+      <div class="or-why-inner">
+        <span class="or-eyebrow">
+          <span class="or-eyebrow-dot" aria-hidden="true"></span>
+          PROPIEDADES MINERALES
+        </span>
+        <h2 class="or-services-title" style="max-width: 28ch; margin-bottom: 0;">
+          Hidratación natural y <em>descanso a cielo abierto</em>.
+        </h2>
+        <div class="or-why-grid">
+          <article class="or-why-card">
+            <i class="ph-bold ph-waves or-why-icon" aria-hidden="true"></i>
+            <h3>Minerales Vivos</h3>
+            <p>Azufre, calcio, magnesio y bicarbonato que nutren la piel y relajan la musculatura.</p>
+          </article>
+          <article class="or-why-card">
+            <i class="ph-bold ph-tree-evergreen or-why-icon" aria-hidden="true"></i>
+            <h3>Zona Onsen Silenciosa</h3>
+            <p>Piscina japonesa exclusiva para adultos a 39°C enfocada en meditación y calma.</p>
+          </article>
+          <article class="or-why-card">
+            <i class="ph-bold ph-users-three or-why-icon" aria-hidden="true"></i>
+            <h3>Ambiente Familiar</h3>
+            <p>Áreas seguras y abiertas para compartir en familia todos los días del año.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TARIFAS -->
+    <section class="or-pricing-section" id="tarifas-piscinas" aria-label="Tarifas de Piscinas">
+      <div class="or-pricing-inner">
+        <header class="or-pricing-header">
+          <span class="or-eyebrow">
+            <span class="or-eyebrow-dot" aria-hidden="true"></span>
+            ENTRADAS DE DÍA
+          </span>
+          <h2 class="or-services-title" style="margin-bottom: 0;">Tarifas de acceso a <em>Piscinas Termales</em></h2>
+        </header>
+
+        <div class="or-pricing-shell or-pricing-shell--2">
+          <article class="or-pricing-card">
+            <div>
+              <figure class="or-curtain-frame or-pricing-thumb">
+                <div class="or-curtain-bg" aria-hidden="true"></div>
+                <img src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_49_Home-Piscina.webp" alt="Experiencia Termal Adulto" loading="lazy">
+              </figure>
+              <h3 class="or-pricing-name">Experiencia Termal – Adulto</h3>
+              <p class="or-pricing-sub">Acceso de día completo a todas las áreas de piscinas y vapor.</p>
+              <div class="or-pricing-price-row">
+                <span class="or-pricing-meta">Día Completo</span>
+                <div class="or-pricing-amount">$20</div>
+                <small>Precio por persona</small>
+              </div>
+              <ul class="or-pricing-list">
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Piscina principal 36°C y oval familiar</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Piscina japonesa solo adultos 39°C</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Termas de contraste y vapor de eucalipto</span></li>
+              </ul>
+            </div>
+            <a href="https://piedradeagua.com.ec/whatsappreservas?service=piscina-adulto" target="_blank" rel="noopener noreferrer" class="or-pricing-cta">
+              <span>Comprar Entrada</span>
+            </a>
+          </article>
+
+          <article class="or-pricing-card">
+            <div>
+              <figure class="or-curtain-frame or-pricing-thumb">
+                <div class="or-curtain-bg" aria-hidden="true"></div>
+                <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_94_TiendaPiscinasHome.webp" alt="Experiencia Termal Niño" loading="lazy">
+              </figure>
+              <h3 class="or-pricing-name">Experiencia Termal – Niño</h3>
+              <p class="or-pricing-sub">Acceso para niños de 3 a 12 años acompañados por un adulto.</p>
+              <div class="or-pricing-price-row">
+                <span class="or-pricing-meta">3 a 12 años</span>
+                <div class="or-pricing-amount">$10</div>
+                <small>Tarifa infantil</small>
+              </div>
+              <ul class="or-pricing-list">
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Piscina termal principal</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Piscina oval familiar</span></li>
+                <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Jardines termales al aire libre</span></li>
+              </ul>
+            </div>
+            <a href="https://piedradeagua.com.ec/whatsappreservas?service=piscina-nino" target="_blank" rel="noopener noreferrer" class="or-pricing-cta">
+              <span>Comprar Entrada</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- LUXURY FOOTER -->
   <footer class="footer-lux">
     <div class="container-lux footer-grid">
       <div class="footer-col">
         <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua Logo" style="height: 55px; margin-bottom: 1.5rem;">
-        <p style="max-width: 320px;">
-          Piedra de Agua reúne y concentra servicios basados en agua, vapor y lodo termal de origen volcánico en un ambiente de relajación inigualable.
-        </p>
+        <p style="max-width: 320px;">Piedra de Agua reúne y concentra servicios basados en agua, vapor y lodo termal de origen volcánico en un ambiente de relajación inigualable.</p>
       </div>
-      
       <div class="footer-col">
         <h4>Navegación</h4>
         <ul>
           <li><a href="../">Home</a></li>
           <li><a href="../sobre-nosotros/">Sobre Nosotros</a></li>
           <li><a href="../tienda/">Tienda de Spa</a></li>
-          <li><a href="../contactos/">Contactos & Reservas</a></li>
+          <li><a href="../contactos/">Contactos &amp; Reservas</a></li>
         </ul>
       </div>
-      
       <div class="footer-col">
         <h4>Experiencias</h4>
         <ul>
@@ -267,31 +315,32 @@
           <li><a href="../libelula-restaurante/">Libélula Restaurante</a></li>
         </ul>
       </div>
-      
       <div class="footer-col">
         <h4>Horarios</h4>
         <p>Atendemos los 365 días del año (incluido feriados).</p>
-        <p style="font-weight: 500; color: var(--primary-gold); margin-bottom: 0.5rem;">
-          Lunes a Sábado: 07:00 - 22:00
-        </p>
-        <p style="font-weight: 500; color: var(--primary-gold);">
-          Domingos: 07:00 - 21:00
-        </p>
+        <p style="font-weight: 500; color: var(--primary-gold); margin-bottom: 0.5rem;">Lunes a Sábado: 07:00 - 22:00</p>
+        <p style="font-weight: 500; color: var(--primary-gold);">Domingos: 07:00 - 21:00</p>
       </div>
     </div>
-    
     <div class="container-lux footer-bottom">
-      <p>&copy; 2026 Piedra de Agua Fuente Termal & Spa. Todos los derechos reservados.</p>
+      <div class="footer-legal-group">
+        <p>&copy; 2026 Piedra de Agua Fuente Termal &amp; Spa. Todos los derechos reservados.</p>
+        <div class="footer-legal-links">
+          <a href="../terminos-y-condiciones-reservas/">Términos y Condiciones</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="../politica-de-privacidad/">Política de Privacidad</a>
+        </div>
+      </div>
       <div class="footer-socials">
-        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="ph-bold ph-instagram-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="ph-bold ph-facebook-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="ph-bold ph-tiktok-logo" style="font-size: 1.25rem;"></i></a>
-        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" aria-label="WhatsApp"><i class="ph-bold ph-whatsapp-logo" style="font-size: 1.25rem;"></i></a>
+        <a href="https://www.instagram.com/piedradeagua/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="../assets/Iconos%20redes/icono%20instagram.png" alt="Instagram" class="or-social-icon"></a>
+        <a href="https://www.facebook.com/piedradeagua/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="../assets/Iconos%20redes/icono%20facebook.png" alt="Facebook" class="or-social-icon"></a>
+        <a href="https://www.tiktok.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="../assets/Iconos%20redes/icono%20tiktok.png" alt="TikTok" class="or-social-icon"></a>
+        <a href="https://www.youtube.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="../assets/Iconos%20redes/icono%20youtube.png" alt="YouTube" class="or-social-icon"></a>
+        <a href="https://piedradeagua.com.ec/whatsappreservas" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="../assets/Iconos%20redes/icono%20whatsapp.png" alt="WhatsApp" class="or-social-icon"></a>
       </div>
     </div>
   </footer>
 
-  <!-- Core JavaScript Utilities -->
   <script src="../main.js"></script>
 </body>
 </html>

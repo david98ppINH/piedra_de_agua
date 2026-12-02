@@ -30,50 +30,42 @@
     </div>
   </div>
 
-  <!-- CABECERA ULTRA-LIGERA ESTILO CASANGELINA.COM -->
-  <header class="ca-nav" id="ca-nav">
-    <!-- Grupo Izquierdo: 3 líneas ultrafinas + Logo + Selector OSCURO | CLARO -->
-    <div class="ca-nav-left">
-      <button type="button" id="ca-menu-trigger" aria-expanded="false" aria-controls="ca-drawer" aria-label="Abrir menú de navegación">
-        <span class="ca-menu-line" aria-hidden="true"></span>
-        <span class="ca-menu-line" aria-hidden="true"></span>
-        <span class="ca-menu-line" aria-hidden="true"></span>
+  <!-- ORELUNE HEADER UNIFICADO -->
+  <header class="or-header">
+    <div class="or-header-inner">
+      <button type="button" id="ca-menu-trigger" class="or-header-btn" aria-expanded="false" aria-controls="ca-drawer" aria-label="Abrir menú">
+        <i class="ph-bold ph-list" aria-hidden="true"></i>
+        <span>Menú</span>
       </button>
 
-      <a href="index.html" class="ca-nav-logo" aria-label="Piedra de Agua Logo">
-        <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua Logo">
+      <a href="./" class="or-header-logo" aria-label="Piedra de Agua Logo">
+        <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua">
       </a>
 
-      <button type="button" id="theme-toggle" class="ca-theme-switch" aria-label="Cambiar tema entre oscuro y claro">
-        <span class="ca-theme-opt" data-theme-opt="dark">OSCURO</span>
-        <span class="ca-theme-divider" aria-hidden="true"></span>
-        <span class="ca-theme-opt is-active" data-theme-opt="light">CLARO</span>
-      </button>
-    </div>
-
-    <!-- Grupo Derecho: Enlace editorial + 3 círculos + Píldora reservar -->
-    <div class="ca-nav-right">
-      <a href="tienda/" class="ca-editorial-nav-link">boutique volcánica</a>
-
-      <div class="ca-nav-circles">
-        <a href="tienda/?cart=open" class="ca-circle-btn" aria-label="Ver carrito">
-          <i class="ph-bold ph-shopping-bag-open"></i>
+      <div class="or-header-right">
+        <a href="tienda/?cart=open" class="or-header-theme-btn" aria-label="Ver carrito">
+          <i class="ph-bold ph-shopping-bag-open" aria-hidden="true"></i>
           <span class="cart-badge">0</span>
         </a>
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="ca-circle-btn" aria-label="Instagram">
-          <i class="ph-bold ph-instagram-logo"></i>
-        </a>
-        <a href="https://wa.me/593999417574" target="_blank" rel="noopener noreferrer" class="ca-circle-btn" aria-label="WhatsApp">
-          <i class="ph-bold ph-whatsapp-logo"></i>
+
+        <button type="button" id="theme-toggle" class="or-header-theme-btn" aria-label="Cambiar tema">
+          <i class="ph-bold ph-moon" aria-hidden="true"></i>
+        </button>
+
+        <a href="contactos/" class="or-header-btn">
+          <i class="ph-bold ph-calendar-blank" aria-hidden="true"></i>
+          <span>Reservar</span>
         </a>
       </div>
-
-      <a href="contactos/" class="ca-pill-btn">reservar ↗</a>
     </div>
   </header>
 
   <!-- TELÓN DE NAVEGACIÓN FULL-SCREEN -->
   <div id="ca-drawer" aria-hidden="true">
+    <button type="button" class="ca-drawer-close" aria-label="Cerrar menú">
+      <i class="ph-bold ph-x" aria-hidden="true"></i>
+      <span>Cerrar</span>
+    </button>
     <div class="ca-drawer-grid">
       <nav class="ca-drawer-nav" aria-label="Navegación principal">
         <ul class="ca-drawer-list">
@@ -108,6 +100,24 @@
             <a href="tienda/" class="ca-drawer-link" data-preview="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp">Tienda</a>
           </li>
           <li>
+            <a href="paquetes-para-dos/" class="ca-drawer-link" data-preview="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_12_SPA-ARM2-P-400x533.webp">Paquetes para Dos</a>
+          </li>
+          <li>
+            <a href="promociones/" class="ca-drawer-link" data-preview="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_49_Home-Piscina.webp">Promociones 2x1</a>
+          </li>
+          <li>
+            <a href="gift-cards/" class="ca-drawer-link" data-preview="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp">Gift Cards</a>
+          </li>
+          <li>
+            <a href="membresias/" class="ca-drawer-link" data-preview="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_37_Home-TerapiasEspeciales.webp">Membresías</a>
+          </li>
+          <li>
+            <a href="productos-termales/" class="ca-drawer-link" data-preview="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp">Productos Termales</a>
+          </li>
+          <li>
+            <a href="faq/" class="ca-drawer-link" data-preview="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_48_Banner-0-Panoramica-Tablet-992x920-HomePage.jpg">Preguntas Frecuentes</a>
+          </li>
+          <li>
             <a href="contactos/" class="ca-drawer-link" data-preview="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg">Contactos</a>
           </li>
         </ul>
@@ -124,29 +134,38 @@
   <!-- MAIN LAYOUT -->
   <main>
     
-    <!-- HERO-TO-BROKEN-GRID MORPH UNIFICADO (ESTILO CASANGELINA.COM) -->
+    <!-- HERO-TO-BROKEN-GRID MORPH UNIFICADO CON ESQUEMA DE NOSOTROS -->
     <section class="ca-hero-morph-stage" id="ca-hero-morph-stage">
       <!-- Fotografía Principal Protagonista que se encoge al hacer scroll -->
-      <div class="ca-hero-pure" id="ca-hero-morph-box">
-        <img class="ca-hero-media" src="https://assets.cdn.filesafe.space/vKgJmIGrNvX9v3gNSYZc/media/6a20f5e3da24932f12014c9a.webp" alt="Piedra de Agua Fuente Termal & Spa" loading="eager" fetchpriority="high">
-        <div class="ca-hero-scrim" aria-hidden="true"></div>
+      <div class="ca-hero-pure or-about-hero" id="ca-hero-morph-box">
+        <img class="ca-hero-media or-about-hero-bg" id="or-about-hero-bg" src="https://assets.cdn.filesafe.space/vKgJmIGrNvX9v3gNSYZc/media/6a20f5e3da24932f12014c9a.webp" alt="Piedra de Agua Fuente Termal &amp; Spa" loading="eager" fetchpriority="high">
+        <div class="ca-hero-scrim or-about-hero-scrim" aria-hidden="true"></div>
 
-        <div class="ca-hero-center">
-          <button type="button" id="ca-ambient-toggle" class="ca-ambient-btn ca-hero-reveal" aria-pressed="false" aria-label="Pausar o activar movimiento ambiental">
-            <i class="ph-bold ph-pause"></i>
-          </button>
-          <div class="ca-hero-mask">
-            <h1 class="ca-hero-signature ca-hero-reveal">Piedra de Agua</h1>
+        <div class="or-about-hero-main">
+          <div class="or-about-hero-content">
+            <div class="or-about-stars" aria-label="5 estrellas">
+              <i class="ph-bold ph-star" aria-hidden="true"></i>
+              <i class="ph-bold ph-star" aria-hidden="true"></i>
+              <i class="ph-bold ph-star" aria-hidden="true"></i>
+              <i class="ph-bold ph-star" aria-hidden="true"></i>
+              <i class="ph-bold ph-star" aria-hidden="true"></i>
+            </div>
+            <span class="or-eyebrow">FUENTE TERMAL &amp; SPA · CUENCA, ECUADOR</span>
+            <h1 class="or-about-hero-title">
+              Piedra de Agua, santuario de <em>energía volcánica</em>.
+            </h1>
           </div>
         </div>
 
-        <a href="#esencia" class="ca-hero-scroll-base ca-hero-reveal" aria-label="Desliza hacia abajo para iniciar la experiencia">
-          <span class="ca-scroll-arrow" aria-hidden="true"></span>
-          <span class="ca-scroll-micro">
-            <span>DESLIZA HACIA ABAJO</span>
-            <span>PARA INICIAR LA EXPERIENCIA</span>
-          </span>
-        </a>
+        <div class="or-about-hero-footer">
+          <p class="or-about-hero-desc">
+            El único Spa Termal en Cuenca desarrollado sobre una vertiente de agua caliente e impresionantes cuevas subterráneas de origen volcánico.
+          </p>
+
+          <button type="button" id="ca-ambient-toggle" class="or-about-pause-btn" aria-pressed="false" aria-label="Pausar o activar movimiento ambiental">
+            <i class="ph-bold ph-pause" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
 
       <!-- Fila 1 Izquierda (a la izquierda de la foto del Hero encogida) -->
@@ -371,7 +390,7 @@
               <span class="or-eyebrow-dot" aria-hidden="true"></span>
               TU CAMINO AL BIENESTAR
             </span>
-            <h2 class="or-process-title">Tu ruta hacia una relajación profunda y duradera.</h2>
+            <h2 class="or-process-title">Tu ruta hacia una <em>relajación profunda</em> y duradera.</h2>
           </div>
           <p class="or-process-lead">
             Cada detalle en Piedra de Agua está diseñado para que desaceleres el ritmo, respires el vapor mineral de la montaña y te reconectes contigo mismo.
@@ -550,7 +569,7 @@
             <span class="or-eyebrow-dot" aria-hidden="true"></span>
             ANTES DE LLEGAR
           </span>
-          <h2 class="or-faq-title">Todo lo que necesitas saber para tu visita</h2>
+          <h2 class="or-faq-title">Todo lo que necesitas saber <em>para tu visita</em></h2>
           <p class="or-faq-sub">
             Resolvemos tus dudas más frecuentes para que tu única preocupación sea disfrutar del agua termal.
           </p>
@@ -666,14 +685,15 @@
               <a href="tel:+593999417574">Tel: +593 99 941 7574</a>
             </p>
             <p class="ca-footer-address-line">Atendemos los 365 días del año (incluido feriados)</p>
-            <p class="ca-footer-legal">&copy; 2026 Piedra de Agua Fuente Termal &amp; Spa | Todos los derechos reservados.</p>
+            <div class="footer-legal-group" style="font-size: 14px;"><p class="ca-footer-legal" style="font-size: 14px;">&copy; 2026 Piedra de Agua Fuente Termal &amp; Spa | Todos los derechos reservados.</p><div class="footer-legal-links"><a href="terminos-y-condiciones-reservas/" style="font-size: 14px; color: inherit;">Términos y Condiciones</a><span aria-hidden="true">&middot;</span><a href="politica-de-privacidad/" style="font-size: 14px; color: inherit;">Política de Privacidad</a></div></div>
           </div>
 
           <div class="ca-footer-vertical-socials" aria-label="Redes sociales">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="ph-bold ph-instagram-logo"></i></a>
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="ph-bold ph-facebook-logo"></i></a>
-            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="ph-bold ph-tiktok-logo"></i></a>
-            <a href="https://wa.me/593999417574" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="ph-bold ph-whatsapp-logo"></i></a>
+            <a href="https://www.instagram.com/piedradeagua/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="./assets/Iconos%20redes/icono%20instagram.png" alt="Instagram" class="or-social-icon"></a>
+            <a href="https://www.facebook.com/piedradeagua/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="./assets/Iconos%20redes/icono%20facebook.png" alt="Facebook" class="or-social-icon"></a>
+            <a href="https://www.tiktok.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="./assets/Iconos%20redes/icono%20tiktok.png" alt="TikTok" class="or-social-icon"></a>
+        <a href="https://www.youtube.com/@piedradeagua" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="./assets/Iconos%20redes/icono%20youtube.png" alt="YouTube" class="or-social-icon"></a>
+            <a href="https://wa.me/593999417574" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="./assets/Iconos%20redes/icono%20whatsapp.png" alt="WhatsApp" class="or-social-icon"></a>
           </div>
         </div>
       </div>
