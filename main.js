@@ -2015,24 +2015,65 @@ function initScrollAnimations() {
     });
   }
 
-  // 3B. Fase 2 — Revelado Limpio de Cifras sin Pin (.flyward-experience-stage)
+  // 3B. Fase 2 — Emergencia desde las Rocas + Conteo Progresivo (.flyward-experience-stage)
   const flywardExpStage = document.getElementById('flyward-experience-stage');
   if (flywardExpStage) {
-    const statCols = gsap.utils.toArray('.flyward-stage-col', flywardExpStage);
-    if (statCols.length > 0) {
-      gsap.from(statCols, {
-        y: 45,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.12,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
+    const statRises = gsap.utils.toArray('.flyward-stat-rise', flywardExpStage);
+    const statCounts = gsap.utils.toArray('.flyward-stat-count', flywardExpStage);
+    const statStars = gsap.utils.toArray('.flyward-stat-star', flywardExpStage);
+
+    if (statRises.length > 0) {
+      gsap.fromTo(
+        statRises,
+        { yPercent: 105, opacity: 0.25 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          ease: 'none',
+          stagger: 0.08,
+          scrollTrigger: {
+            trigger: flywardExpStage,
+            start: 'top 80%',
+            end: 'center 50%',
+            scrub: 0.7
+          }
+        }
+      );
+    }
+
+    statCounts.forEach((el) => {
+      gsap.from(el, {
+        innerText: 0,
+        duration: 1.4,
+        ease: 'power2.out',
+        snap: { innerText: 1 },
         scrollTrigger: {
           trigger: flywardExpStage,
-          start: 'top 78%',
+          start: 'top 72%',
           once: true
         }
       });
+    });
+
+    if (statStars.length > 0) {
+      gsap.fromTo(
+        statStars,
+        { scale: 0, rotation: -45, opacity: 0 },
+        {
+          scale: 1,
+          rotation: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.1,
+          delay: 0.45,
+          ease: 'back.out(1.6)',
+          scrollTrigger: {
+            trigger: flywardExpStage,
+            start: 'top 72%',
+            once: true
+          }
+        }
+      );
     }
   }
 
