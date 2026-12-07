@@ -1930,11 +1930,10 @@ function initScrollAnimations() {
     );
   });
 
-  // 3. Recorrido en Zigzag con Textura Mineral Procedural + Animaciones Casa Angelina (Fase 1)
+  // 3. Recorrido en Zigzag Quiet Luxury + Animaciones Casa Angelina (Fase 1)
   const flywardSection = document.querySelector('.flyward-journey-section');
   const flywardCanvas = document.getElementById('flyward-path-canvas');
   const flywardRouteLine = document.getElementById('flyward-route-line');
-  const journeyStoneSvg = document.querySelector('.journey-stone-svg');
   if (flywardSection && flywardCanvas && flywardRouteLine) {
     const pathLen = flywardRouteLine.getTotalLength();
     gsap.set(flywardRouteLine, {
@@ -1953,24 +1952,6 @@ function initScrollAnimations() {
       }
     });
 
-    // Parallax suave en la textura mineral procedural (yPercent: -6 -> 6)
-    if (journeyStoneSvg) {
-      gsap.fromTo(
-        journeyStoneSvg,
-        { yPercent: -6 },
-        {
-          yPercent: 6,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: flywardSection,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true
-          }
-        }
-      );
-    }
-
     const flywardSteps = gsap.utils.toArray('.flyward-step', flywardCanvas);
     flywardSteps.forEach((step) => {
       const fig = step.querySelector('.flyward-step-fig');
@@ -1982,7 +1963,7 @@ function initScrollAnimations() {
           { clipPath: 'inset(100% 0% 0% 0%)' },
           {
             clipPath: 'inset(0% 0% 0% 0%)',
-            duration: 1.35,
+            duration: 1.4,
             ease: 'power4.out',
             scrollTrigger: {
               trigger: step,
@@ -1996,10 +1977,10 @@ function initScrollAnimations() {
       if (img) {
         gsap.fromTo(
           img,
-          { scale: 1.14 },
+          { scale: 1.12 },
           {
             scale: 1,
-            duration: 1.6,
+            duration: 1.65,
             ease: 'power3.out',
             clearProps: 'transform',
             scrollTrigger: {
@@ -2012,16 +1993,16 @@ function initScrollAnimations() {
       }
     });
 
-    // Parallax diferencial continuo en desktop entre pasos impares (1, 3) y pares (2, 4)
+    // Parallax editorial en desktop entre pasos impares (1, 3) y pares (2, 4)
     const flywardParallaxMM = gsap.matchMedia();
     flywardParallaxMM.add('(min-width: 860px)', () => {
       flywardSteps.forEach((step, idx) => {
-        const isOdd = idx % 2 === 0; // pasos 1 y 3
+        const isOdd = idx % 2 === 0;
         gsap.fromTo(
           step,
-          { yPercent: isOdd ? -5 : 7 },
+          { yPercent: isOdd ? -4 : 5 },
           {
-            yPercent: isOdd ? 5 : -7,
+            yPercent: isOdd ? 4 : -5,
             ease: 'none',
             scrollTrigger: {
               trigger: step,
