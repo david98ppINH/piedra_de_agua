@@ -1339,12 +1339,38 @@ function initScrollAnimations() {
   if (oreluneStage) {
     const oreluneFrame = document.getElementById('orelune-frame');
     const oreluneSlides = gsap.utils.toArray('.orelune-slide', oreluneStage);
-    const oreluneTabs = gsap.utils.toArray('.orelune-hud-tab', oreluneStage);
+    const oreluneTabs = gsap.utils.toArray('.orelune-nav-item', oreluneStage);
     const orelunePanes = gsap.utils.toArray('.orelune-hud-pane', oreluneStage);
     const totalOreluneSteps = oreluneSlides.length;
 
     let activeOreluneStep = 0;
     let oreluneTrigger = null;
+
+    const stepRanges = [
+      [0, 0.22],
+      [0.22, 0.45],
+      [0.45, 0.72],
+      [0.72, 1]
+    ];
+
+    const updateProgressLines = (globalProgress, activeIdx) => {
+      oreluneTabs.forEach((tab, i) => {
+        const line = tab.querySelector('.orelune-progress-line');
+        if (!line) return;
+        if (i < activeIdx) {
+          tab.classList.add('is-completed');
+          line.style.transform = 'scaleX(1)';
+        } else if (i === activeIdx) {
+          tab.classList.remove('is-completed');
+          const [startP, endP] = stepRanges[i] || [0, 1];
+          const localP = Math.max(0, Math.min(1, (globalProgress - startP) / (endP - startP)));
+          line.style.transform = `scaleX(${localP})`;
+        } else {
+          tab.classList.remove('is-completed');
+          line.style.transform = 'scaleX(0)';
+        }
+      });
+    };
 
     const setOreluneHud = (idx, animate = true) => {
       if (idx === activeOreluneStep && animate) return;
@@ -1397,6 +1423,7 @@ function initScrollAnimations() {
             else if (p >= 0.22) stepIdx = 1;
             else stepIdx = 0;
             setOreluneHud(stepIdx, true);
+            updateProgressLines(p, stepIdx);
           }
         }
       });

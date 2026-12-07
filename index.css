@@ -3062,8 +3062,16 @@ html.ca-gsap-active .place-fig {
 .orelune-slide-veil {
   position: absolute;
   inset: 0;
-  background-color: rgba(12, 10, 9, 0.42);
+  background-color: rgba(12, 10, 9, 0.45);
   pointer-events: none;
+}
+
+.orelune-hud-nav,
+.orelune-hud-nav *,
+.orelune-hud-detail,
+.orelune-hud-detail * {
+  text-shadow: none !important;
+  box-shadow: none !important;
 }
 
 /* HUD Inferior Izquierdo */
@@ -3075,48 +3083,67 @@ html.ca-gsap-active .place-fig {
   width: min(330px, 34vw);
   display: flex;
   flex-direction: column;
-  border-top: 1px solid rgba(246, 242, 236, 0.16);
 }
 
-.orelune-hud-tab {
+.orelune-nav-item {
+  position: relative;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9rem 1.15rem;
-  background: transparent;
+  padding: 1.05rem 0;
+  background: transparent !important;
   border: none;
-  border-bottom: 1px solid rgba(246, 242, 236, 0.16);
+  border-bottom: 1px solid rgba(246, 242, 236, 0.2);
   border-radius: 0;
   cursor: pointer;
   text-align: left;
-  font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 1.75vw, 1.65rem);
+}
+
+.orelune-nav-label {
+  font-family: var(--font-sans);
   font-weight: 300;
-  color: rgba(246, 242, 236, 0.48);
-  transition: background-color 0.35s ease, color 0.35s ease;
+  font-size: 0.98rem;
+  letter-spacing: 0.02em;
+  color: rgba(246, 242, 236, 0.45);
+  transition: color 0.35s ease;
 }
 
-.orelune-hud-tab:hover {
-  color: rgba(246, 242, 236, 0.82);
+.orelune-nav-item:hover .orelune-nav-label {
+  color: rgba(246, 242, 236, 0.8);
 }
 
-.orelune-hud-tab.is-active {
-  background-color: rgba(246, 242, 236, 0.12);
+.orelune-nav-item.is-active .orelune-nav-label {
   color: #f6f2ec;
+  font-weight: 400;
 }
 
 .orelune-hud-dots {
-  color: var(--primary-gold);
-  letter-spacing: 0.25em;
   font-family: var(--font-sans);
-  font-size: 1rem;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  color: rgba(246, 242, 236, 0.28);
+  transition: color 0.35s ease;
 }
 
-.orelune-hud-tab.is-active .orelune-hud-dots {
-  opacity: 1;
+.orelune-nav-item.is-active .orelune-hud-dots {
+  color: #f6f2ec;
+}
+
+.orelune-progress-line {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: #f6f2ec;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.orelune-nav-item.is-completed .orelune-progress-line {
+  background-color: rgba(246, 242, 236, 0.45);
 }
 
 /* HUD Inferior Derecho */
@@ -3140,7 +3167,7 @@ html.ca-gsap-active .place-fig {
 .orelune-hud-title {
   font-family: var(--font-serif);
   font-weight: 300;
-  font-size: clamp(1.9rem, 2.8vw, 2.75rem);
+  font-size: clamp(2.1rem, 3.1vw, 3rem);
   line-height: 1.08;
   color: #f6f2ec;
   margin: 0 0 0.75rem 0;
@@ -3148,9 +3175,9 @@ html.ca-gsap-active .place-fig {
 
 .orelune-hud-desc {
   font-family: var(--font-sans);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: rgba(246, 242, 236, 0.86);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: rgba(246, 242, 236, 0.88);
   margin: 0 0 1.25rem 0;
 }
 
@@ -3180,8 +3207,14 @@ html.ca-gsap-active .place-fig {
 .orelune-hud-cta {
   display: inline-flex;
   margin-top: 1.5rem;
-  color: var(--primary-gold);
+  color: #f6f2ec;
+  border-bottom: 1px solid rgba(246, 242, 236, 0.5);
+  padding-bottom: 0.25rem;
   border-radius: 0;
+}
+
+.orelune-hud-cta::after {
+  display: none;
 }
 
 @media (max-width: 959px) {
