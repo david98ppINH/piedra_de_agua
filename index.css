@@ -5082,11 +5082,11 @@ h1 em, h2 em, h3 em,
 
 /* 4. Sección Recorrido en Zigzag con Trazo Topográfico + Cierre Panorámico de Cifras (Estilo Flyward) */
 .flyward-journey-section {
-  background-color: #e3d7c8;
-  padding-block: clamp(6rem, 11vw, 11rem);
+  background-color: var(--bg-base);
+  padding-top: clamp(6rem, 11vw, 11rem);
+  padding-bottom: clamp(6rem, 10vw, 9rem);
   position: relative;
   overflow: hidden;
-  border-top: 1px solid var(--hairline-border);
   border-radius: 0;
 }
 
@@ -5158,7 +5158,7 @@ h1 em, h2 em, h3 em,
 
 .flyward-gold-path {
   fill: none;
-  stroke: #9a6b25;
+  stroke: #a3752c;
   stroke-width: 1.5;
 }
 
@@ -5278,7 +5278,7 @@ h1 em, h2 em, h3 em,
   top: -12px;
   left: -3%;
   width: 106%;
-  height: clamp(70px, 8vw, 120px);
+  height: clamp(110px, 14vw, 190px);
   z-index: 5;
   filter: blur(10px);
   pointer-events: none;
@@ -5287,15 +5287,15 @@ h1 em, h2 em, h3 em,
 
 .horizon-mist-bridge {
   position: absolute;
-  top: -36px;
+  top: -40px;
   left: -6%;
   width: 112%;
-  height: 110px;
+  height: 120px;
   z-index: 6;
   pointer-events: none;
-  background-color: #e3d7c8;
-  filter: blur(18px);
-  opacity: 0.9;
+  background-color: var(--bg-base);
+  filter: blur(28px);
+  opacity: 0.94;
 }
 
 .flyward-stage-bg {
