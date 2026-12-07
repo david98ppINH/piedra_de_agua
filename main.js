@@ -1752,26 +1752,60 @@ function initScrollAnimations() {
     );
   });
 
-  // 3. Aparición escalonada de tarjetas de proceso (.or-step-card)
-  const processGrid = document.querySelector('.or-process-grid');
-  if (processGrid) {
-    const stepCards = gsap.utils.toArray('.or-step-card', processGrid);
-    if (stepCards.length > 0) {
-      gsap.from(stepCards, {
-        y: 34,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.12,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: processGrid,
-          start: 'top 84%',
-          toggleActions: 'play none none none',
-          once: true
-        }
+  // 3. Índice Editorial Split con Hover Reveal (.ca-route-split · Casa Angelina)
+  const routeSplit = document.getElementById('ca-route-split');
+  if (routeSplit) {
+    const routeRows = gsap.utils.toArray('.ca-route-row', routeSplit);
+    const routeFigures = gsap.utils.toArray('.ca-route-figure', routeSplit);
+    let activeRouteIdx = 0;
+    let routeZCounter = 3;
+
+    const activateRouteStep = (idx) => {
+      if (idx === activeRouteIdx || !routeFigures[idx]) return;
+      activeRouteIdx = idx;
+
+      routeRows.forEach((row, i) => {
+        row.classList.toggle('is-active', i === idx);
       });
-    }
+
+      const targetFig = routeFigures[idx];
+      const targetImg = targetFig.querySelector('img');
+      routeZCounter += 1;
+
+      gsap.killTweensOf(targetFig);
+      if (targetImg) gsap.killTweensOf(targetImg);
+
+      gsap.set(targetFig, { zIndex: routeZCounter });
+      gsap.fromTo(
+        targetFig,
+        { clipPath: 'inset(100% 0% 0% 0%)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 0.75,
+          ease: 'power3.out'
+        }
+      );
+
+      if (targetImg) {
+        gsap.fromTo(
+          targetImg,
+          { scale: 1.1 },
+          {
+            scale: 1,
+            duration: 0.9,
+            ease: 'power3.out'
+          }
+        );
+      }
+    };
+
+    routeRows.forEach((row) => {
+      const stepIdx = parseInt(row.getAttribute('data-step'), 10);
+      if (Number.isNaN(stepIdx)) return;
+      row.addEventListener('mouseenter', () => activateRouteStep(stepIdx));
+      row.addEventListener('focusin', () => activateRouteStep(stepIdx));
+      row.addEventListener('click', () => activateRouteStep(stepIdx));
+    });
   }
 
   // 4. Aparición escalonada de preguntas frecuentes (.or-faq-item)

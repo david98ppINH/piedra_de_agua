@@ -4844,109 +4844,173 @@ h1 em, h2 em, h3 em,
   justify-self: end;
 }
 
-/* Metric Counter Strip */
+/* Architectural Metric Counter Strip */
 .or-metrics-bar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
-  padding: 2rem 0;
-  margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
+  gap: 0;
+  padding: 0;
+  margin-bottom: 0;
   border-top: 1px solid var(--hairline-border);
   border-bottom: 1px solid var(--hairline-border);
+  border-radius: 0;
 }
 
 .or-metric-item {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.65rem;
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: 0;
+}
+
+.or-metric-item + .or-metric-item {
+  border-left: 1px solid var(--hairline-border);
 }
 
 .or-metric-value {
-  font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 3.6vw, 3.2rem);
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-size: clamp(2.6rem, 4.6vw, 4.4rem);
+  font-weight: 200;
   line-height: 1;
-  color: var(--primary-gold);
+  color: var(--text-main);
   font-variant-numeric: tabular-nums;
 }
 
 .or-metric-label {
   font-family: var(--font-sans);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--primary-gold);
 }
 
-/* 4-Step Ritual Process Cards */
-.or-process-grid {
+/* Casa Angelina Split Editorial Index with Sticky Hover Reveal */
+.ca-route-split {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+  align-items: start;
+  margin-top: clamp(3.5rem, 6vw, 5.5rem);
 }
 
-.or-step-card {
-  position: relative;
+.ca-route-preview {
+  position: sticky;
+  top: 14vh;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline-border);
+  background-color: var(--bg-base);
+}
+
+.ca-route-figure {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0;
+  clip-path: inset(100% 0% 0% 0%);
+  z-index: 1;
+  will-change: clip-path;
+}
+
+.ca-route-figure.is-active {
+  clip-path: inset(0% 0% 0% 0%);
+  z-index: 2;
+}
+
+.ca-route-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 0;
+  will-change: transform;
+}
+
+.ca-route-list {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 2.25rem;
-  padding: 1.75rem 1.5rem;
-  border-radius: 0.75rem;
-  border: 1px solid var(--hairline-border);
-  background-color: var(--bg-elevated);
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.45s ease,
-    background-color 0.45s ease;
+  border-top: 1px solid var(--hairline-border);
 }
 
-.or-step-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--primary-gold);
+.ca-route-row {
+  padding-block: clamp(1.6rem, 2.8vw, 2.4rem);
+  border-bottom: 1px solid var(--hairline-border);
+  background: transparent;
+  border-radius: 0;
+  cursor: pointer;
+  transition: opacity 0.4s ease;
 }
 
-.or-step-top {
+.ca-route-list:hover .ca-route-row:not(:hover) {
+  opacity: 0.35;
+}
+
+.ca-route-row-head {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: baseline;
+  gap: 0;
 }
 
-.or-step-num {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: var(--primary-gold);
-  padding: 0.3rem 0.65rem;
-  border-radius: 9999px;
-  border: 1px solid var(--hairline-border);
-}
-
-.or-step-icon {
-  font-size: 1.25rem;
-  color: var(--text-muted);
-  transition: color 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.or-step-card:hover .or-step-icon {
-  color: var(--primary-gold);
-  transform: scale(1.12);
-}
-
-.or-step-title {
+.ca-route-num {
   font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-weight: 500;
-  line-height: 1.25;
-  color: var(--text-main);
-  margin-bottom: 0.6rem;
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--primary-gold);
+  min-width: 3.2rem;
+  flex-shrink: 0;
 }
 
-.or-step-desc {
+.ca-route-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.15;
+  color: var(--text-main);
+  margin: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ca-route-row:hover .ca-route-title,
+.ca-route-row.is-active .ca-route-title {
+  transform: translateX(16px);
+}
+
+.ca-route-desc {
+  padding-left: 3.2rem;
+  margin: 0.65rem 0 0 0;
   font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.55;
+  font-size: 0.96rem;
+  line-height: 1.6;
   color: var(--text-muted);
+  max-width: 48ch;
+}
+
+@media (max-width: 959px) {
+  .ca-route-split {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .ca-route-preview {
+    position: relative;
+    top: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .or-metrics-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .or-metric-item + .or-metric-item {
+    border-left: none;
+  }
 }
 
 /* 5. Orelune FAQ Accordion Section */
