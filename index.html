@@ -409,74 +409,108 @@
       </div>
     </section>
 
-    <!-- SECCIÓN EDITORIAL BROKEN GRID / PARALLAX COLLAGE (.ca-route-editorial · ESTILO CASANGELINA.COM) -->
-    <section class="ca-route-editorial" id="ritual-proceso" aria-label="Cómo funciona tu ritual termal">
-      <div class="ca-route-inner">
-        <header class="ca-route-head">
-          <div>
-            <span class="ca-route-eyebrow">TU CAMINO AL BIENESTAR</span>
-            <h2 class="ca-route-heading">Tu ruta hacia una <em>relajación profunda</em> y duradera.</h2>
+    <!-- PARTE 1 — RECORRIDO EN ZIGZAG DE 4 PASOS CON TRAZO TOPOGRÁFICO (.flyward-journey-section) -->
+    <section class="flyward-journey-section" id="ritual-proceso" aria-label="Cómo funciona tu ritual termal">
+      <header class="flyward-journey-head">
+        <span class="flyward-eyebrow">TU CAMINO AL BIENESTAR</span>
+        <h2 class="flyward-title">Tu ruta hacia una <em>relajación profunda</em> y duradera.</h2>
+        <p class="flyward-subtitle">
+          Cada detalle en Piedra de Agua está diseñado para que desaceleres el ritmo, respires el vapor mineral de la montaña y te reconectes contigo mismo.
+        </p>
+      </header>
+
+      <div class="flyward-path-canvas" id="flyward-path-canvas">
+        <!-- SVG Topográfico de Fondo + Trazo Dorado Animado -->
+        <svg class="flyward-topo-svg" viewBox="0 0 1200 1900" preserveAspectRatio="none" aria-hidden="true">
+          <path class="flyward-topo-contour" d="M-80 240 C 260 120, 420 420, 740 310 C 980 220, 1120 380, 1280 260" />
+          <path class="flyward-topo-contour" d="M-60 680 C 220 560, 520 820, 860 660 C 1060 570, 1150 720, 1290 640" />
+          <path class="flyward-topo-contour" d="M-90 1160 C 180 1040, 480 1320, 820 1140 C 1020 1040, 1140 1220, 1280 1120" />
+          <path class="flyward-topo-contour" d="M-70 1620 C 240 1480, 540 1760, 900 1580 C 1080 1490, 1160 1640, 1280 1540" />
+          <path
+            id="flyward-gold-path"
+            class="flyward-gold-path"
+            d="M 880 120 C 880 390, 310 380, 310 660 C 310 940, 860 920, 860 1190 C 860 1460, 340 1450, 340 1760"
+          />
+        </svg>
+
+        <!-- Paso 1 (Derecha) -->
+        <article class="flyward-step is-step-1">
+          <div class="flyward-step-media">
+            <span class="flyward-step-badge" aria-hidden="true">1</span>
+            <figure class="flyward-step-fig">
+              <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp" alt="Elige tu ritual — Circuito Termal" loading="lazy">
+            </figure>
           </div>
-          <p class="ca-route-lead">
-            Cada detalle en Piedra de Agua está diseñado para que desaceleres el ritmo, respires el vapor mineral de la montaña y te reconectes contigo mismo.
-          </p>
-        </header>
+          <h3 class="flyward-step-title">Elige tu ritual</h3>
+          <p class="flyward-step-desc">Explora nuestros circuitos termales, cuevas subterráneas, lodoterapia y masajes geotermales.</p>
+        </article>
 
-        <div class="ca-route-metrics" aria-label="Indicadores del santuario">
-          <div class="ca-route-metric">
-            <span class="ca-route-metric-value" data-counter-number>41°C</span>
-            <span class="ca-route-metric-label">Aguas Termales Volcánicas</span>
+        <!-- Paso 2 (Izquierda) -->
+        <article class="flyward-step is-step-2">
+          <div class="flyward-step-media">
+            <span class="flyward-step-badge" aria-hidden="true">2</span>
+            <figure class="flyward-step-fig">
+              <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_35_Home-Spa.webp" alt="Reserva tu momento — Spa Piedra de Agua" loading="lazy">
+            </figure>
           </div>
-          <div class="ca-route-metric">
-            <span class="ca-route-metric-value" data-counter-number>365</span>
-            <span class="ca-route-metric-label">Días Abierto al Año</span>
+          <h3 class="flyward-step-title">Reserva tu momento</h3>
+          <p class="flyward-step-desc">Agenda el horario ideal para ti, en pareja o en grupo, con atención todos los días del año.</p>
+        </article>
+
+        <!-- Paso 3 (Derecha) -->
+        <article class="flyward-step is-step-3">
+          <div class="flyward-step-media">
+            <span class="flyward-step-badge" aria-hidden="true">3</span>
+            <figure class="flyward-step-fig">
+              <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp" alt="Llega y desconecta — Cuevas Subterráneas" loading="lazy">
+            </figure>
           </div>
-          <div class="ca-route-metric">
-            <span class="ca-route-metric-value" data-counter-number>100%</span>
-            <span class="ca-route-metric-label">Minerales &amp; Lodos Naturales</span>
+          <h3 class="flyward-step-title">Llega y desconecta</h3>
+          <p class="flyward-step-desc">Deja atrás el ruido de la ciudad entre vapor de eucalipto, piedra volcánica y agua caliente natural.</p>
+        </article>
+
+        <!-- Paso 4 (Izquierda) -->
+        <article class="flyward-step is-step-4">
+          <div class="flyward-step-media">
+            <span class="flyward-step-badge" aria-hidden="true">4</span>
+            <figure class="flyward-step-fig">
+              <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp" alt="Renueva tu energía — Libélula Restaurante" loading="lazy">
+            </figure>
           </div>
-          <div class="ca-route-metric">
-            <span class="ca-route-metric-value" data-counter-number>15+</span>
-            <span class="ca-route-metric-label">Rituales &amp; Terapias Únicas</span>
+          <h3 class="flyward-step-title">Renueva tu energía</h3>
+          <p class="flyward-step-desc">Completa tu jornada en Libélula Restaurante y lleva nuestra cosmética volcánica a tu hogar.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PARTE 2 — BLOQUE PANORÁMICO DE CIFRAS SOBRE PAISAJE ATMOSFÉRICO (.flyward-stats-banner) -->
+    <section class="flyward-stats-banner" id="flyward-stats-banner" aria-label="Indicadores del santuario">
+      <img class="flyward-stats-bg" src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_49_Home-Piscina.webp" alt="Aguas termales volcánicas Piedra de Agua" loading="lazy">
+      <div class="flyward-stats-veil" aria-hidden="true"></div>
+
+      <div class="flyward-stats-content">
+        <h2 class="flyward-stats-heading">EXPERIENCIA QUE PUEDES SENTIR</h2>
+        <div class="flyward-stats-grid">
+          <div class="flyward-stat-col">
+            <span class="flyward-stat-label">AGUAS TERMALES VOLCÁNICAS</span>
+            <span class="flyward-stat-num" data-count-target="41" data-count-suffix="°C">41°C</span>
+            <span class="flyward-stat-star" aria-hidden="true">*</span>
           </div>
-        </div>
-
-        <div class="ca-route-collage">
-          <figure class="ca-route-photo is-photo-1" data-parallax="-6">
-            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp" alt="Aguas Termales Volcánicas Piedra de Agua" loading="lazy">
-          </figure>
-          <figure class="ca-route-photo is-photo-2" data-parallax="9">
-            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp" alt="Cuevas Subterráneas y Vapor de Eucalipto" loading="lazy">
-          </figure>
-          <figure class="ca-route-photo is-photo-3" data-parallax="-4">
-            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp" alt="Libélula Restaurante y Bienestar Integral" loading="lazy">
-          </figure>
-        </div>
-
-        <div class="ca-route-steps-grid">
-          <article class="ca-route-step">
-            <span class="ca-route-step-num">01</span>
-            <h3 class="ca-route-step-title">Elige tu ritual</h3>
-            <p class="ca-route-step-desc">Explora nuestros circuitos termales, cuevas subterráneas, lodoterapia y masajes geotermales.</p>
-          </article>
-
-          <article class="ca-route-step">
-            <span class="ca-route-step-num">02</span>
-            <h3 class="ca-route-step-title">Reserva tu momento</h3>
-            <p class="ca-route-step-desc">Agenda el horario ideal para ti, en pareja o en grupo, con atención todos los días del año.</p>
-          </article>
-
-          <article class="ca-route-step">
-            <span class="ca-route-step-num">03</span>
-            <h3 class="ca-route-step-title">Llega y desconecta</h3>
-            <p class="ca-route-step-desc">Deja atrás el ruido de la ciudad entre vapor de eucalipto, piedra volcánica y agua caliente natural.</p>
-          </article>
-
-          <article class="ca-route-step">
-            <span class="ca-route-step-num">04</span>
-            <h3 class="ca-route-step-title">Renueva tu energía</h3>
-            <p class="ca-route-step-desc">Completa tu jornada en Libélula Restaurante y lleva nuestra cosmética volcánica a tu hogar.</p>
-          </article>
+          <div class="flyward-stat-col">
+            <span class="flyward-stat-label">DÍAS ABIERTO AL AÑO</span>
+            <span class="flyward-stat-num" data-count-target="365" data-count-suffix="">365</span>
+            <span class="flyward-stat-star" aria-hidden="true">*</span>
+          </div>
+          <div class="flyward-stat-col">
+            <span class="flyward-stat-label">MINERALES &amp; LODOS NATURALES</span>
+            <span class="flyward-stat-num" data-count-target="100" data-count-suffix="%">100%</span>
+            <span class="flyward-stat-star" aria-hidden="true">*</span>
+          </div>
+          <div class="flyward-stat-col">
+            <span class="flyward-stat-label">RITUALES &amp; TERAPIAS ÚNICAS</span>
+            <span class="flyward-stat-num" data-count-target="15" data-count-suffix="+">15+</span>
+            <span class="flyward-stat-star" aria-hidden="true">*</span>
+          </div>
         </div>
       </div>
     </section>

@@ -1930,68 +1930,77 @@ function initScrollAnimations() {
     );
   });
 
-  // 3. Collage Fotográfico Escalonado con Parallax Multicapa y Pasos 2x2 (.ca-route-editorial)
-  const routeEditorial = document.querySelector('.ca-route-editorial');
-  if (routeEditorial) {
-    const routePhotos = gsap.utils.toArray('.ca-route-photo', routeEditorial);
-    const routeSteps = gsap.utils.toArray('.ca-route-step', routeEditorial);
-
-    // Cortina horizontal de entrada en cada fotografía del tríptico
-    routePhotos.forEach((photo, idx) => {
-      gsap.fromTo(
-        photo,
-        { clipPath: 'inset(0 100% 0 0)' },
-        {
-          clipPath: 'inset(0 0% 0 0)',
-          duration: 1.35,
-          delay: idx * 0.12,
-          ease: 'power4.out',
-          scrollTrigger: {
-            trigger: photo,
-            start: 'top 86%',
-            toggleActions: 'play none none none',
-            once: true
-          }
-        }
-      );
+  // 3. Recorrido en Zigzag con Trazo Topográfico + Cierre Panorámico de Cifras (Estilo Flyward)
+  const flywardCanvas = document.getElementById('flyward-path-canvas');
+  const flywardGoldPath = document.getElementById('flyward-gold-path');
+  if (flywardCanvas && flywardGoldPath) {
+    const pathLen = flywardGoldPath.getTotalLength();
+    gsap.set(flywardGoldPath, {
+      strokeDasharray: pathLen,
+      strokeDashoffset: pathLen
     });
 
-    // Parallax diferencial multicapa en desktop (scroll natural sin pin)
-    const routeParallaxMM = gsap.matchMedia();
-    routeParallaxMM.add('(min-width: 960px)', () => {
-      routePhotos.forEach((photo) => {
-        const yTarget = parseFloat(photo.getAttribute('data-parallax') || '0');
-        if (!yTarget) return;
-        gsap.to(photo, {
-          yPercent: yTarget,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.ca-route-collage',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true
-          }
-        });
-      });
+    gsap.to(flywardGoldPath, {
+      strokeDashoffset: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: flywardCanvas,
+        start: 'top 75%',
+        end: 'bottom 65%',
+        scrub: 0.6
+      }
     });
 
-    // Aparición escalonada de los 4 pasos en retícula 2x2
-    if (routeSteps.length > 0) {
-      gsap.from(routeSteps, {
-        y: 28,
+    const flywardSteps = gsap.utils.toArray('.flyward-step', flywardCanvas);
+    flywardSteps.forEach((step) => {
+      gsap.from(step, {
+        y: 36,
         opacity: 0,
-        duration: 0.85,
-        stagger: 0.12,
+        duration: 0.9,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
-          trigger: '.ca-route-steps-grid',
-          start: 'top 85%',
-          toggleActions: 'play none none none',
+          trigger: step,
+          start: 'top 84%',
           once: true
         }
       });
-    }
+    });
+  }
+
+  const flywardStatsBanner = document.getElementById('flyward-stats-banner');
+  if (flywardStatsBanner) {
+    const statCols = gsap.utils.toArray('.flyward-stat-col', flywardStatsBanner);
+    const statNums = gsap.utils.toArray('.flyward-stat-num[data-count-target]', flywardStatsBanner);
+
+    gsap.from(statCols, {
+      y: 32,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.12,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: {
+        trigger: flywardStatsBanner,
+        start: 'top 78%',
+        once: true,
+        onEnter: () => {
+          statNums.forEach((el) => {
+            const target = parseFloat(el.getAttribute('data-count-target') || '0');
+            const suffix = el.getAttribute('data-count-suffix') || '';
+            const counter = { val: 0 };
+            gsap.to(counter, {
+              val: target,
+              duration: 1.6,
+              ease: 'power2.out',
+              onUpdate: () => {
+                el.textContent = `${Math.round(counter.val)}${suffix}`;
+              }
+            });
+          });
+        }
+      }
+    });
   }
 
   // 4. Aparición escalonada de preguntas frecuentes (.or-faq-item)

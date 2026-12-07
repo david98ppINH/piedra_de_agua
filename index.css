@@ -5080,139 +5080,149 @@ h1 em, h2 em, h3 em,
   transform: translateX(4px);
 }
 
-/* 4. Sección Editorial Broken Grid / Parallax Collage (.ca-route-editorial · Estilo Casa Angelina) */
-.ca-route-editorial {
+/* 4. Sección Recorrido en Zigzag con Trazo Topográfico + Cierre Panorámico de Cifras (Estilo Flyward) */
+.flyward-journey-section {
   background-color: var(--bg-base);
+  padding-block: clamp(6rem, 11vw, 11rem);
   position: relative;
-  width: 100%;
-  padding-block: clamp(7rem, 12vw, 12rem);
-  border-top: 1px solid var(--hairline-border);
-  border-bottom: 1px solid var(--hairline-border);
-  border-radius: 0;
   overflow: hidden;
+  border-top: 1px solid var(--hairline-border);
+  border-radius: 0;
 }
 
-.ca-route-inner {
-  max-width: 1380px;
-  margin: 0 auto;
-  padding-inline: clamp(1.5rem, 5vw, 4.5rem);
+.flyward-journey-head {
+  width: min(92%, 1100px);
+  margin-inline: auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
 }
 
-.ca-route-head {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  align-items: end;
-  gap: 3rem;
-  margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
-}
-
-.ca-route-eyebrow {
-  display: block;
+.flyward-eyebrow {
+  display: inline-block;
   font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 400;
-  letter-spacing: 0.26em;
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--primary-gold);
-  margin-bottom: 1rem;
 }
 
-.ca-route-heading {
+.flyward-title {
+  max-width: 24ch;
+  margin-inline: auto;
+  margin-top: 1rem;
+  margin-bottom: 0;
   font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 4.4vw, 4.1rem);
   font-weight: 300;
+  font-size: clamp(2.4rem, 4.4vw, 4.2rem);
   line-height: 1.06;
-  letter-spacing: -0.02em;
   color: var(--text-main);
-  margin: 0;
 }
 
-.ca-route-heading em {
+.flyward-title em {
   font-style: italic;
   color: var(--primary-gold);
 }
 
-.ca-route-lead {
+.flyward-subtitle {
+  max-width: 54ch;
+  margin-inline: auto;
+  margin-top: 1.1rem;
+  margin-bottom: 0;
   font-family: var(--font-sans);
   font-size: var(--fs-body);
   line-height: 1.65;
   color: var(--text-muted);
-  max-width: 44ch;
-  justify-self: end;
-  margin: 0;
 }
 
-.ca-route-metrics {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--hairline-border);
-  border-bottom: 1px solid var(--hairline-border);
+.flyward-path-canvas {
+  width: min(92%, 1320px);
+  margin: clamp(4.5rem, 8vw, 7.5rem) auto 0;
+  position: relative;
+}
+
+.flyward-topo-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.flyward-topo-contour {
+  fill: none;
+  stroke: var(--hairline-border);
+  stroke-width: 1;
+}
+
+.flyward-gold-path {
+  fill: none;
+  stroke: var(--primary-gold);
+  stroke-width: 1.75;
+}
+
+.flyward-step {
+  position: relative;
+  z-index: 2;
+  width: min(440px, 44vw);
   border-radius: 0;
 }
 
-.ca-route-metric {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 2.5vw, 2rem);
+.flyward-step.is-step-1 {
+  margin-left: auto;
+  margin-right: 4%;
+}
+
+.flyward-step.is-step-2 {
+  margin-left: 4%;
+  margin-top: -6rem;
+}
+
+.flyward-step.is-step-3 {
+  margin-left: auto;
+  margin-right: 6%;
+  margin-top: -4rem;
+}
+
+.flyward-step.is-step-4 {
+  margin-left: 8%;
+  margin-top: -4rem;
+}
+
+.flyward-step-media {
+  position: relative;
+  width: 100%;
   border-radius: 0;
 }
 
-.ca-route-metric + .ca-route-metric {
-  border-left: 1px solid var(--hairline-border);
-}
-
-.ca-route-metric-value {
-  font-family: var(--font-sans);
-  font-weight: 200;
-  font-size: clamp(2.8rem, 4.8vw, 4.5rem);
-  line-height: 1;
-  color: var(--text-main);
-  font-variant-numeric: tabular-nums;
-}
-
-.ca-route-metric-label {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--primary-gold);
-}
-
-/* Tríptico Fotográfico Asimétrico con Parallax Multicapa */
-.ca-route-collage {
+.flyward-step-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--text-main);
+  color: var(--bg-base);
   display: grid;
-  grid-template-columns: 1fr 0.85fr 1.15fr;
-  gap: clamp(1.5rem, 3.5vw, 3.5rem);
-  align-items: start;
-  margin-top: clamp(4rem, 7vw, 6.5rem);
+  place-items: center;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  z-index: 4;
 }
 
-.ca-route-photo {
+.flyward-step-fig {
   margin: 0;
   width: 100%;
+  aspect-ratio: 4 / 5;
   border-radius: 0;
   overflow: hidden;
   background-color: var(--bg-base);
-  will-change: transform, clip-path;
 }
 
-.ca-route-photo.is-photo-1 {
-  aspect-ratio: 3 / 4;
-  margin-top: 0;
-}
-
-.ca-route-photo.is-photo-2 {
-  aspect-ratio: 4 / 5;
-  margin-top: clamp(3.5rem, 6vw, 6rem);
-}
-
-.ca-route-photo.is-photo-3 {
-  aspect-ratio: 16 / 10;
-  margin-top: clamp(1.5rem, 3vw, 3rem);
-}
-
-.ca-route-photo img {
+.flyward-step-fig img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -5221,79 +5231,133 @@ h1 em, h2 em, h3 em,
   border-radius: 0;
 }
 
-/* Retícula Editorial Abierta 2x2 de 4 Pasos */
-.ca-route-steps-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  column-gap: clamp(3rem, 6vw, 7rem);
-  row-gap: 0;
-  margin-top: clamp(4.5rem, 8vw, 7rem);
-}
-
-.ca-route-step {
-  border-top: 1px solid var(--hairline-border);
-  padding-block: 2rem 2.5rem;
-  background: transparent;
-  border-radius: 0;
-}
-
-.ca-route-step-num {
-  display: inline-block;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.35rem;
-  color: var(--primary-gold);
-  margin-bottom: 0.75rem;
-}
-
-.ca-route-step-title {
+.flyward-step-title {
   font-family: var(--font-serif);
   font-weight: 300;
-  font-size: clamp(1.65rem, 2.4vw, 2.25rem);
+  font-size: clamp(1.75rem, 2.5vw, 2.3rem);
   line-height: 1.15;
   color: var(--text-main);
-  margin: 0 0 0.75rem 0;
+  margin: 1.35rem 0 0.65rem 0;
 }
 
-.ca-route-step-desc {
+.flyward-step-desc {
   font-family: var(--font-sans);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   line-height: 1.65;
   color: var(--text-muted);
-  max-width: 46ch;
   margin: 0;
 }
 
-@media (max-width: 959px) {
-  .ca-route-head {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+/* Parte 2: Bloque Panorámico de Cifras sobre Paisaje Atmosférico */
+.flyward-stats-banner {
+  width: 100%;
+  min-height: 76vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  padding: clamp(5rem, 9vw, 8rem) 2rem;
+  border-radius: 0;
+}
+
+.flyward-stats-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  border-radius: 0;
+}
+
+.flyward-stats-veil {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(12, 10, 9, 0.42);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.flyward-stats-content {
+  position: relative;
+  z-index: 2;
+  width: min(92%, 1240px);
+  color: #f6f2ec;
+}
+
+.flyward-stats-heading {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  color: #f6f2ec;
+  margin: 0 0 clamp(3rem, 5vw, 4.5rem) 0;
+}
+
+.flyward-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.flyward-stat-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 0;
+}
+
+.flyward-stat-label {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 236, 0.85);
+  margin-bottom: 1rem;
+}
+
+.flyward-stat-num {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(3.4rem, 5.8vw, 5.6rem);
+  line-height: 1;
+  color: #f6f2ec;
+  font-variant-numeric: tabular-nums;
+}
+
+.flyward-stat-star {
+  color: var(--primary-gold);
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 859px) {
+  .flyward-topo-svg {
+    display: none;
   }
 
-  .ca-route-lead {
-    justify-self: start;
+  .flyward-step,
+  .flyward-step.is-step-1,
+  .flyward-step.is-step-2,
+  .flyward-step.is-step-3,
+  .flyward-step.is-step-4 {
+    width: 100%;
+    margin: 0 0 3.5rem 0;
   }
 
-  .ca-route-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .flyward-step-badge {
+    top: 12px;
+    right: 12px;
   }
 
-  .ca-route-metric + .ca-route-metric {
-    border-left: none;
-  }
-
-  .ca-route-collage {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .ca-route-photo.is-photo-2,
-  .ca-route-photo.is-photo-3 {
-    margin-top: 0;
-  }
-
-  .ca-route-steps-grid {
-    grid-template-columns: 1fr;
+  .flyward-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 1.5rem;
   }
 }
 
