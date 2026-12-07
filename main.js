@@ -1968,30 +1968,27 @@ function initScrollAnimations() {
     });
   }
 
-  const flywardStatsBanner = document.getElementById('flyward-stats-banner');
-  if (flywardStatsBanner) {
-    const statCols = gsap.utils.toArray('.flyward-stat-col', flywardStatsBanner);
-    const statNums = gsap.utils.toArray('.flyward-stat-num[data-count-target]', flywardStatsBanner);
+  // 3B. Fase 2 — Monolitos de Roca y Agua (.mineral-monoliths-section)
+  const monolithsSection = document.getElementById('mineral-monoliths');
+  if (monolithsSection) {
+    const stoneImgs = gsap.utils.toArray('.monolith-stone img', monolithsSection);
+    const waterlines = gsap.utils.toArray('.monolith-waterline', monolithsSection);
+    const revealInners = gsap.utils.toArray('.monolith-reveal-inner', monolithsSection);
+    const monolithNums = gsap.utils.toArray('.monolith-num[data-count-target]', monolithsSection);
 
-    gsap.from(statCols, {
-      y: 32,
-      opacity: 0,
-      duration: 0.9,
-      stagger: 0.12,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
+    const monolithTl = gsap.timeline({
       scrollTrigger: {
-        trigger: flywardStatsBanner,
-        start: 'top 78%',
+        trigger: monolithsSection,
+        start: 'top 80%',
         once: true,
         onEnter: () => {
-          statNums.forEach((el) => {
+          monolithNums.forEach((el) => {
             const target = parseFloat(el.getAttribute('data-count-target') || '0');
             const suffix = el.getAttribute('data-count-suffix') || '';
             const counter = { val: 0 };
             gsap.to(counter, {
               val: target,
-              duration: 1.6,
+              duration: 1.5,
               ease: 'power2.out',
               onUpdate: () => {
                 el.textContent = `${Math.round(counter.val)}${suffix}`;
@@ -2001,6 +1998,42 @@ function initScrollAnimations() {
         }
       }
     });
+
+    monolithTl
+      .fromTo(
+        stoneImgs,
+        { scale: 1.12 },
+        {
+          scale: 1,
+          duration: 1.4,
+          ease: 'power3.out',
+          stagger: 0.12,
+          clearProps: 'transform'
+        },
+        0
+      )
+      .fromTo(
+        waterlines,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 0.9,
+          ease: 'power3.inOut',
+          stagger: 0.12
+        },
+        0.15
+      )
+      .fromTo(
+        revealInners,
+        { yPercent: -115 },
+        {
+          yPercent: 0,
+          duration: 1.2,
+          ease: 'power4.out',
+          stagger: 0.15
+        },
+        0.25
+      );
   }
 
   // 4. Aparición escalonada de preguntas frecuentes (.or-faq-item)
