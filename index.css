@@ -5150,16 +5150,24 @@ h1 em, h2 em, h3 em,
   z-index: 0;
 }
 
-.flyward-topo-contour {
+.flyward-topo-base path {
   fill: none;
-  stroke: rgba(163, 117, 44, 0.16);
+  stroke: rgba(212, 175, 55, 0.12);
   stroke-width: 1;
 }
 
-.flyward-water-ripple {
+.flyward-topo-mid path {
   fill: none;
-  stroke: rgba(163, 117, 44, 0.15);
-  stroke-width: 1;
+  stroke: rgba(246, 242, 236, 0.06);
+  stroke-width: 0.75;
+}
+
+[data-theme="light"] .flyward-topo-base path {
+  stroke: rgba(163, 117, 44, 0.14);
+}
+
+[data-theme="light"] .flyward-topo-mid path {
+  stroke: rgba(42, 35, 32, 0.08);
 }
 
 .flyward-gold-path {

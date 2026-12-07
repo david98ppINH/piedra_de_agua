@@ -1930,37 +1930,57 @@ function initScrollAnimations() {
     );
   });
 
-  // 3. Recorrido en Zigzag con Trazo Topográfico + Animaciones Casa Angelina (Fase 1)
+  // 3. Recorrido en Zigzag con Mapa Topográfico Multicapa + Animaciones Casa Angelina (Fase 1)
+  const flywardSection = document.querySelector('.flyward-journey-section');
   const flywardCanvas = document.getElementById('flyward-path-canvas');
-  const flywardGoldPath = document.getElementById('flyward-gold-path');
-  const flywardTopoLayers = document.getElementById('flyward-topo-layers');
-  if (flywardCanvas && flywardGoldPath) {
-    const pathLen = flywardGoldPath.getTotalLength();
-    gsap.set(flywardGoldPath, {
+  const flywardRouteLine = document.getElementById('flyward-route-line');
+  const flywardTopoBase = document.getElementById('flyward-topo-base');
+  const flywardTopoMid = document.getElementById('flyward-topo-mid');
+  if (flywardSection && flywardCanvas && flywardRouteLine) {
+    const pathLen = flywardRouteLine.getTotalLength();
+    gsap.set(flywardRouteLine, {
       strokeDasharray: pathLen,
       strokeDashoffset: pathLen
     });
 
-    gsap.to(flywardGoldPath, {
+    gsap.to(flywardRouteLine, {
       strokeDashoffset: 0,
       ease: 'none',
       scrollTrigger: {
-        trigger: flywardCanvas,
-        start: 'top 75%',
-        end: 'bottom 65%',
+        trigger: flywardSection,
+        start: 'top 65%',
+        end: 'bottom 70%',
         scrub: 0.6
       }
     });
 
-    if (flywardTopoLayers) {
+    // Parallax diferencial opuesto entre capas topográficas
+    if (flywardTopoBase) {
       gsap.fromTo(
-        flywardTopoLayers,
-        { yPercent: -4 },
+        flywardTopoBase,
+        { yPercent: -5 },
         {
-          yPercent: 4,
+          yPercent: 5,
           ease: 'none',
           scrollTrigger: {
-            trigger: flywardCanvas,
+            trigger: flywardSection,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
+          }
+        }
+      );
+    }
+
+    if (flywardTopoMid) {
+      gsap.fromTo(
+        flywardTopoMid,
+        { yPercent: 4 },
+        {
+          yPercent: -4,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: flywardSection,
             start: 'top bottom',
             end: 'bottom top',
             scrub: true

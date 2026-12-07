@@ -411,6 +411,59 @@
 
     <!-- PARTE 1 — RECORRIDO EN ZIGZAG DE 4 PASOS CON TRAZO TOPOGRÁFICO (.flyward-journey-section) -->
     <section class="flyward-journey-section" id="ritual-proceso" aria-label="Cómo funciona tu ritual termal">
+      <!-- Mapa Topográfico Orgánico Multicapa de Borde a Borde -->
+      <svg class="flyward-topo-svg" viewBox="0 0 1440 2600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <!-- Capa Base: 18 Curvas de Nivel Topográficas Sinuosas y Anidadas en 4 Núcleos -->
+        <g id="flyward-topo-base" class="flyward-topo-base">
+          <!-- Núcleo 1 (Cuadrante Superior Izquierdo — frente al Paso 1) -->
+          <path d="M-120 340 C 80 210, 290 250, 440 370 C 570 475, 520 690, 340 760 C 170 825, -40 740, -120 620" />
+          <path d="M-120 308 C 95 170, 320 215, 480 345 C 625 460, 565 715, 365 795 C 180 870, -35 775, -120 655" />
+          <path d="M-120 278 C 110 132, 355 182, 522 322 C 680 448, 612 742, 392 832 C 192 915, -30 812, -120 690" />
+          <path d="M-120 248 C 125 96, 392 150, 565 298 C 735 438, 660 770, 420 868 C 205 958, -22 848, -120 726" />
+          <path d="M-120 216 C 142 60, 430 118, 610 274 C 792 428, 708 800, 450 906 C 218 1002, -14 886, -120 764" />
+
+          <!-- Núcleo 2 (Cuadrante Medio Derecho — frente al Paso 2) -->
+          <path d="M1560 780 C 1340 670, 1080 730, 960 880 C 850 1020, 920 1230, 1110 1290 C 1290 1345, 1460 1260, 1560 1140" />
+          <path d="M1560 748 C 1325 632, 1048 696, 920 856 C 802 1005, 878 1258, 1082 1324 C 1278 1386, 1455 1295, 1560 1174" />
+          <path d="M1560 716 C 1308 594, 1014 662, 878 832 C 752 992, 834 1288, 1054 1358 C 1264 1426, 1450 1332, 1560 1210" />
+          <path d="M1560 684 C 1290 556, 980 628, 836 808 C 702 978, 790 1318, 1024 1392 C 1250 1466, 1444 1368, 1560 1246" />
+          <path d="M1560 650 C 1272 518, 945 594, 792 782 C 650 964, 744 1348, 992 1428 C 1236 1506, 1438 1406, 1560 1282" />
+
+          <!-- Núcleo 3 (Cuadrante Inferior Izquierdo — frente al Paso 3) -->
+          <path d="M-120 1460 C 90 1350, 320 1410, 450 1545 C 565 1665, 510 1865, 330 1930 C 165 1990, -30 1905, -120 1790" />
+          <path d="M-120 1428 C 106 1312, 352 1376, 490 1520 C 614 1648, 554 1894, 358 1964 C 178 2030, -24 1940, -120 1824" />
+          <path d="M-120 1396 C 122 1274, 386 1342, 532 1495 C 664 1632, 600 1924, 388 2000 C 192 2070, -18 1976, -120 1860" />
+          <path d="M-120 1364 C 140 1236, 420 1308, 574 1470 C 714 1616, 646 1954, 418 2036 C 206 2110, -10 2012, -120 1896" />
+
+          <!-- Núcleo 4 (Cuadrante Inferior Derecho — frente al Paso 4) -->
+          <path d="M1560 1980 C 1340 1875, 1110 1930, 985 2065 C 870 2190, 930 2385, 1115 2445 C 1290 2500, 1460 2420, 1560 2305" />
+          <path d="M1560 1948 C 1324 1838, 1076 1896, 944 2040 C 820 2174, 886 2414, 1086 2478 C 1276 2540, 1454 2456, 1560 2340" />
+          <path d="M1560 1916 C 1306 1800, 1042 1862, 902 2015 C 770 2158, 840 2444, 1056 2514 C 1262 2580, 1448 2492, 1560 2376" />
+          <path d="M1560 1884 C 1288 1762, 1006 1828, 860 1990 C 720 2142, 794 2474, 1026 2548 C 1248 2620, 1442 2528, 1560 2412" />
+        </g>
+
+        <!-- Capa Media: 10 Vetas Secundarias Finas Entrelazadas -->
+        <g id="flyward-topo-mid" class="flyward-topo-mid">
+          <path d="M-80 120 C 310 240, 620 80, 960 220 C 1180 310, 1340 210, 1520 140" />
+          <path d="M-60 460 C 280 580, 580 390, 920 510 C 1160 595, 1320 490, 1520 430" />
+          <path d="M-80 740 C 260 640, 560 850, 880 710 C 1120 605, 1310 730, 1520 670" />
+          <path d="M-60 1030 C 300 1150, 610 960, 950 1090 C 1180 1175, 1340 1060, 1520 1010" />
+          <path d="M-80 1290 C 250 1190, 560 1400, 900 1260 C 1140 1160, 1320 1280, 1520 1220" />
+          <path d="M-60 1590 C 290 1710, 600 1520, 940 1650 C 1180 1740, 1340 1620, 1520 1560" />
+          <path d="M-80 1860 C 260 1760, 580 1970, 920 1830 C 1150 1735, 1330 1850, 1520 1790" />
+          <path d="M-60 2140 C 310 2250, 620 2070, 960 2190 C 1190 2270, 1350 2160, 1520 2110" />
+          <path d="M-80 2380 C 280 2290, 590 2480, 930 2350 C 1160 2260, 1340 2370, 1520 2320" />
+          <path d="M-60 2540 C 300 2460, 640 2610, 980 2500 C 1200 2430, 1360 2530, 1520 2480" />
+        </g>
+
+        <!-- Capa Protagonista: Trazo Dorado Continuo de Ruta (1 -> 2 -> 3 -> 4) -->
+        <path
+          id="flyward-route-line"
+          class="flyward-gold-path"
+          d="M 1050 420 C 1050 760, 380 740, 380 1090 C 380 1440, 1020 1420, 1020 1770 C 1020 2110, 410 2090, 410 2440"
+        />
+      </svg>
+
       <header class="flyward-journey-head">
         <span class="flyward-eyebrow">TU CAMINO AL BIENESTAR</span>
         <h2 class="flyward-title">Tu ruta hacia una <em>relajación profunda</em> y duradera.</h2>
@@ -420,39 +473,6 @@
       </header>
 
       <div class="flyward-path-canvas" id="flyward-path-canvas">
-        <!-- SVG Topográfico de Fondo + Ondas de Agua + Trazo Dorado Animado -->
-        <svg class="flyward-topo-svg" viewBox="0 0 1200 1900" preserveAspectRatio="none" aria-hidden="true">
-          <g class="flyward-topo-layers" id="flyward-topo-layers">
-            <!-- 6 Curvas de Nivel Topográficas Orgánicas -->
-            <path class="flyward-topo-contour" d="M-80 180 C 240 90, 440 310, 760 210 C 980 140, 1120 280, 1280 190" />
-            <path class="flyward-topo-contour" d="M-60 470 C 260 360, 480 610, 820 490 C 1030 415, 1140 540, 1290 460" />
-            <path class="flyward-topo-contour" d="M-90 790 C 210 680, 520 930, 860 770 C 1060 680, 1150 830, 1280 750" />
-            <path class="flyward-topo-contour" d="M-70 1120 C 220 1010, 490 1260, 830 1100 C 1030 1005, 1140 1170, 1290 1080" />
-            <path class="flyward-topo-contour" d="M-80 1450 C 240 1330, 530 1580, 880 1420 C 1060 1340, 1150 1490, 1280 1400" />
-            <path class="flyward-topo-contour" d="M-60 1760 C 250 1640, 540 1860, 900 1720 C 1080 1650, 1160 1790, 1290 1700" />
-
-            <!-- Grupo 1: Ondas Concéntricas de Agua (Izquierda frente al Paso 1) -->
-            <circle class="flyward-water-ripple" cx="260" cy="280" r="55" />
-            <circle class="flyward-water-ripple" cx="260" cy="280" r="95" />
-            <circle class="flyward-water-ripple" cx="260" cy="280" r="135" />
-
-            <!-- Grupo 2: Ondas Concéntricas de Agua (Derecha frente al Paso 2) -->
-            <circle class="flyward-water-ripple" cx="940" cy="760" r="60" />
-            <circle class="flyward-water-ripple" cx="940" cy="760" r="105" />
-            <circle class="flyward-water-ripple" cx="940" cy="760" r="150" />
-
-            <!-- Grupo 3: Ondas Concéntricas de Agua (Izquierda frente al Paso 3) -->
-            <circle class="flyward-water-ripple" cx="270" cy="1260" r="55" />
-            <circle class="flyward-water-ripple" cx="270" cy="1260" r="95" />
-            <circle class="flyward-water-ripple" cx="270" cy="1260" r="135" />
-          </g>
-
-          <path
-            id="flyward-gold-path"
-            class="flyward-gold-path"
-            d="M 880 120 C 880 390, 310 380, 310 660 C 310 940, 860 920, 860 1190 C 860 1460, 340 1450, 340 1760"
-          />
-        </svg>
 
         <!-- Paso 1 (Derecha) -->
         <article class="flyward-step is-step-1">
