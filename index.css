@@ -5082,7 +5082,7 @@ h1 em, h2 em, h3 em,
 
 /* 4. Sección Recorrido en Zigzag con Trazo Topográfico + Cierre Panorámico de Cifras (Estilo Flyward) */
 .flyward-journey-section {
-  background-color: #3d3028;
+  background-color: #e3d7c8;
   padding-block: clamp(6rem, 11vw, 11rem);
   position: relative;
   overflow: hidden;
@@ -5104,7 +5104,7 @@ h1 em, h2 em, h3 em,
   font-size: 0.7rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--primary-gold);
+  color: #9a6b25;
 }
 
 .flyward-title {
@@ -5116,12 +5116,12 @@ h1 em, h2 em, h3 em,
   font-weight: 300;
   font-size: clamp(2.4rem, 4.4vw, 4.2rem);
   line-height: 1.06;
-  color: #f6f2ec;
+  color: #2a2320;
 }
 
 .flyward-title em {
   font-style: italic;
-  color: var(--primary-gold);
+  color: #9a6b25;
 }
 
 .flyward-subtitle {
@@ -5132,7 +5132,7 @@ h1 em, h2 em, h3 em,
   font-family: var(--font-sans);
   font-size: var(--fs-body);
   line-height: 1.65;
-  color: rgba(246, 242, 236, 0.78);
+  color: rgba(42, 35, 32, 0.78);
 }
 
 .flyward-path-canvas {
@@ -5152,13 +5152,13 @@ h1 em, h2 em, h3 em,
 
 .flyward-topo-contour {
   fill: none;
-  stroke: rgba(246, 242, 236, 0.08);
+  stroke: rgba(42, 35, 32, 0.08);
   stroke-width: 1;
 }
 
 .flyward-gold-path {
   fill: none;
-  stroke: var(--primary-gold);
+  stroke: #9a6b25;
   stroke-width: 1.5;
 }
 
@@ -5200,8 +5200,7 @@ h1 em, h2 em, h3 em,
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background-color: #2a201b;
-  border: 1px solid var(--primary-gold);
+  background-color: #2a2320;
   color: #f6f2ec;
   display: grid;
   place-items: center;
@@ -5242,7 +5241,7 @@ h1 em, h2 em, h3 em,
   font-weight: 300;
   font-size: clamp(1.75rem, 2.5vw, 2.3rem);
   line-height: 1.15;
-  color: #f6f2ec;
+  color: #2a2320;
   margin: 1.35rem 0 0.65rem 0;
 }
 
@@ -5250,7 +5249,7 @@ h1 em, h2 em, h3 em,
   font-family: var(--font-sans);
   font-size: 0.96rem;
   line-height: 1.65;
-  color: rgba(246, 242, 236, 0.78);
+  color: rgba(42, 35, 32, 0.78);
   margin: 0;
 }
 
@@ -5294,9 +5293,9 @@ h1 em, h2 em, h3 em,
   height: 110px;
   z-index: 6;
   pointer-events: none;
-  background-color: #3d3028;
-  filter: blur(14px);
-  opacity: 0.92;
+  background-color: #e3d7c8;
+  filter: blur(18px);
+  opacity: 0.9;
 }
 
 .flyward-stage-bg {
