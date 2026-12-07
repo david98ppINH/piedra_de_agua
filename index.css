@@ -5150,7 +5150,7 @@ h1 em, h2 em, h3 em,
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  z-index: 6;
+  z-index: 7;
 }
 
 .flyward-topo-contour {
@@ -5278,26 +5278,24 @@ h1 em, h2 em, h3 em,
 
 .flyward-mountain-crest {
   position: absolute;
-  top: -1px;
-  left: 0;
-  width: 100%;
-  height: clamp(80px, 10vw, 145px);
-  z-index: 6;
+  left: -3%;
+  width: 106%;
+  height: clamp(90px, 11vw, 160px);
   pointer-events: none;
   display: block;
 }
 
-.stage-mist-top {
-  position: absolute;
-  top: -24px;
-  left: -5%;
-  width: 110%;
-  height: 72px;
-  z-index: 4;
-  pointer-events: none;
-  background-color: var(--bg-base);
-  filter: blur(24px);
-  opacity: 0.88;
+.mountain-crest-main {
+  top: -8px;
+  z-index: 5;
+  filter: blur(6px);
+}
+
+.mountain-crest-blur {
+  top: 22px;
+  z-index: 6;
+  filter: blur(22px);
+  opacity: 0.92;
 }
 
 .stage-mist-bottom {
