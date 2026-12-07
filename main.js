@@ -1294,7 +1294,9 @@ function initScrollAnimations() {
         start: 'top top',
         end: '+=260%',
         pin: true,
+        pinSpacing: true,
         scrub: 0.6,
+        invalidateOnRefresh: true,
         onUpdate: (self) => {
           if (isProgrammaticScroll) return;
           const idx = Math.min(totalExp - 1, Math.floor(self.progress * totalExp));
@@ -1349,6 +1351,7 @@ function initScrollAnimations() {
             start: 'top top',
             end: '+=220%',
             pin: true,
+            pinSpacing: true,
             scrub: 0.9,
             invalidateOnRefresh: true
           }
@@ -1356,6 +1359,10 @@ function initScrollAnimations() {
       );
     });
   }
+
+  window.addEventListener('load', () => {
+    ScrollTrigger.refresh();
+  });
 
   /* ------------------------------------------
      5C. ACTO 4 — BANDA PANORÁMICA FULL-BLEED (LEGACY IF PRESENT)

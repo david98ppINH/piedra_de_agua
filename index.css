@@ -2977,44 +2977,54 @@ html.ca-gsap-active .place-fig {
    PASO 3 DE 5 — ACTO 3: ESCAPARATE DE EXPERIENCIAS 66/34 SIN CAJAS
    (.ca-experiences-pin · ZERO GRADIENTS · PURE var(--bg-base))
    ========================================== */
-.ca-experiences-pin {
+.ca-experiences-pin,
+#experiencias {
   background-color: var(--bg-base);
   position: relative;
+  z-index: 2;
   width: 100%;
   overflow: hidden;
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.5rem;
   padding-block: clamp(4.5rem, 8vw, 6.5rem);
+  border-radius: 0;
 }
 
 @media (min-width: 960px) {
-  .ca-experiences-pin {
+  .ca-experiences-pin,
+  #experiencias {
+    min-height: 100svh;
     height: 100svh;
     padding-block: 0;
-    grid-template-columns: 66fr 34fr;
+    display: grid;
+    grid-template-columns: 62fr 38fr;
     gap: 0;
     align-items: center;
+    background-color: var(--bg-base);
+    position: relative;
+    z-index: 2;
   }
 }
 
-/* Columna Izquierda: Visor Fotográfico Full-Bleed Lateral (66%) */
+/* Columna Izquierda: Visor Fotográfico Full-Bleed Lateral (62%) */
 .ca-exp-stage {
   width: 100%;
-  height: 54vh;
-  min-height: 320px;
+  height: 78vh;
+  min-height: 520px;
   margin-left: 0;
   border-radius: 0;
   border: none;
   box-shadow: none;
   overflow: hidden;
   position: relative;
-  background-color: #0c0a09;
+  background-color: var(--bg-base);
 }
 
 @media (min-width: 960px) {
   .ca-exp-stage {
-    height: 80vh;
+    width: 100%;
+    height: 78vh;
     min-height: 520px;
   }
 }
@@ -3029,6 +3039,7 @@ html.ca-gsap-active .place-fig {
   clip-path: inset(100% 0% 0% 0%);
   z-index: 1;
   will-change: clip-path;
+  border-radius: 0;
 }
 
 .ca-exp-media.is-active {
@@ -3040,7 +3051,9 @@ html.ca-gsap-active .place-fig {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
+  border-radius: 0;
   will-change: transform;
 }
 
@@ -7068,6 +7081,22 @@ h1 em, h2 em, h3 em,
 .ca-extras-pinned *,
 .ca-extras-pinned img {
   border-radius: 0 !important;
+}
+
+.ca-extras-watermark {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: clamp(6rem, 14vw, 14rem);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: rgba(var(--primary-gold-rgb), 0.08);
+  position: absolute;
+  top: 10vh;
+  left: 4vw;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
 }
 
 .ca-extras-header {
