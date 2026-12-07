@@ -1338,9 +1338,10 @@ function initScrollAnimations() {
   const oreluneStage = document.getElementById('orelune-pinned-stage');
   if (oreluneStage) {
     const oreluneFrame = document.getElementById('orelune-frame');
-    const oreluneSlides = gsap.utils.toArray('.orelune-slide', oreluneStage);
+    const oreluneBgSlides = gsap.utils.toArray('.orelune-bg-slide', oreluneStage);
+    const oreluneDetailLayers = gsap.utils.toArray('.orelune-detail-layer', oreluneStage);
     const oreluneTabs = gsap.utils.toArray('.orelune-nav-item', oreluneStage);
-    const totalOreluneSteps = oreluneSlides.length;
+    const totalOreluneSteps = oreluneBgSlides.length;
 
     let activeOreluneStep = 0;
     let oreluneTrigger = null;
@@ -1351,6 +1352,28 @@ function initScrollAnimations() {
       [0.45, 0.72],
       [0.72, 1]
     ];
+
+    const syncDetailClips = () => {
+      oreluneDetailLayers.forEach((layer, i) => {
+        const rect = layer.getBoundingClientRect();
+        if (!rect.height) return;
+
+        let topClip = 0;
+        if (i > 0 && oreluneBgSlides[i]) {
+          const yCutIn = oreluneBgSlides[i].getBoundingClientRect().top;
+          topClip = Math.max(0, Math.min(100, ((yCutIn - rect.top) / rect.height) * 100));
+        }
+
+        let bottomClip = 0;
+        if (i < totalOreluneSteps - 1 && oreluneBgSlides[i + 1]) {
+          const yCutOut = oreluneBgSlides[i + 1].getBoundingClientRect().top;
+          const nextTopClip = Math.max(0, Math.min(100, ((yCutOut - rect.top) / rect.height) * 100));
+          bottomClip = 100 - nextTopClip;
+        }
+
+        layer.style.clipPath = `inset(${topClip}% 0% ${bottomClip}% 0%)`;
+      });
+    };
 
     const updateProgressLines = (globalProgress, activeIdx) => {
       oreluneTabs.forEach((tab, i) => {
@@ -1380,20 +1403,20 @@ function initScrollAnimations() {
         tab.classList.toggle('is-active', isActive);
         tab.setAttribute('aria-current', isActive ? 'true' : 'false');
       });
+
+      oreluneDetailLayers.forEach((layer, i) => {
+        layer.classList.toggle('is-active', i === idx);
+      });
     };
 
     const oreluneMM = gsap.matchMedia();
     oreluneMM.add('(min-width: 960px)', () => {
-      oreluneSlides.forEach((slide, i) => {
+      oreluneBgSlides.forEach((slide, i) => {
         gsap.set(slide, {
           yPercent: i === 0 ? 0 : 100,
           scale: 1,
           zIndex: i + 1
         });
-        const detail = slide.querySelector('.orelune-slide-detail');
-        if (detail) {
-          gsap.set(detail, { y: i === 0 ? 0 : 36, opacity: 1 });
-        }
       });
 
       const tl = gsap.timeline({
@@ -1414,6 +1437,7 @@ function initScrollAnimations() {
             else stepIdx = 0;
             setOreluneHud(stepIdx);
             updateProgressLines(p, stepIdx);
+            syncDetailClips();
           }
         }
       });
@@ -1432,15 +1456,12 @@ function initScrollAnimations() {
         0
       );
 
-      // Fases 2-4 (18% -> 100%): Telón ascendente conjunto (imagen + texto) con parallax interno
+      // Fases 2-4 (18% -> 100%): Telón ascendente de fotografías con guillotina clip-path sincronizada
       for (let i = 1; i < totalOreluneSteps; i++) {
         const label = `step-${i}`;
-        const prevDetail = oreluneSlides[i - 1].querySelector('.orelune-slide-detail');
-        const nextDetail = oreluneSlides[i].querySelector('.orelune-slide-detail');
-
         tl.addLabel(label);
         tl.to(
-          oreluneSlides[i],
+          oreluneBgSlides[i],
           {
             yPercent: 0,
             ease: 'none',
@@ -1449,7 +1470,7 @@ function initScrollAnimations() {
           label
         );
         tl.to(
-          oreluneSlides[i - 1],
+          oreluneBgSlides[i - 1],
           {
             scale: 0.96,
             ease: 'none',
@@ -1457,30 +1478,9 @@ function initScrollAnimations() {
           },
           label
         );
-        if (nextDetail) {
-          tl.to(
-            nextDetail,
-            {
-              y: 0,
-              ease: 'none',
-              duration: 1.35
-            },
-            label
-          );
-        }
-        if (prevDetail) {
-          tl.to(
-            prevDetail,
-            {
-              y: -28,
-              opacity: 0.25,
-              ease: 'none',
-              duration: 1.35
-            },
-            label
-          );
-        }
       }
+
+      syncDetailClips();
 
       return () => {
         oreluneTrigger = null;
@@ -1498,8 +1498,11 @@ function initScrollAnimations() {
             (oreluneTrigger.end - oreluneTrigger.start) * (stepScrollAnchors[idx] || 0);
           window.scrollTo({ top: targetY, behavior: 'smooth' });
         } else {
-          oreluneSlides.forEach((slide, i) => {
+          oreluneBgSlides.forEach((slide, i) => {
             gsap.set(slide, { yPercent: i === idx ? 0 : 100, zIndex: i === idx ? 5 : 1 });
+          });
+          oreluneDetailLayers.forEach((layer, i) => {
+            layer.style.clipPath = i === idx ? 'inset(0% 0% 0% 0%)' : 'inset(100% 0% 0% 0%)';
           });
           setOreluneHud(idx);
         }

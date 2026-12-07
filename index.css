@@ -3040,7 +3040,7 @@ html.ca-gsap-active .place-fig {
   will-change: width, height;
 }
 
-.orelune-slide {
+.orelune-bg-slide {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -3050,7 +3050,7 @@ html.ca-gsap-active .place-fig {
   will-change: transform;
 }
 
-.orelune-slide img {
+.orelune-bg-slide img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -3072,8 +3072,8 @@ html.ca-gsap-active .place-fig {
 
 .orelune-hud-nav,
 .orelune-hud-nav *,
-.orelune-slide-detail,
-.orelune-slide-detail * {
+.orelune-detail-layer,
+.orelune-detail-layer * {
   text-shadow: none !important;
   box-shadow: none !important;
 }
@@ -3150,15 +3150,25 @@ html.ca-gsap-active .place-fig {
   background-color: rgba(246, 242, 236, 0.45);
 }
 
-/* Detalle Derecho Acoplado Dentro de Cada Slide */
-.orelune-slide-detail {
+/* Capa B: 4 Bloques de Detalle Derecho Fijos Recortados por Clip-Path */
+.orelune-detail-layer {
   position: absolute;
   right: clamp(2rem, 5vw, 5rem);
   bottom: clamp(2.5rem, 6vh, 5rem);
-  z-index: 3;
+  z-index: 15;
   width: min(470px, 42vw);
   color: #f6f2ec;
-  will-change: transform, opacity;
+  pointer-events: none;
+  clip-path: inset(100% 0% 0% 0%);
+  will-change: clip-path;
+}
+
+.orelune-detail-layer[data-step="0"] {
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+.orelune-detail-layer.is-active {
+  pointer-events: auto;
 }
 
 .orelune-hud-title {
@@ -3228,7 +3238,7 @@ html.ca-gsap-active .place-fig {
     min-height: 480px;
   }
 
-  .orelune-slide-detail {
+  .orelune-detail-layer {
     left: 1.5rem;
     right: 1.5rem;
     bottom: 1.75rem;
