@@ -421,66 +421,97 @@
       </header>
 
       <div class="flyward-path-canvas" id="flyward-path-canvas">
-        <!-- SVG Topográfico de Fondo + Trazo Dorado Animado -->
-        <svg class="flyward-topo-svg" viewBox="0 0 1200 1900" preserveAspectRatio="none" aria-hidden="true">
-          <path class="flyward-topo-contour" d="M-80 240 C 260 120, 420 420, 740 310 C 980 220, 1120 380, 1280 260" />
-          <path class="flyward-topo-contour" d="M-60 680 C 220 560, 520 820, 860 660 C 1060 570, 1150 720, 1290 640" />
-          <path class="flyward-topo-contour" d="M-90 1160 C 180 1040, 480 1320, 820 1140 C 1020 1040, 1140 1220, 1280 1120" />
-          <path class="flyward-topo-contour" d="M-70 1620 C 240 1480, 540 1760, 900 1580 C 1080 1490, 1160 1640, 1280 1540" />
+        <!-- Hilo de Oro Vivo con Curvas Topográficas Sutiles (z-index: 1, detrás de fotos) -->
+        <svg class="flyward-topo-svg" viewBox="0 0 1200 2200" preserveAspectRatio="none" aria-hidden="true">
+          <path class="flyward-topo-contour" d="M-80 280 C 260 160, 420 460, 740 350 C 980 260, 1120 420, 1280 300" />
+          <path class="flyward-topo-contour" d="M-60 820 C 220 700, 520 960, 860 800 C 1060 710, 1150 860, 1290 780" />
+          <path class="flyward-topo-contour" d="M-90 1380 C 180 1260, 480 1540, 820 1360 C 1020 1260, 1140 1440, 1280 1340" />
+          <path class="flyward-topo-contour" d="M-70 1900 C 240 1760, 540 2040, 900 1860 C 1080 1770, 1160 1920, 1280 1820" />
           <path
             id="flyward-gold-path"
             class="flyward-gold-path"
-            d="M 880 120 C 880 390, 310 380, 310 660 C 310 940, 860 920, 860 1190 C 860 1460, 340 1450, 340 1740 C 340 1890, 610 1910, 720 2050"
+            d="M 380 120 C 380 460, 920 440, 920 780 C 920 1120, 420 1100, 420 1440 C 420 1780, 820 1760, 720 2320"
           />
         </svg>
 
-        <!-- Paso 1 (Derecha) -->
-        <article class="flyward-step is-step-1">
-          <div class="flyward-step-media">
-            <span class="flyward-step-badge" aria-hidden="true">1</span>
-            <figure class="flyward-step-fig">
-              <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp" alt="Elige tu ritual — Circuito Termal" loading="lazy">
-            </figure>
-          </div>
-          <h3 class="flyward-step-title">Elige tu ritual</h3>
-          <p class="flyward-step-desc">Explora nuestros circuitos termales, cuevas subterráneas, lodoterapia y masajes geotermales.</p>
-        </article>
+        <!-- Retícula Asimétrica de 12 Columnas (Broken Grid) -->
+        <div class="flyward-broken-grid">
+          <!-- Estación 01: Reserva tu momento (Izquierda, 3/4) -->
+          <article class="flyward-step is-station-1">
+            <span class="flyward-carved-word" aria-hidden="true">ORIGEN</span>
+            <div class="flyward-step-media">
+              <span class="flyward-step-badge" aria-hidden="true">01</span>
+              <figure class="flyward-step-fig">
+                <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_35_Home-Spa.webp" alt="Reserva tu momento — Spa Piedra de Agua" loading="lazy">
+              </figure>
+            </div>
+            <div class="flyward-step-copy is-offset-copy">
+              <div class="flyward-step-meta">
+                <span class="flyward-meta-rule" aria-hidden="true"></span>
+                <span class="flyward-meta-tag">01 &middot; RESERVA PRIVADA &middot; 365 DÍAS</span>
+              </div>
+              <h3 class="flyward-step-title">Reserva tu momento</h3>
+              <p class="flyward-step-desc">Agenda el horario ideal para ti, en pareja o en grupo, con atención todos los días del año.</p>
+            </div>
+          </article>
 
-        <!-- Paso 2 (Izquierda) -->
-        <article class="flyward-step is-step-2">
-          <div class="flyward-step-media">
-            <span class="flyward-step-badge" aria-hidden="true">2</span>
-            <figure class="flyward-step-fig">
-              <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_35_Home-Spa.webp" alt="Reserva tu momento — Spa Piedra de Agua" loading="lazy">
-            </figure>
-          </div>
-          <h3 class="flyward-step-title">Reserva tu momento</h3>
-          <p class="flyward-step-desc">Agenda el horario ideal para ti, en pareja o en grupo, con atención todos los días del año.</p>
-        </article>
+          <!-- Estación 02: Elige tu ritual (Derecha elevada, 16/10) -->
+          <article class="flyward-step is-station-2">
+            <span class="flyward-carved-word" aria-hidden="true">RITUAL</span>
+            <div class="flyward-step-media">
+              <span class="flyward-step-badge" aria-hidden="true">02</span>
+              <figure class="flyward-step-fig">
+                <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp" alt="Elige tu ritual — Circuito Termal" loading="lazy">
+              </figure>
+            </div>
+            <div class="flyward-step-copy">
+              <div class="flyward-step-meta">
+                <span class="flyward-meta-rule" aria-hidden="true"></span>
+                <span class="flyward-meta-tag">02 &middot; CIRCUITO SUBTERRÁNEO &middot; 41°C</span>
+              </div>
+              <h3 class="flyward-step-title">Elige tu ritual</h3>
+              <p class="flyward-step-desc">Explora nuestros circuitos termales, cuevas subterráneas, lodoterapia y masajes geotermales.</p>
+            </div>
+          </article>
 
-        <!-- Paso 3 (Derecha) -->
-        <article class="flyward-step is-step-3">
-          <div class="flyward-step-media">
-            <span class="flyward-step-badge" aria-hidden="true">3</span>
-            <figure class="flyward-step-fig">
-              <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp" alt="Llega y desconecta — Cuevas Subterráneas" loading="lazy">
-            </figure>
-          </div>
-          <h3 class="flyward-step-title">Llega y desconecta</h3>
-          <p class="flyward-step-desc">Deja atrás el ruido de la ciudad entre vapor de eucalipto, piedra volcánica y agua caliente natural.</p>
-        </article>
+          <!-- Estación 03: Sumérgete sin prisa (Izquierda centro, 4/5) -->
+          <article class="flyward-step is-station-3">
+            <span class="flyward-carved-word" aria-hidden="true">INMERSIÓN</span>
+            <div class="flyward-step-media">
+              <span class="flyward-step-badge" aria-hidden="true">03</span>
+              <figure class="flyward-step-fig">
+                <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp" alt="Sumérgete sin prisa — Cuevas Subterráneas" loading="lazy">
+              </figure>
+            </div>
+            <div class="flyward-step-copy">
+              <div class="flyward-step-meta">
+                <span class="flyward-meta-rule" aria-hidden="true"></span>
+                <span class="flyward-meta-tag">03 &middot; LODOS &amp; SALES MINERALES</span>
+              </div>
+              <h3 class="flyward-step-title">Sumérgete sin prisa</h3>
+              <p class="flyward-step-desc">Deja atrás el ruido de la ciudad entre vapor de eucalipto, piedra volcánica y agua caliente natural.</p>
+            </div>
+          </article>
 
-        <!-- Paso 4 (Izquierda) -->
-        <article class="flyward-step is-step-4">
-          <div class="flyward-step-media">
-            <span class="flyward-step-badge" aria-hidden="true">4</span>
-            <figure class="flyward-step-fig">
-              <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp" alt="Renueva tu energía — Libélula Restaurante" loading="lazy">
-            </figure>
-          </div>
-          <h3 class="flyward-step-title">Renueva tu energía</h3>
-          <p class="flyward-step-desc">Completa tu jornada en Libélula Restaurante y lleva nuestra cosmética volcánica a tu hogar.</p>
-        </article>
+          <!-- Estación 04: Renueva tu energía (Derecha, 16/9) -->
+          <article class="flyward-step is-station-4">
+            <span class="flyward-carved-word" aria-hidden="true">CALMA</span>
+            <div class="flyward-step-media">
+              <span class="flyward-step-badge" aria-hidden="true">04</span>
+              <figure class="flyward-step-fig">
+                <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp" alt="Renueva tu energía — Libélula Restaurante" loading="lazy">
+              </figure>
+            </div>
+            <div class="flyward-step-copy">
+              <div class="flyward-step-meta">
+                <span class="flyward-meta-rule" aria-hidden="true"></span>
+                <span class="flyward-meta-tag">04 &middot; LIBÉLULA &amp; COSMÉTICA VOLCÁNICA</span>
+              </div>
+              <h3 class="flyward-step-title">Renueva tu energía</h3>
+              <p class="flyward-step-desc">Completa tu jornada en Libélula Restaurante y lleva nuestra cosmética volcánica a tu hogar.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 

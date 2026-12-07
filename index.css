@@ -5137,7 +5137,7 @@ h1 em, h2 em, h3 em,
 }
 
 .flyward-path-canvas {
-  width: min(92%, 1320px);
+  width: min(92%, 1380px);
   margin: clamp(4.5rem, 8vw, 7.5rem) auto 0;
   position: relative;
 }
@@ -5149,7 +5149,7 @@ h1 em, h2 em, h3 em,
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .flyward-topo-contour {
@@ -5161,35 +5161,63 @@ h1 em, h2 em, h3 em,
 .flyward-gold-path {
   fill: none;
   stroke: #a3752c;
-  stroke-width: 1.5;
+  stroke-width: 1.4;
+}
+
+/* Retícula Asimétrica de 12 Columnas (Broken Grid) */
+.flyward-broken-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(5rem, 9vw, 9rem) 2rem;
+  position: relative;
+  z-index: 2;
 }
 
 .flyward-step {
   position: relative;
   z-index: 2;
-  width: min(440px, 44vw);
   border-radius: 0;
 }
 
-.flyward-step.is-step-1 {
-  margin-left: auto;
-  margin-right: 4%;
+.flyward-step.is-station-1 {
+  grid-column: 2 / 7;
 }
 
-.flyward-step.is-step-2 {
-  margin-left: 4%;
-  margin-top: -6rem;
+.flyward-step.is-station-2 {
+  grid-column: 7 / 13;
+  margin-top: clamp(3rem, 7vw, 6rem);
 }
 
-.flyward-step.is-step-3 {
-  margin-left: auto;
-  margin-right: 6%;
-  margin-top: -4rem;
+.flyward-step.is-station-3 {
+  grid-column: 3 / 8;
 }
 
-.flyward-step.is-step-4 {
-  margin-left: 8%;
-  margin-top: -4rem;
+.flyward-step.is-station-4 {
+  grid-column: 6 / 12;
+}
+
+/* Tipografía Monumental Tallada en Piedra */
+.flyward-carved-word {
+  position: absolute;
+  top: -3.5rem;
+  left: -2.5rem;
+  z-index: 0;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(5.5rem, 12vw, 11.5rem);
+  letter-spacing: 0.08em;
+  color: #e2dad0;
+  line-height: 0.9;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.flyward-step.is-station-2 .flyward-carved-word,
+.flyward-step.is-station-4 .flyward-carved-word {
+  left: auto;
+  right: -2rem;
 }
 
 .flyward-step-media {
@@ -5200,19 +5228,20 @@ h1 em, h2 em, h3 em,
 }
 
 .flyward-step-badge {
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background-color: #2a2320;
   color: #f6f2ec;
   display: grid;
   place-items: center;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
   font-weight: 500;
   position: absolute;
-  top: -16px;
-  right: -16px;
+  top: -14px;
+  right: -14px;
   z-index: 4;
 }
 
@@ -5222,7 +5251,23 @@ h1 em, h2 em, h3 em,
   aspect-ratio: 4 / 5;
   border-radius: 0;
   overflow: hidden;
-  background-color: var(--bg-base);
+  background-color: #ECE6DF;
+}
+
+.flyward-step.is-station-1 .flyward-step-fig {
+  aspect-ratio: 3 / 4;
+}
+
+.flyward-step.is-station-2 .flyward-step-fig {
+  aspect-ratio: 16 / 10;
+}
+
+.flyward-step.is-station-3 .flyward-step-fig {
+  aspect-ratio: 4 / 5;
+}
+
+.flyward-step.is-station-4 .flyward-step-fig {
+  aspect-ratio: 16 / 9;
 }
 
 .flyward-step-fig img {
@@ -5236,16 +5281,49 @@ h1 em, h2 em, h3 em,
 }
 
 .flyward-step:hover .flyward-step-fig img {
-  transform: scale(1.045);
+  transform: scale(1.04);
+}
+
+.flyward-step-copy {
+  position: relative;
+  z-index: 2;
+  margin-top: 1.65rem;
+}
+
+.flyward-step-copy.is-offset-copy {
+  margin-left: 14%;
+}
+
+.flyward-step-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.flyward-meta-rule {
+  display: inline-block;
+  width: 36px;
+  height: 1px;
+  background-color: #a3752c;
+  flex-shrink: 0;
+}
+
+.flyward-meta-tag {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #a3752c;
 }
 
 .flyward-step-title {
   font-family: var(--font-serif);
   font-weight: 300;
-  font-size: clamp(1.75rem, 2.5vw, 2.3rem);
-  line-height: 1.15;
+  font-size: clamp(1.85rem, 2.6vw, 2.45rem);
+  line-height: 1.12;
   color: #2a2320;
-  margin: 1.35rem 0 0.65rem 0;
+  margin: 0 0 0.65rem 0;
 }
 
 .flyward-step-desc {
@@ -5253,6 +5331,7 @@ h1 em, h2 em, h3 em,
   font-size: 0.96rem;
   line-height: 1.65;
   color: rgba(42, 35, 32, 0.78);
+  max-width: 44ch;
   margin: 0;
 }
 
@@ -5412,17 +5491,28 @@ h1 em, h2 em, h3 em,
     gap: 2.5rem 1.5rem;
   }
 
-  .flyward-topo-svg {
+  .flyward-topo-svg,
+  .flyward-carved-word {
     display: none;
   }
 
+  .flyward-broken-grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+
   .flyward-step,
-  .flyward-step.is-step-1,
-  .flyward-step.is-step-2,
-  .flyward-step.is-step-3,
-  .flyward-step.is-step-4 {
+  .flyward-step.is-station-1,
+  .flyward-step.is-station-2,
+  .flyward-step.is-station-3,
+  .flyward-step.is-station-4 {
+    grid-column: 1 / -1;
     width: 100%;
-    margin: 0 0 3.5rem 0;
+    margin: 0;
+  }
+
+  .flyward-step-copy.is-offset-copy {
+    margin-left: 0;
   }
 
   .flyward-step-badge {

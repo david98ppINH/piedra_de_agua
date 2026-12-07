@@ -1955,6 +1955,7 @@ function initScrollAnimations() {
     flywardSteps.forEach((step) => {
       const fig = step.querySelector('.flyward-step-fig');
       const img = step.querySelector('.flyward-step-fig img');
+      const carvedWord = step.querySelector('.flyward-carved-word');
 
       if (fig) {
         gsap.fromTo(
@@ -1962,7 +1963,7 @@ function initScrollAnimations() {
           { clipPath: 'inset(100% 0% 0% 0%)' },
           {
             clipPath: 'inset(0% 0% 0% 0%)',
-            duration: 1.35,
+            duration: 1.4,
             ease: 'power4.out',
             scrollTrigger: {
               trigger: step,
@@ -1976,10 +1977,10 @@ function initScrollAnimations() {
       if (img) {
         gsap.fromTo(
           img,
-          { scale: 1.14 },
+          { scale: 1.15 },
           {
             scale: 1,
-            duration: 1.6,
+            duration: 1.8,
             ease: 'power3.out',
             clearProps: 'transform',
             scrollTrigger: {
@@ -1990,18 +1991,14 @@ function initScrollAnimations() {
           }
         );
       }
-    });
 
-    // Parallax vertical diferencial en desktop entre pasos impares (1, 3) y pares (2, 4)
-    const flywardParallaxMM = gsap.matchMedia();
-    flywardParallaxMM.add('(min-width: 860px)', () => {
-      flywardSteps.forEach((step, idx) => {
-        const isOdd = idx % 2 === 0;
+      // Parallax inverso en palabras talladas en piedra (yPercent: 18 -> -18)
+      if (carvedWord) {
         gsap.fromTo(
-          step,
-          { yPercent: isOdd ? -5 : 6 },
+          carvedWord,
+          { yPercent: 18 },
           {
-            yPercent: isOdd ? 5 : -6,
+            yPercent: -18,
             ease: 'none',
             scrollTrigger: {
               trigger: step,
@@ -2011,6 +2008,45 @@ function initScrollAnimations() {
             }
           }
         );
+      }
+    });
+
+    // Parallax diferencial entre fotos y bloques de texto en desktop
+    const flywardParallaxMM = gsap.matchMedia();
+    flywardParallaxMM.add('(min-width: 860px)', () => {
+      flywardSteps.forEach((step, idx) => {
+        const copy = step.querySelector('.flyward-step-copy');
+        const isOdd = idx % 2 === 0;
+        gsap.fromTo(
+          step,
+          { yPercent: isOdd ? -4 : 5 },
+          {
+            yPercent: isOdd ? 4 : -5,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: step,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
+          }
+        );
+        if (copy) {
+          gsap.fromTo(
+            copy,
+            { yPercent: 8 },
+            {
+              yPercent: -8,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: step,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true
+              }
+            }
+          );
+        }
       });
     });
   }
