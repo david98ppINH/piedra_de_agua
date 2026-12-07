@@ -5150,31 +5150,26 @@ h1 em, h2 em, h3 em,
   z-index: 0;
 }
 
-.journey-stone-texture {
+.journey-stone-svg {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  border-radius: 0;
-}
-
-.journey-stone-texture img {
   width: 100%;
   height: 115%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
+  pointer-events: none;
+  z-index: 0;
   opacity: 0.07;
   mix-blend-mode: screen;
-  filter: contrast(0.92) brightness(1.04);
   border-radius: 0;
   will-change: transform;
 }
 
-[data-theme="light"] .journey-stone-texture img {
+[data-theme="light"] .journey-stone-svg {
   opacity: 0.16;
   mix-blend-mode: multiply;
+}
+
+.flyward-topo-svg {
+  z-index: 1;
 }
 
 .flyward-gold-path {

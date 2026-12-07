@@ -411,10 +411,21 @@
 
     <!-- PARTE 1 — RECORRIDO EN ZIGZAG DE 4 PASOS CON TEXTURA MINERAL (.flyward-journey-section) -->
     <section class="flyward-journey-section" id="ritual-proceso" aria-label="Cómo funciona tu ritual termal">
-      <!-- Textura Mineral Natural en Marca de Agua -->
-      <div class="journey-stone-texture" aria-hidden="true">
-        <img src="assets/textura-piedra-arena.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
-      </div>
+      <!-- Textura Mineral Procedural de Piedra Travertino (SVG Nativo) -->
+      <svg class="journey-stone-svg" aria-hidden="true" width="100%" height="100%">
+        <defs>
+          <filter id="travertine-mineral-grain" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.022" numOctaves="5" seed="14" result="veins" />
+            <feDisplacementMap in="veins" in2="veins" scale="48" xChannelSelector="R" yChannelSelector="G" result="organicStone" />
+            <feColorMatrix type="matrix" values="
+              0.35 0.25 0.15 0 0.58
+              0.30 0.22 0.12 0 0.50
+              0.22 0.16 0.10 0 0.40
+              0    0    0    0.55 0" in="organicStone" />
+          </filter>
+        </defs>
+        <rect width="100%" height="100%" filter="url(#travertine-mineral-grain)" />
+      </svg>
 
       <!-- Trazo Dorado Continuo de Ruta (1 -> 2 -> 3 -> 4) -->
       <svg class="flyward-topo-svg" viewBox="0 0 1440 2600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">

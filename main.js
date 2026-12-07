@@ -1930,11 +1930,11 @@ function initScrollAnimations() {
     );
   });
 
-  // 3. Recorrido en Zigzag con Textura Mineral + Animaciones Casa Angelina (Fase 1)
+  // 3. Recorrido en Zigzag con Textura Mineral Procedural + Animaciones Casa Angelina (Fase 1)
   const flywardSection = document.querySelector('.flyward-journey-section');
   const flywardCanvas = document.getElementById('flyward-path-canvas');
   const flywardRouteLine = document.getElementById('flyward-route-line');
-  const stoneTextureImg = document.querySelector('.journey-stone-texture img');
+  const journeyStoneSvg = document.querySelector('.journey-stone-svg');
   if (flywardSection && flywardCanvas && flywardRouteLine) {
     const pathLen = flywardRouteLine.getTotalLength();
     gsap.set(flywardRouteLine, {
@@ -1953,10 +1953,10 @@ function initScrollAnimations() {
       }
     });
 
-    // Parallax muy lento en la textura mineral (yPercent: -6 -> 6)
-    if (stoneTextureImg) {
+    // Parallax suave en la textura mineral procedural (yPercent: -6 -> 6)
+    if (journeyStoneSvg) {
       gsap.fromTo(
-        stoneTextureImg,
+        journeyStoneSvg,
         { yPercent: -6 },
         {
           yPercent: 6,
