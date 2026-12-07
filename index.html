@@ -410,62 +410,8 @@
       </div>
     </section>
 
-    <!-- PARTE 1 — RECORRIDO EN ZIGZAG QUIET LUXURY (.flyward-journey-section) -->
+    <!-- PARTE 1 — RECORRIDO EN ZIGZAG DE 4 PASOS CON TRAZO TOPOGRÁFICO (.flyward-journey-section) -->
     <section class="flyward-journey-section" id="ritual-proceso" aria-label="Cómo funciona tu ritual termal">
-      <!-- Retícula Arquitectónica de 3 Ejes Verticales Ultrafinos -->
-      <div class="luxury-grid-axes" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-
-      <!-- Símbolos Cartográficos Minimalistas + Trazo Dorado Continuo (1 -> 2 -> 3 -> 4) -->
-      <svg class="flyward-topo-svg" viewBox="0 0 1440 2600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g class="luxury-terrain-marks">
-          <!-- Marca 1 (Izquierda frente al Paso 1): Cruz de registro + cota + 3 líneas de nivel de agua -->
-          <g transform="translate(180, 520)">
-            <line x1="-7" y1="0" x2="7" y2="0" />
-            <line x1="0" y1="-7" x2="0" y2="7" />
-            <text x="18" y="3">2°54'S · 79°04'W</text>
-            <line x1="0" y1="26" x2="110" y2="26" />
-            <line x1="0" y1="36" x2="78" y2="36" />
-            <line x1="0" y1="46" x2="48" y2="46" />
-          </g>
-
-          <!-- Marca 2 (Derecha frente al Paso 2): Arco de meridiano 180px + altitud -->
-          <g transform="translate(1080, 1080)">
-            <path d="M -90 -155 A 180 180 0 0 1 90 155" stroke-width="0.8" />
-            <line x1="0" y1="-8" x2="0" y2="8" />
-            <text x="-76" y="4">2,680 M S. N. M. · CUENCA</text>
-          </g>
-
-          <!-- Marca 3 (Izquierda frente al Paso 3): Escala barométrica vertical 60px + temperatura -->
-          <g transform="translate(200, 1660)">
-            <line x1="0" y1="0" x2="0" y2="60" />
-            <line x1="0" y1="0" x2="10" y2="0" />
-            <line x1="0" y1="15" x2="6" y2="15" />
-            <line x1="0" y1="30" x2="10" y2="30" />
-            <line x1="0" y1="45" x2="6" y2="45" />
-            <line x1="0" y1="60" x2="10" y2="60" />
-            <text x="20" y="33">41°C · AGUA VOLCÁNICA</text>
-          </g>
-
-          <!-- Marca 4 (Derecha frente al Paso 4): Sello lineal de horizonte + punto dorado -->
-          <g transform="translate(1040, 2240)">
-            <line x1="0" y1="0" x2="120" y2="0" />
-            <line x1="0" y1="6" x2="120" y2="6" />
-            <circle cx="60" cy="3" r="2" class="luxury-horizon-dot" />
-            <text x="0" y="26">PIEDRA &amp; AGUA · RITUAL</text>
-          </g>
-        </g>
-
-        <path
-          id="flyward-route-line"
-          class="flyward-gold-path"
-          d="M 1050 420 C 1050 760, 380 740, 380 1090 C 380 1440, 1020 1420, 1020 1770 C 1020 2110, 410 2090, 410 2440"
-        />
-      </svg>
-
       <header class="flyward-journey-head">
         <span class="flyward-eyebrow">TU CAMINO AL BIENESTAR</span>
         <h2 class="flyward-title">Tu ruta hacia una <em>relajación profunda</em> y duradera.</h2>
@@ -475,6 +421,18 @@
       </header>
 
       <div class="flyward-path-canvas" id="flyward-path-canvas">
+        <!-- SVG Topográfico de Fondo + Trazo Dorado Animado -->
+        <svg class="flyward-topo-svg" viewBox="0 0 1200 1900" preserveAspectRatio="none" aria-hidden="true">
+          <path class="flyward-topo-contour" d="M-80 240 C 260 120, 420 420, 740 310 C 980 220, 1120 380, 1280 260" />
+          <path class="flyward-topo-contour" d="M-60 680 C 220 560, 520 820, 860 660 C 1060 570, 1150 720, 1290 640" />
+          <path class="flyward-topo-contour" d="M-90 1160 C 180 1040, 480 1320, 820 1140 C 1020 1040, 1140 1220, 1280 1120" />
+          <path class="flyward-topo-contour" d="M-70 1620 C 240 1480, 540 1760, 900 1580 C 1080 1490, 1160 1640, 1280 1540" />
+          <path
+            id="flyward-gold-path"
+            class="flyward-gold-path"
+            d="M 880 120 C 880 390, 310 380, 310 660 C 310 940, 860 920, 860 1190 C 860 1460, 340 1450, 340 1760"
+          />
+        </svg>
 
         <!-- Paso 1 (Derecha) -->
         <article class="flyward-step is-step-1">

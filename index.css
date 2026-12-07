@@ -5150,53 +5150,16 @@ h1 em, h2 em, h3 em,
   z-index: 0;
 }
 
-.luxury-grid-axes {
-  position: absolute;
-  inset: 0;
-  width: min(92%, 1320px);
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.luxury-grid-axes span {
-  border-left: 1px solid var(--hairline-border);
-  height: 100%;
-}
-
-.luxury-grid-axes span:last-child {
-  border-right: 1px solid var(--hairline-border);
-}
-
-.flyward-topo-svg {
-  z-index: 1;
-}
-
-.luxury-terrain-marks line,
-.luxury-terrain-marks path {
+.flyward-topo-contour {
   fill: none;
-  stroke: rgba(163, 117, 44, 0.28);
+  stroke: var(--hairline-border);
   stroke-width: 1;
-}
-
-.luxury-terrain-marks text {
-  font-family: var(--font-sans);
-  font-size: 9px;
-  letter-spacing: 0.28em;
-  fill: rgba(163, 117, 44, 0.48);
-}
-
-.luxury-horizon-dot {
-  fill: var(--primary-gold);
-  stroke: none;
 }
 
 .flyward-gold-path {
   fill: none;
   stroke: var(--primary-gold);
-  stroke-width: 1.4;
+  stroke-width: 1.75;
 }
 
 .flyward-step {
@@ -5234,8 +5197,8 @@ h1 em, h2 em, h3 em,
 }
 
 .flyward-step-badge {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background-color: var(--text-main);
   color: var(--bg-base);
