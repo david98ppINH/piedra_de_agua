@@ -5082,7 +5082,7 @@ h1 em, h2 em, h3 em,
 
 /* 4. Sección Recorrido en Zigzag con Trazo Topográfico + Cierre Panorámico de Cifras (Estilo Flyward) */
 .flyward-journey-section {
-  background-color: var(--bg-base);
+  background-color: #ECE6DF;
   padding-top: clamp(6rem, 11vw, 11rem);
   padding-bottom: clamp(6rem, 10vw, 9rem);
   position: relative;
@@ -5154,7 +5154,7 @@ h1 em, h2 em, h3 em,
 
 .flyward-topo-contour {
   fill: none;
-  stroke: rgba(42, 35, 32, 0.08);
+  stroke: rgba(42, 35, 32, 0.07);
   stroke-width: 1;
 }
 
@@ -5296,7 +5296,7 @@ h1 em, h2 em, h3 em,
   height: 140px;
   z-index: 5;
   pointer-events: none;
-  background-color: var(--bg-base);
+  background-color: #ECE6DF;
   filter: blur(42px);
   opacity: 0.96;
 }
