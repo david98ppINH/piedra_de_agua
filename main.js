@@ -1953,62 +1953,104 @@ function initScrollAnimations() {
 
     const flywardSteps = gsap.utils.toArray('.flyward-step', flywardCanvas);
     flywardSteps.forEach((step) => {
-      gsap.from(step, {
-        y: 36,
-        opacity: 0,
-        duration: 0.9,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: step,
-          start: 'top 84%',
-          once: true
-        }
+      const fig = step.querySelector('.flyward-step-fig');
+      const img = step.querySelector('.flyward-step-fig img');
+
+      if (fig) {
+        gsap.fromTo(
+          fig,
+          { clipPath: 'inset(100% 0% 0% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 1.35,
+            ease: 'power4.out',
+            scrollTrigger: {
+              trigger: step,
+              start: 'top 84%',
+              once: true
+            }
+          }
+        );
+      }
+
+      if (img) {
+        gsap.fromTo(
+          img,
+          { scale: 1.14 },
+          {
+            scale: 1,
+            duration: 1.6,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: step,
+              start: 'top 84%',
+              once: true
+            }
+          }
+        );
+      }
+    });
+
+    // Parallax vertical diferencial en desktop entre pasos impares (1, 3) y pares (2, 4)
+    const flywardParallaxMM = gsap.matchMedia();
+    flywardParallaxMM.add('(min-width: 860px)', () => {
+      flywardSteps.forEach((step, idx) => {
+        const isOdd = idx % 2 === 0;
+        gsap.fromTo(
+          step,
+          { yPercent: isOdd ? -5 : 6 },
+          {
+            yPercent: isOdd ? 5 : -6,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: step,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
+          }
+        );
       });
     });
   }
 
-  // 3B. Fase 2 — Silueta de Montaña Andina + Oclusión Real de Rocas (.flyward-experience-stage)
+  // 3B. Fase 2 — Emergencia Completa de Cifras sin Pin (.flyward-experience-stage)
   const flywardExpStage = document.getElementById('flyward-experience-stage');
   if (flywardExpStage) {
     const stageImgs = gsap.utils.toArray('.flyward-stage-bg, .flyward-stage-fg-rocks', flywardExpStage);
     const statRises = gsap.utils.toArray('.flyward-stat-rise', flywardExpStage);
 
-    gsap.set(statRises, { yPercent: 115 });
-    if (stageImgs.length > 0) gsap.set(stageImgs, { scale: 1.06 });
-
-    const expStageTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: flywardExpStage,
-        start: 'top top',
-        end: '+=140%',
-        pin: true,
-        pinSpacing: true,
-        scrub: 0.85,
-        invalidateOnRefresh: true
-      }
-    });
-
-    expStageTl.to(
+    gsap.fromTo(
       statRises,
+      { yPercent: 95 },
       {
         yPercent: 0,
         ease: 'none',
         stagger: 0.08,
-        duration: 0.75
-      },
-      0
+        scrollTrigger: {
+          trigger: '.flyward-experience-stage',
+          start: 'top 72%',
+          end: 'center 52%',
+          scrub: 0.6
+        }
+      }
     );
 
     if (stageImgs.length > 0) {
-      expStageTl.to(
+      gsap.fromTo(
         stageImgs,
+        { scale: 1.06 },
         {
           scale: 1,
           ease: 'none',
-          duration: 1
-        },
-        0
+          scrollTrigger: {
+            trigger: '.flyward-experience-stage',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
+          }
+        }
       );
     }
   }
