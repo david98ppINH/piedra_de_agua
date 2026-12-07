@@ -5282,9 +5282,35 @@ h1 em, h2 em, h3 em,
   left: 0;
   width: 100%;
   height: clamp(80px, 10vw, 145px);
-  z-index: 5;
+  z-index: 6;
   pointer-events: none;
   display: block;
+}
+
+.stage-mist-top {
+  position: absolute;
+  top: -24px;
+  left: -5%;
+  width: 110%;
+  height: 72px;
+  z-index: 4;
+  pointer-events: none;
+  background-color: var(--bg-base);
+  filter: blur(24px);
+  opacity: 0.88;
+}
+
+.stage-mist-bottom {
+  position: absolute;
+  bottom: -28px;
+  left: -5%;
+  width: 110%;
+  height: 88px;
+  z-index: 4;
+  pointer-events: none;
+  background-color: #0c0a09;
+  filter: blur(26px);
+  opacity: 0.95;
 }
 
 .flyward-stage-bg {
@@ -5308,7 +5334,7 @@ h1 em, h2 em, h3 em,
 
 .flyward-stage-content {
   position: relative;
-  z-index: 2;
+  z-index: 5;
   width: min(92%, 1240px);
   padding-block: 6rem 10rem;
 }

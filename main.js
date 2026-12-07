@@ -2030,9 +2030,9 @@ function initScrollAnimations() {
         stagger: 0.08,
         scrollTrigger: {
           trigger: '.flyward-experience-stage',
-          start: 'top 72%',
-          end: 'center 52%',
-          scrub: 0.6
+          start: 'top 85%',
+          end: 'top 32%',
+          scrub: 0.5
         }
       }
     );
