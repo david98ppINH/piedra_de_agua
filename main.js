@@ -1752,150 +1752,68 @@ function initScrollAnimations() {
     );
   });
 
-  // 3. Secuencia Editorial Fijada de 4 Capítulos (.ca-route-pinned · Estilo Casa Angelina)
-  const routePinned = document.querySelector('.ca-route-pinned');
-  if (routePinned) {
-    const routeMedia = gsap.utils.toArray('.ca-route-media', routePinned);
-    const routeSlides = gsap.utils.toArray('.ca-route-slide', routePinned);
-    const routeDots = gsap.utils.toArray('.ca-route-dot', routePinned);
-    const routeWatermark = document.getElementById('ca-route-watermark');
-    const routeProgressFill = document.getElementById('ca-route-progress-fill');
-    const totalRouteSteps = routeSlides.length;
+  // 3. Collage Fotográfico Escalonado con Parallax Multicapa y Pasos 2x2 (.ca-route-editorial)
+  const routeEditorial = document.querySelector('.ca-route-editorial');
+  if (routeEditorial) {
+    const routePhotos = gsap.utils.toArray('.ca-route-photo', routeEditorial);
+    const routeSteps = gsap.utils.toArray('.ca-route-step', routeEditorial);
 
-    let currentRouteIdx = 0;
-    let routeZCounter = 3;
-    let routePinTrigger = null;
-    let isRouteProgrammatic = false;
-
-    const goToRouteStep = (idx) => {
-      if (idx === currentRouteIdx || idx < 0 || idx >= totalRouteSteps) return;
-      currentRouteIdx = idx;
-
-      const targetMedia = routeMedia[idx];
-      const targetImg = targetMedia ? targetMedia.querySelector('img') : null;
-      const targetSlide = routeSlides[idx];
-
-      // 1. Cortina fotográfica + zoom inverso
-      if (targetMedia) {
-        routeZCounter += 1;
-        gsap.killTweensOf(targetMedia);
-        if (targetImg) gsap.killTweensOf(targetImg);
-
-        gsap.set(targetMedia, { zIndex: routeZCounter });
-        gsap.fromTo(
-          targetMedia,
-          { clipPath: 'inset(100% 0% 0% 0%)' },
-          {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            duration: 0.95,
-            ease: 'power4.out'
-          }
-        );
-
-        if (targetImg) {
-          gsap.fromTo(
-            targetImg,
-            { scale: 1.12 },
-            {
-              scale: 1,
-              duration: 1.05,
-              ease: 'power4.out'
-            }
-          );
-        }
-      }
-
-      // 2. Cifra monumental de fondo (x: 35 -> 0)
-      if (routeWatermark && targetSlide) {
-        const metricText = targetSlide.getAttribute('data-metric') || '';
-        routeWatermark.textContent = metricText;
-        gsap.killTweensOf(routeWatermark);
-        gsap.fromTo(
-          routeWatermark,
-          { x: 35, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 0.75,
-            ease: 'power3.out'
-          }
-        );
-      }
-
-      // 3. Título y descripción en máscara (y: 24 -> 0)
-      routeSlides.forEach((slide, i) => {
-        slide.classList.toggle('is-active', i === idx);
-      });
-      if (targetSlide) {
-        const textEls = targetSlide.querySelectorAll('.ca-route-kicker, .ca-route-title, .ca-route-desc');
-        gsap.killTweensOf(textEls);
-        gsap.fromTo(
-          textEls,
-          { y: 24, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.65,
-            stagger: 0.06,
-            ease: 'power3.out'
-          }
-        );
-      }
-
-      // 4. Indicador de progreso y botones 01..04
-      routeDots.forEach((dot, i) => {
-        const active = i === idx;
-        dot.classList.toggle('is-active', active);
-        dot.setAttribute('aria-current', active ? 'true' : 'false');
-      });
-      if (routeProgressFill) {
-        routeProgressFill.style.width = `${((idx + 1) / totalRouteSteps) * 100}%`;
-      }
-    };
-
-    const routeMM = gsap.matchMedia();
-    routeMM.add('(min-width: 960px)', () => {
-      routePinTrigger = ScrollTrigger.create({
-        trigger: '.ca-route-pinned',
-        start: 'top top',
-        end: '+=260%',
-        pin: true,
-        pinSpacing: true,
-        scrub: 0.65,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          if (isRouteProgrammatic) return;
-          const idx = Math.min(totalRouteSteps - 1, Math.floor(self.progress * totalRouteSteps));
-          if (idx !== currentRouteIdx) {
-            goToRouteStep(idx);
+    // Cortina horizontal de entrada en cada fotografía del tríptico
+    routePhotos.forEach((photo, idx) => {
+      gsap.fromTo(
+        photo,
+        { clipPath: 'inset(0 100% 0 0)' },
+        {
+          clipPath: 'inset(0 0% 0 0)',
+          duration: 1.35,
+          delay: idx * 0.12,
+          ease: 'power4.out',
+          scrollTrigger: {
+            trigger: photo,
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+            once: true
           }
         }
-      });
-
-      return () => {
-        routePinTrigger = null;
-      };
+      );
     });
 
-    routeDots.forEach((dot) => {
-      dot.addEventListener('click', () => {
-        const idx = parseInt(dot.getAttribute('data-target'), 10);
-        if (Number.isNaN(idx)) return;
-        if (routePinTrigger) {
-          isRouteProgrammatic = true;
-          goToRouteStep(idx);
-          const targetScroll =
-            routePinTrigger.start +
-            (routePinTrigger.end - routePinTrigger.start) * ((idx + 0.15) / totalRouteSteps);
-          window.scrollTo({ top: targetScroll, behavior: 'smooth' });
-          setTimeout(() => {
-            isRouteProgrammatic = false;
-          }, 700);
-        } else {
-          goToRouteStep(idx);
-        }
+    // Parallax diferencial multicapa en desktop (scroll natural sin pin)
+    const routeParallaxMM = gsap.matchMedia();
+    routeParallaxMM.add('(min-width: 960px)', () => {
+      routePhotos.forEach((photo) => {
+        const yTarget = parseFloat(photo.getAttribute('data-parallax') || '0');
+        if (!yTarget) return;
+        gsap.to(photo, {
+          yPercent: yTarget,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.ca-route-collage',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
       });
     });
+
+    // Aparición escalonada de los 4 pasos en retícula 2x2
+    if (routeSteps.length > 0) {
+      gsap.from(routeSteps, {
+        y: 28,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.ca-route-steps-grid',
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+          once: true
+        }
+      });
+    }
   }
 
   // 4. Aparición escalonada de preguntas frecuentes (.or-faq-item)
