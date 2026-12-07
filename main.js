@@ -2015,43 +2015,24 @@ function initScrollAnimations() {
     });
   }
 
-  // 3B. Fase 2 — Emergencia Completa de Cifras sin Pin (.flyward-experience-stage)
+  // 3B. Fase 2 — Revelado Limpio de Cifras sin Pin (.flyward-experience-stage)
   const flywardExpStage = document.getElementById('flyward-experience-stage');
   if (flywardExpStage) {
-    const stageImgs = gsap.utils.toArray('.flyward-stage-bg, .flyward-stage-fg-rocks', flywardExpStage);
-    const statRises = gsap.utils.toArray('.flyward-stat-rise', flywardExpStage);
-
-    gsap.fromTo(
-      statRises,
-      { yPercent: 95 },
-      {
-        yPercent: 0,
-        ease: 'none',
-        stagger: 0.08,
+    const statCols = gsap.utils.toArray('.flyward-stage-col', flywardExpStage);
+    if (statCols.length > 0) {
+      gsap.from(statCols, {
+        y: 45,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
         scrollTrigger: {
-          trigger: '.flyward-experience-stage',
-          start: 'top 85%',
-          end: 'top 32%',
-          scrub: 0.5
+          trigger: flywardExpStage,
+          start: 'top 78%',
+          once: true
         }
-      }
-    );
-
-    if (stageImgs.length > 0) {
-      gsap.fromTo(
-        stageImgs,
-        { scale: 1.06 },
-        {
-          scale: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.flyward-experience-stage',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true
-          }
-        }
-      );
+      });
     }
   }
 

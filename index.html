@@ -430,7 +430,7 @@
           <path
             id="flyward-gold-path"
             class="flyward-gold-path"
-            d="M 880 120 C 880 390, 310 380, 310 660 C 310 940, 860 920, 860 1190 C 860 1460, 340 1450, 340 1710 C 340 1850, 620 1870, 740 2060"
+            d="M 880 120 C 880 390, 310 380, 310 660 C 310 940, 860 920, 860 1190 C 860 1460, 340 1450, 340 1760 C 340 1825, 520 1845, 680 1895"
           />
         </svg>
 
@@ -484,75 +484,47 @@
       </div>
     </section>
 
-    <!-- PARTE 2 — SILUETA ORGÁNICA DE CORDILLERA + EMERGENCIA ASCENDENTE DE CIFRAS (.flyward-experience-stage) -->
+    <!-- PARTE 2 — SECCIÓN PANORÁMICA DE CIFRAS (.flyward-experience-stage) -->
     <section class="flyward-experience-stage" id="flyward-experience-stage" aria-label="Indicadores del santuario">
-      <!-- Doble Capa Difuminada de Silueta de Cordillera (Cero Degradados) -->
-      <svg class="flyward-mountain-crest mountain-crest-main" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Divisor SVG Único de Silueta Andina (fill: var(--bg-base)) -->
+      <svg class="flyward-mountain-crest" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
         <path
           fill="var(--bg-base)"
-          d="M0,0 L1440,0 L1440,108 L1388,100 L1342,105 L1286,92 L1234,96 L1176,82 L1124,86 L1068,72 L1012,78 L958,64 L904,58 L848,65 L792,52 L736,48 L682,54 L626,50 L572,62 L518,56 L462,70 L408,76 L354,72 L298,86 L244,92 L188,88 L132,100 L76,104 L32,98 L0,104 Z"
-        />
-      </svg>
-      <svg class="flyward-mountain-crest mountain-crest-blur" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
-        <path
-          fill="var(--bg-base)"
-          d="M0,0 L1440,0 L1440,108 L1388,100 L1342,105 L1286,92 L1234,96 L1176,82 L1124,86 L1068,72 L1012,78 L958,64 L904,58 L848,65 L792,52 L736,48 L682,54 L626,50 L572,62 L518,56 L462,70 L408,76 L354,72 L298,86 L244,92 L188,88 L132,100 L76,104 L32,98 L0,104 Z"
+          d="M0,0 L1440,0 L1440,74 C1320,56 1210,92 1080,76 C940,58 830,28 690,52 C550,76 430,98 280,72 C170,54 85,68 0,62 Z"
         />
       </svg>
 
-      <!-- Capa 0 y 1: Fotografía Completa + Velo Sólido -->
-      <img src="image_51.png" alt="Cordillera andina y aguas termales al amanecer en Piedra de Agua" class="flyward-stage-bg stage-bg-image" loading="lazy">
+      <img src="image_51.png" alt="Cordillera andina y aguas termales al amanecer en Piedra de Agua" class="flyward-stage-bg" loading="lazy">
       <div class="flyward-stage-veil" aria-hidden="true"></div>
 
-      <!-- Capa 2: Titular y 4 Columnas de Números -->
       <div class="flyward-stage-content">
         <h2 class="flyward-stage-heading">EXPERIENCIA QUE PUEDES SENTIR</h2>
         <div class="flyward-stage-grid">
           <div class="flyward-stage-col">
             <span class="flyward-stat-label">AGUAS TERMALES VOLCÁNICAS</span>
-            <div class="flyward-stat-mask">
-              <div class="flyward-stat-rise">
-                <span class="flyward-stat-num">41°C</span>
-                <span class="flyward-stat-star" aria-hidden="true">*</span>
-              </div>
-            </div>
+            <span class="flyward-stat-num">41°C</span>
+            <span class="flyward-stat-star" aria-hidden="true">*</span>
           </div>
 
           <div class="flyward-stage-col">
             <span class="flyward-stat-label">DÍAS ABIERTO AL AÑO</span>
-            <div class="flyward-stat-mask">
-              <div class="flyward-stat-rise">
-                <span class="flyward-stat-num">365</span>
-                <span class="flyward-stat-star" aria-hidden="true">*</span>
-              </div>
-            </div>
+            <span class="flyward-stat-num">365</span>
+            <span class="flyward-stat-star" aria-hidden="true">*</span>
           </div>
 
           <div class="flyward-stage-col">
             <span class="flyward-stat-label">MINERALES &amp; LODOS NATURALES</span>
-            <div class="flyward-stat-mask">
-              <div class="flyward-stat-rise">
-                <span class="flyward-stat-num">100%</span>
-                <span class="flyward-stat-star" aria-hidden="true">*</span>
-              </div>
-            </div>
+            <span class="flyward-stat-num">100%</span>
+            <span class="flyward-stat-star" aria-hidden="true">*</span>
           </div>
 
           <div class="flyward-stage-col">
             <span class="flyward-stat-label">RITUALES &amp; TERAPIAS ÚNICAS</span>
-            <div class="flyward-stat-mask">
-              <div class="flyward-stat-rise">
-                <span class="flyward-stat-num">15+</span>
-                <span class="flyward-stat-star" aria-hidden="true">*</span>
-              </div>
-            </div>
+            <span class="flyward-stat-num">15+</span>
+            <span class="flyward-stat-star" aria-hidden="true">*</span>
           </div>
         </div>
       </div>
-
-      <!-- Capa 3: Silueta Recortada de Rocas en Primer Plano (Oclusión Real) -->
-      <img src="image_51.png" alt="" aria-hidden="true" class="flyward-stage-fg-rocks" loading="lazy">
-      <div class="stage-mist-bottom" aria-hidden="true"></div>
     </section>
 
     <!-- PASO C — SECCIÓN GASTRONOMÍA & BOUTIQUE CON COLUMNA DERECHA STICKY (ESTILO TASTE CASANGELINA.COM) -->
