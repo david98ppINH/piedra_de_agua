@@ -409,54 +409,15 @@
       </div>
     </section>
 
-    <!-- PARTE 1 — RECORRIDO EN ZIGZAG DE 4 PASOS CON TRAZO TOPOGRÁFICO (.flyward-journey-section) -->
+    <!-- PARTE 1 — RECORRIDO EN ZIGZAG DE 4 PASOS CON TEXTURA MINERAL (.flyward-journey-section) -->
     <section class="flyward-journey-section" id="ritual-proceso" aria-label="Cómo funciona tu ritual termal">
-      <!-- Cartografía Orgánica de Cuenca, 4 Ríos y Lagunas del Cajas -->
+      <!-- Textura Mineral Natural en Marca de Agua -->
+      <div class="journey-stone-texture" aria-hidden="true">
+        <img src="assets/textura-piedra-arena.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+      </div>
+
+      <!-- Trazo Dorado Continuo de Ruta (1 -> 2 -> 3 -> 4) -->
       <svg class="flyward-topo-svg" viewBox="0 0 1440 2600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g id="flyward-map-layer" class="flyward-map-layer">
-          <!-- Red de 14 Lagunas Glaciares del Cajas & Contornos Montañosos Irregulares -->
-          <g class="flyward-cajas-lagoons">
-            <!-- Cuadrante Superior Izquierdo (frente al Paso 1) -->
-            <path d="M 110 295 L 154 272 L 198 286 L 236 264 L 274 289 L 258 332 L 288 364 L 245 398 L 192 384 L 164 416 L 118 392 L 134 348 L 96 326 Z" />
-            <path d="M 74 268 L 146 232 L 208 250 L 266 222 L 322 262 L 298 326 L 336 376 L 272 434 L 202 414 L 158 454 L 88 418 L 106 356 L 56 322 Z" />
-            <path d="M 332 465 L 368 446 L 404 462 L 424 494 L 392 522 L 352 512 L 326 492 Z" />
-            <path d="M 168 548 L 214 526 L 258 542 L 276 574 L 246 604 L 204 596 L 174 618 L 142 588 Z" />
-
-            <!-- Cuadrante Medio Derecho (frente al Paso 2) -->
-            <path d="M 1032 764 L 1086 738 L 1138 756 L 1182 728 L 1228 762 L 1208 808 L 1246 846 L 1194 888 L 1136 872 L 1094 906 L 1044 876 L 1062 828 L 1014 798 Z" />
-            <path d="M 992 734 L 1076 696 L 1146 720 L 1208 684 L 1272 732 L 1246 802 L 1294 858 L 1222 924 L 1146 902 L 1086 946 L 1008 904 L 1030 838 L 968 796 Z" />
-            <path d="M 918 986 L 962 964 L 1004 982 L 1026 1018 L 992 1048 L 948 1036 L 912 1014 Z" />
-            <path d="M 1168 1046 L 1222 1022 L 1268 1042 L 1288 1078 L 1254 1112 L 1208 1100 L 1172 1124 L 1142 1088 Z" />
-
-            <!-- Cuadrante Inferior Izquierdo (frente al Paso 3) -->
-            <path d="M 142 1384 L 194 1358 L 246 1376 L 292 1348 L 336 1384 L 314 1432 L 352 1472 L 298 1512 L 242 1496 L 198 1532 L 148 1502 L 168 1452 L 124 1422 Z" />
-            <path d="M 102 1352 L 184 1314 L 254 1338 L 316 1304 L 378 1354 L 352 1424 L 398 1484 L 326 1548 L 250 1526 L 190 1572 L 112 1528 L 136 1462 L 78 1420 Z" />
-            <path d="M 382 1624 L 428 1602 L 472 1620 L 494 1656 L 458 1688 L 414 1674 L 376 1652 Z" />
-
-            <!-- Cuadrante Inferior Derecho (frente al Paso 4) -->
-            <path d="M 1018 1946 L 1072 1920 L 1126 1938 L 1174 1912 L 1218 1946 L 1196 1996 L 1234 2036 L 1182 2076 L 1124 2060 L 1078 2096 L 1028 2066 L 1048 2016 L 1002 1984 Z" />
-            <path d="M 976 1914 L 1062 1876 L 1134 1900 L 1198 1866 L 1262 1916 L 1236 1988 L 1284 2048 L 1210 2112 L 1134 2090 L 1070 2136 L 992 2092 L 1016 2026 L 954 1982 Z" />
-            <path d="M 886 2186 L 936 2162 L 982 2180 L 1004 2218 L 968 2252 L 922 2238 L 882 2214 Z" />
-          </g>
-
-          <!-- Cauce de los 4 Ríos de Cuenca (Tomebamba, Yanuncay, Tarqui, Machángara) -->
-          <g class="flyward-cuenca-rivers">
-            <path d="M -60 440 C 180 490, 390 360, 650 430 C 910 500, 1140 370, 1500 450" />
-            <path d="M -60 990 C 210 920, 440 1070, 720 980 C 980 895, 1190 1040, 1500 950" />
-            <path d="M -60 1580 C 190 1650, 420 1510, 690 1590 C 950 1665, 1170 1525, 1500 1610" />
-            <path d="M -60 2210 C 220 2140, 460 2280, 740 2195 C 1000 2115, 1210 2255, 1500 2170" />
-          </g>
-
-          <!-- 4 Micro-anotaciones Cartográficas Editoriales -->
-          <g class="flyward-map-labels">
-            <text x="112" y="486">2°54'12"S  79°04'38"W  ·  BAÑOS DE CUENCA</text>
-            <text x="936" y="968">CORDILLERA OCCIDENTAL  ·  2,680 M S. N. M.</text>
-            <text x="118" y="1604">MACIZO DEL CAJAS  ·  ORIGEN VOLCÁNICO</text>
-            <text x="928" y="2162">RÍO TOMEBAMBA  ·  VALLE INTERANDINO</text>
-          </g>
-        </g>
-
-        <!-- Ruta Protagonista Dorada (1 -> 2 -> 3 -> 4) -->
         <path
           id="flyward-route-line"
           class="flyward-gold-path"

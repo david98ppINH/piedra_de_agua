@@ -5150,41 +5150,37 @@ h1 em, h2 em, h3 em,
   z-index: 0;
 }
 
-.flyward-cajas-lagoons path {
-  fill: none;
-  stroke: rgba(212, 175, 55, 0.18);
-  stroke-width: 1;
+.journey-stone-texture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 0;
 }
 
-.flyward-cuenca-rivers path {
-  fill: none;
-  stroke: rgba(246, 242, 236, 0.09);
-  stroke-width: 0.9;
+.journey-stone-texture img {
+  width: 100%;
+  height: 115%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  opacity: 0.07;
+  mix-blend-mode: screen;
+  filter: contrast(0.92) brightness(1.04);
+  border-radius: 0;
+  will-change: transform;
 }
 
-.flyward-map-labels text {
-  font-family: var(--font-sans);
-  font-size: 9px;
-  letter-spacing: 0.28em;
-  fill: rgba(212, 175, 55, 0.42);
-}
-
-[data-theme="light"] .flyward-cajas-lagoons path {
-  stroke: rgba(163, 117, 44, 0.22);
-}
-
-[data-theme="light"] .flyward-cuenca-rivers path {
-  stroke: rgba(42, 35, 32, 0.12);
-}
-
-[data-theme="light"] .flyward-map-labels text {
-  fill: rgba(163, 117, 44, 0.42);
+[data-theme="light"] .journey-stone-texture img {
+  opacity: 0.16;
+  mix-blend-mode: multiply;
 }
 
 .flyward-gold-path {
   fill: none;
   stroke: var(--primary-gold);
-  stroke-width: 1.75;
+  stroke-width: 1.5;
 }
 
 .flyward-step {

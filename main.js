@@ -1930,11 +1930,11 @@ function initScrollAnimations() {
     );
   });
 
-  // 3. Recorrido en Zigzag con Cartografía de Cuenca & El Cajas + Animaciones Casa Angelina (Fase 1)
+  // 3. Recorrido en Zigzag con Textura Mineral + Animaciones Casa Angelina (Fase 1)
   const flywardSection = document.querySelector('.flyward-journey-section');
   const flywardCanvas = document.getElementById('flyward-path-canvas');
   const flywardRouteLine = document.getElementById('flyward-route-line');
-  const flywardMapLayer = document.getElementById('flyward-map-layer');
+  const stoneTextureImg = document.querySelector('.journey-stone-texture img');
   if (flywardSection && flywardCanvas && flywardRouteLine) {
     const pathLen = flywardRouteLine.getTotalLength();
     gsap.set(flywardRouteLine, {
@@ -1953,13 +1953,13 @@ function initScrollAnimations() {
       }
     });
 
-    // Parallax sutil del mapa cartográfico (yPercent: -4 -> 4)
-    if (flywardMapLayer) {
+    // Parallax muy lento en la textura mineral (yPercent: -6 -> 6)
+    if (stoneTextureImg) {
       gsap.fromTo(
-        flywardMapLayer,
-        { yPercent: -4 },
+        stoneTextureImg,
+        { yPercent: -6 },
         {
-          yPercent: 4,
+          yPercent: 6,
           ease: 'none',
           scrollTrigger: {
             trigger: flywardSection,
