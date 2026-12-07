@@ -420,12 +420,33 @@
       </header>
 
       <div class="flyward-path-canvas" id="flyward-path-canvas">
-        <!-- SVG Topográfico de Fondo + Trazo Dorado Animado -->
+        <!-- SVG Topográfico de Fondo + Ondas de Agua + Trazo Dorado Animado -->
         <svg class="flyward-topo-svg" viewBox="0 0 1200 1900" preserveAspectRatio="none" aria-hidden="true">
-          <path class="flyward-topo-contour" d="M-80 240 C 260 120, 420 420, 740 310 C 980 220, 1120 380, 1280 260" />
-          <path class="flyward-topo-contour" d="M-60 680 C 220 560, 520 820, 860 660 C 1060 570, 1150 720, 1290 640" />
-          <path class="flyward-topo-contour" d="M-90 1160 C 180 1040, 480 1320, 820 1140 C 1020 1040, 1140 1220, 1280 1120" />
-          <path class="flyward-topo-contour" d="M-70 1620 C 240 1480, 540 1760, 900 1580 C 1080 1490, 1160 1640, 1280 1540" />
+          <g class="flyward-topo-layers" id="flyward-topo-layers">
+            <!-- 6 Curvas de Nivel Topográficas Orgánicas -->
+            <path class="flyward-topo-contour" d="M-80 180 C 240 90, 440 310, 760 210 C 980 140, 1120 280, 1280 190" />
+            <path class="flyward-topo-contour" d="M-60 470 C 260 360, 480 610, 820 490 C 1030 415, 1140 540, 1290 460" />
+            <path class="flyward-topo-contour" d="M-90 790 C 210 680, 520 930, 860 770 C 1060 680, 1150 830, 1280 750" />
+            <path class="flyward-topo-contour" d="M-70 1120 C 220 1010, 490 1260, 830 1100 C 1030 1005, 1140 1170, 1290 1080" />
+            <path class="flyward-topo-contour" d="M-80 1450 C 240 1330, 530 1580, 880 1420 C 1060 1340, 1150 1490, 1280 1400" />
+            <path class="flyward-topo-contour" d="M-60 1760 C 250 1640, 540 1860, 900 1720 C 1080 1650, 1160 1790, 1290 1700" />
+
+            <!-- Grupo 1: Ondas Concéntricas de Agua (Izquierda frente al Paso 1) -->
+            <circle class="flyward-water-ripple" cx="260" cy="280" r="55" />
+            <circle class="flyward-water-ripple" cx="260" cy="280" r="95" />
+            <circle class="flyward-water-ripple" cx="260" cy="280" r="135" />
+
+            <!-- Grupo 2: Ondas Concéntricas de Agua (Derecha frente al Paso 2) -->
+            <circle class="flyward-water-ripple" cx="940" cy="760" r="60" />
+            <circle class="flyward-water-ripple" cx="940" cy="760" r="105" />
+            <circle class="flyward-water-ripple" cx="940" cy="760" r="150" />
+
+            <!-- Grupo 3: Ondas Concéntricas de Agua (Izquierda frente al Paso 3) -->
+            <circle class="flyward-water-ripple" cx="270" cy="1260" r="55" />
+            <circle class="flyward-water-ripple" cx="270" cy="1260" r="95" />
+            <circle class="flyward-water-ripple" cx="270" cy="1260" r="135" />
+          </g>
+
           <path
             id="flyward-gold-path"
             class="flyward-gold-path"

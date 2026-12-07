@@ -5152,7 +5152,13 @@ h1 em, h2 em, h3 em,
 
 .flyward-topo-contour {
   fill: none;
-  stroke: var(--hairline-border);
+  stroke: rgba(163, 117, 44, 0.16);
+  stroke-width: 1;
+}
+
+.flyward-water-ripple {
+  fill: none;
+  stroke: rgba(163, 117, 44, 0.15);
   stroke-width: 1;
 }
 
@@ -5229,6 +5235,11 @@ h1 em, h2 em, h3 em,
   object-position: center;
   display: block;
   border-radius: 0;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flyward-step:hover .flyward-step-fig img {
+  transform: scale(1.045);
 }
 
 .flyward-step-title {

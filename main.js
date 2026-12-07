@@ -1930,9 +1930,10 @@ function initScrollAnimations() {
     );
   });
 
-  // 3. Recorrido en Zigzag con Trazo Topográfico + Cierre Panorámico de Cifras (Estilo Flyward)
+  // 3. Recorrido en Zigzag con Trazo Topográfico + Animaciones Casa Angelina (Fase 1)
   const flywardCanvas = document.getElementById('flyward-path-canvas');
   const flywardGoldPath = document.getElementById('flyward-gold-path');
+  const flywardTopoLayers = document.getElementById('flyward-topo-layers');
   if (flywardCanvas && flywardGoldPath) {
     const pathLen = flywardGoldPath.getTotalLength();
     gsap.set(flywardGoldPath, {
@@ -1951,19 +1952,83 @@ function initScrollAnimations() {
       }
     });
 
+    if (flywardTopoLayers) {
+      gsap.fromTo(
+        flywardTopoLayers,
+        { yPercent: -4 },
+        {
+          yPercent: 4,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: flywardCanvas,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
+          }
+        }
+      );
+    }
+
     const flywardSteps = gsap.utils.toArray('.flyward-step', flywardCanvas);
     flywardSteps.forEach((step) => {
-      gsap.from(step, {
-        y: 36,
-        opacity: 0,
-        duration: 0.9,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: step,
-          start: 'top 84%',
-          once: true
-        }
+      const fig = step.querySelector('.flyward-step-fig');
+      const img = step.querySelector('.flyward-step-fig img');
+
+      if (fig) {
+        gsap.fromTo(
+          fig,
+          { clipPath: 'inset(100% 0% 0% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 1.35,
+            ease: 'power4.out',
+            scrollTrigger: {
+              trigger: step,
+              start: 'top 84%',
+              once: true
+            }
+          }
+        );
+      }
+
+      if (img) {
+        gsap.fromTo(
+          img,
+          { scale: 1.14 },
+          {
+            scale: 1,
+            duration: 1.6,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: step,
+              start: 'top 84%',
+              once: true
+            }
+          }
+        );
+      }
+    });
+
+    // Parallax diferencial continuo en desktop entre pasos impares (1, 3) y pares (2, 4)
+    const flywardParallaxMM = gsap.matchMedia();
+    flywardParallaxMM.add('(min-width: 860px)', () => {
+      flywardSteps.forEach((step, idx) => {
+        const isOdd = idx % 2 === 0; // pasos 1 y 3
+        gsap.fromTo(
+          step,
+          { yPercent: isOdd ? -5 : 7 },
+          {
+            yPercent: isOdd ? 5 : -7,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: step,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
+          }
+        );
       });
     });
   }
