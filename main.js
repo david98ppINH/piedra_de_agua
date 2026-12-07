@@ -1946,7 +1946,7 @@ function initScrollAnimations() {
       scrollTrigger: {
         trigger: flywardCanvas,
         start: 'top 75%',
-        end: 'bottom 65%',
+        end: 'bottom 35%',
         scrub: 0.6
       }
     });
