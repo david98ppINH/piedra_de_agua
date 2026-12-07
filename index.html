@@ -184,97 +184,134 @@
       </div>
     </section>
 
-    <!-- ACTO 3 — ESCAPARATE DE EXPERIENCIAS 66/34 SIN CAJAS CON SCROLL PINNING -->
-    <section id="experiencias" class="ca-experiences-pin">
-      <!-- Columna Izquierda (66%): Visor Fotográfico Full-Bleed Lateral -->
-      <div class="ca-exp-stage">
-        <figure class="ca-exp-media is-active" data-index="0">
-          <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp" alt="El Club Termal">
-        </figure>
-        <figure class="ca-exp-media" data-index="1">
-          <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_21_Home-RocaDorada.webp" alt="Roca Dorada">
-        </figure>
-        <figure class="ca-exp-media" data-index="2">
-          <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp" alt="Tour Termal Subterráneo">
-        </figure>
-        <figure class="ca-exp-media" data-index="3">
-          <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_35_Home-Spa.webp" alt="Circuito de Spa Exterior">
-        </figure>
-      </div>
+    <!-- ACTO 3 — EXPERIENCIAS TERMALES CON ANIMACIÓN ORELUNE (EXPANSIÓN FULL-BLEED + TELÓN + HUD) -->
+    <section id="experiencias" class="orelune-how-section" aria-label="Experiencias Termales">
+      <header class="orelune-intro-header">
+        <span class="orelune-intro-eyebrow">&bull; EXPERIENCIAS TERMALES &middot; 01 &mdash; 04</span>
+        <h2 class="orelune-intro-title">Santuarios subterráneos de agua y roca volcánica.</h2>
+      </header>
 
-      <!-- Columna Derecha (34%): Narrativa Flotante con Watermark Gigante -->
-      <div class="ca-exp-panel">
-        <span class="ca-exp-watermark" id="ca-exp-watermark" aria-hidden="true">01</span>
-
-        <div class="ca-exp-eyebrow">
-          EXPERIENCIAS TERMALES &nbsp;&middot;&nbsp; <span id="ca-exp-counter">01</span> / 04
+      <div class="orelune-pinned-stage" id="orelune-pinned-stage">
+        <div class="orelune-frame" id="orelune-frame">
+          <div class="orelune-slide" data-step="0">
+            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp" alt="El Club Termal">
+            <div class="orelune-slide-veil" aria-hidden="true"></div>
+          </div>
+          <div class="orelune-slide" data-step="1">
+            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_21_Home-RocaDorada.webp" alt="Roca Dorada">
+            <div class="orelune-slide-veil" aria-hidden="true"></div>
+          </div>
+          <div class="orelune-slide" data-step="2">
+            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp" alt="Tour Termal Subterráneo">
+            <div class="orelune-slide-veil" aria-hidden="true"></div>
+          </div>
+          <div class="orelune-slide" data-step="3">
+            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_35_Home-Spa.webp" alt="Circuito de Spa Exterior">
+            <div class="orelune-slide-veil" aria-hidden="true"></div>
+          </div>
         </div>
 
-        <div class="ca-exp-slides">
-          <article class="ca-exp-slide is-active" data-index="0">
-            <h3>El Club Termal</h3>
-            <p class="ca-exp-desc">
-              Un espacio de diseño impecable donde tratamientos termales y minerales de origen volcánico revitalizan cuerpo y alma.
-            </p>
-            <p class="ca-exp-amenities">
-              Lodos Rojo &amp; Azul &middot; Piscina Interior &middot; Baños de Cajón &middot; Vapor
-            </p>
-            <div>
-              <a href="circuito-de-spa/" class="btn-editorial-link">Ver Circuito <i class="ph-bold ph-arrow-right"></i></a>
-            </div>
+        <!-- HUD Inferior Izquierdo: Selector de 4 Experiencias -->
+        <nav class="orelune-hud-nav" aria-label="Experiencias termales">
+          <button type="button" class="orelune-hud-tab is-active" data-step="0" aria-current="true">
+            <span class="orelune-hud-tab-label">El Club Termal</span>
+            <span class="orelune-hud-dots" aria-hidden="true">&middot;&middot;&middot;&middot;</span>
+          </button>
+          <button type="button" class="orelune-hud-tab" data-step="1">
+            <span class="orelune-hud-tab-label">Roca Dorada</span>
+            <span class="orelune-hud-dots" aria-hidden="true">&middot;&middot;&middot;&middot;</span>
+          </button>
+          <button type="button" class="orelune-hud-tab" data-step="2">
+            <span class="orelune-hud-tab-label">Tour Termal Subterráneo</span>
+            <span class="orelune-hud-dots" aria-hidden="true">&middot;&middot;&middot;&middot;</span>
+          </button>
+          <button type="button" class="orelune-hud-tab" data-step="3">
+            <span class="orelune-hud-tab-label">Circuito de Spa Exterior</span>
+            <span class="orelune-hud-dots" aria-hidden="true">&middot;&middot;&middot;&middot;</span>
+          </button>
+        </nav>
+
+        <!-- HUD Inferior Derecho: Detalle de la Experiencia Activa + 3 Checks + Enlace -->
+        <div class="orelune-hud-detail">
+          <article class="orelune-hud-pane is-active" data-step="0">
+            <h3 class="orelune-hud-title">El Club Termal</h3>
+            <p class="orelune-hud-desc">Un espacio de diseño impecable donde tratamientos termales y minerales de origen volcánico revitalizan cuerpo y alma.</p>
+            <ul class="orelune-hud-checks">
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="var(--primary-gold)" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="var(--primary-gold)" stroke-width="1.3" stroke-linecap="square"/></svg>
+                <span>Lodos rojo &amp; azul</span>
+              </li>
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="var(--primary-gold)" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="var(--primary-gold)" stroke-width="1.3" stroke-linecap="square"/></svg>
+                <span>Piscina interior</span>
+              </li>
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="var(--primary-gold)" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="var(--primary-gold)" stroke-width="1.3" stroke-linecap="square"/></svg>
+                <span>Baños de cajón y vapor</span>
+              </li>
+            </ul>
+            <a href="circuito-de-spa/" class="btn-editorial-link orelune-hud-cta">VER CIRCUITO &rarr;</a>
           </article>
 
-          <article class="ca-exp-slide" data-index="1">
-            <h3>Roca Dorada</h3>
-            <p class="ca-exp-desc">
-              Terapias de relajación y bienestar de diferentes partes del mundo, desarrolladas en un lujoso espacio subterráneo.
-            </p>
-            <p class="ca-exp-amenities">
-              Hammam &middot; Lodo Cenizo &middot; Micro Lluvia &middot; Sales Minerales
-            </p>
-            <div>
-              <a href="roca-dorada/" class="btn-editorial-link">Ver Circuito <i class="ph-bold ph-arrow-right"></i></a>
-            </div>
+          <article class="orelune-hud-pane" data-step="1">
+            <h3 class="orelune-hud-title">Roca Dorada</h3>
+            <p class="orelune-hud-desc">Terapias de relajación y bienestar de diferentes partes del mundo, desarrolladas en un lujoso espacio subterráneo.</p>
+            <ul class="orelune-hud-checks">
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="var(--primary-gold)" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="var(--primary-gold)" stroke-width="1.3" stroke-linecap="square"/></svg>
+                <span>Hammam y lodo cenizo</span>
+              </li>
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="var(--primary-gold)" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="var(--primary-gold)" stroke-width="1.3" stroke-linecap="square"/></svg>
+                <span>Micro lluvia mineral</span>
+              </li>
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="var(--primary-gold)" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="var(--primary-gold)" stroke-width="1.3" stroke-linecap="square"/></svg>
+                <span>Sales minerales</span>
+              </li>
+            </ul>
+            <a href="roca-dorada/" class="btn-editorial-link orelune-hud-cta">VER CIRCUITO &rarr;</a>
           </article>
 
-          <article class="ca-exp-slide" data-index="2">
-            <h3>Tour Termal Subterráneo</h3>
-            <p class="ca-exp-desc">
-              Una experiencia mágica e inolvidable desarrollada en una cueva natural subterránea ambientada con velas y esencias.
-            </p>
-            <p class="ca-exp-amenities">
-              Cueva de Velas &middot; Contraste Térmico &middot; Sales &amp; Café &middot; Mudpacks
-            </p>
-            <div>
-              <a href="tour-termal-subterraneo/" class="btn-editorial-link">Ver Circuito <i class="ph-bold ph-arrow-right"></i></a>
-            </div>
+          <article class="orelune-hud-pane" data-step="2">
+            <h3 class="orelune-hud-title">Tour Termal Subterráneo</h3>
+            <p class="orelune-hud-desc">Una experiencia mágica e inolvidable desarrollada en una cueva natural subterránea ambientada con velas y esencias.</p>
+            <ul class="orelune-hud-checks">
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="var(--primary-gold)" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="var(--primary-gold)" stroke-width="1.3" stroke-linecap="square"/></svg>
+                <span>Cueva de velas y contraste térmico</span>
+              </li>
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="var(--primary-gold)" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="var(--primary-gold)" stroke-width="1.3" stroke-linecap="square"/></svg>
+                <span>Sales &amp; café</span>
+              </li>
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="var(--primary-gold)" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="var(--primary-gold)" stroke-width="1.3" stroke-linecap="square"/></svg>
+                <span>Mudpacks volcánicos</span>
+              </li>
+            </ul>
+            <a href="tour-termal-subterraneo/" class="btn-editorial-link orelune-hud-cta">VER CIRCUITO &rarr;</a>
           </article>
 
-          <article class="ca-exp-slide" data-index="3">
-            <h3>Circuito de Spa Exterior</h3>
-            <p class="ca-exp-desc">
-              Relajación única al aire libre donde tu piel y cuerpo se beneficiarán de las propiedades de nuestros lodos termales.
-            </p>
-            <p class="ca-exp-amenities">
-              Piscinas Exteriores &middot; Termas Contraste &middot; Vapor Eucalipto
-            </p>
-            <div>
-              <a href="circuito-de-spa/#exterior" class="btn-editorial-link">Ver Circuito <i class="ph-bold ph-arrow-right"></i></a>
-            </div>
+          <article class="orelune-hud-pane" data-step="3">
+            <h3 class="orelune-hud-title">Circuito de Spa Exterior</h3>
+            <p class="orelune-hud-desc">Relajación única al aire libre donde tu piel y cuerpo se beneficiarán de las propiedades de nuestros lodos termales.</p>
+            <ul class="orelune-hud-checks">
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="var(--primary-gold)" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="var(--primary-gold)" stroke-width="1.3" stroke-linecap="square"/></svg>
+                <span>Piscinas exteriores</span>
+              </li>
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="var(--primary-gold)" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="var(--primary-gold)" stroke-width="1.3" stroke-linecap="square"/></svg>
+                <span>Termas contraste</span>
+              </li>
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="var(--primary-gold)" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="var(--primary-gold)" stroke-width="1.3" stroke-linecap="square"/></svg>
+                <span>Vapor eucalipto</span>
+              </li>
+            </ul>
+            <a href="circuito-de-spa/#exterior" class="btn-editorial-link orelune-hud-cta">VER CIRCUITO &rarr;</a>
           </article>
-        </div>
-
-        <div class="ca-exp-controls">
-          <div class="ca-exp-chapters" role="tablist" aria-label="Capítulos de experiencias">
-            <button type="button" class="ca-exp-dot is-active" data-target="0" aria-current="true">01</button>
-            <button type="button" class="ca-exp-dot" data-target="1">02</button>
-            <button type="button" class="ca-exp-dot" data-target="2">03</button>
-            <button type="button" class="ca-exp-dot" data-target="3">04</button>
-          </div>
-          <div class="ca-exp-arrows">
-            <button type="button" class="ca-exp-nav-btn" id="ca-exp-prev" aria-label="Experiencia anterior">&larr; ANTERIOR</button>
-            <button type="button" class="ca-exp-nav-btn" id="ca-exp-next" aria-label="Siguiente experiencia">SIGUIENTE &rarr;</button>
-          </div>
         </div>
       </div>
     </section>

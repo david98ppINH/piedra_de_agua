@@ -1333,6 +1333,138 @@ function initScrollAnimations() {
   }
 
   /* ------------------------------------------
+     5A-ORELUNE. #experiencias — EXPANSIÓN FULL-BLEED + TELÓN ASCENDENTE + HUD
+     ------------------------------------------ */
+  const oreluneStage = document.getElementById('orelune-pinned-stage');
+  if (oreluneStage) {
+    const oreluneFrame = document.getElementById('orelune-frame');
+    const oreluneSlides = gsap.utils.toArray('.orelune-slide', oreluneStage);
+    const oreluneTabs = gsap.utils.toArray('.orelune-hud-tab', oreluneStage);
+    const orelunePanes = gsap.utils.toArray('.orelune-hud-pane', oreluneStage);
+    const totalOreluneSteps = oreluneSlides.length;
+
+    let activeOreluneStep = 0;
+    let oreluneTrigger = null;
+
+    const setOreluneHud = (idx, animate = true) => {
+      if (idx === activeOreluneStep && animate) return;
+      activeOreluneStep = idx;
+
+      oreluneTabs.forEach((tab, i) => {
+        const isActive = i === idx;
+        tab.classList.toggle('is-active', isActive);
+        tab.setAttribute('aria-current', isActive ? 'true' : 'false');
+      });
+
+      orelunePanes.forEach((pane, i) => {
+        const isActive = i === idx;
+        pane.classList.toggle('is-active', isActive);
+        if (isActive && animate) {
+          gsap.killTweensOf(pane);
+          gsap.fromTo(
+            pane,
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' }
+          );
+        }
+      });
+    };
+
+    const oreluneMM = gsap.matchMedia();
+    oreluneMM.add('(min-width: 960px)', () => {
+      oreluneSlides.forEach((slide, i) => {
+        gsap.set(slide, {
+          yPercent: i === 0 ? 0 : 100,
+          scale: 1,
+          zIndex: i + 1
+        });
+      });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: oreluneStage,
+          start: 'top top',
+          end: '+=340%',
+          pin: true,
+          pinSpacing: true,
+          scrub: 0.85,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const p = self.progress;
+            let stepIdx = 0;
+            if (p >= 0.72) stepIdx = 3;
+            else if (p >= 0.45) stepIdx = 2;
+            else if (p >= 0.22) stepIdx = 1;
+            else stepIdx = 0;
+            setOreluneHud(stepIdx, true);
+          }
+        }
+      });
+
+      oreluneTrigger = tl.scrollTrigger;
+
+      // Fase 1 (0% -> 18%): Expansión del marco a 100vw x 100svh
+      tl.to(
+        oreluneFrame,
+        {
+          width: '100vw',
+          height: '100svh',
+          ease: 'none',
+          duration: 0.9
+        },
+        0
+      );
+
+      // Fases 2-4 (18% -> 100%): Telón ascendente de slide 1, 2 y 3
+      for (let i = 1; i < totalOreluneSteps; i++) {
+        const label = `step-${i}`;
+        tl.addLabel(label);
+        tl.to(
+          oreluneSlides[i],
+          {
+            yPercent: 0,
+            ease: 'none',
+            duration: 1.35
+          },
+          label
+        );
+        tl.to(
+          oreluneSlides[i - 1],
+          {
+            scale: 0.96,
+            ease: 'none',
+            duration: 1.35
+          },
+          label
+        );
+      }
+
+      return () => {
+        oreluneTrigger = null;
+      };
+    });
+
+    const stepScrollAnchors = [0.18, 0.38, 0.65, 0.95];
+    oreluneTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = parseInt(tab.getAttribute('data-step'), 10);
+        if (Number.isNaN(idx)) return;
+        if (oreluneTrigger) {
+          const targetY =
+            oreluneTrigger.start +
+            (oreluneTrigger.end - oreluneTrigger.start) * (stepScrollAnchors[idx] || 0);
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        } else {
+          oreluneSlides.forEach((slide, i) => {
+            gsap.set(slide, { yPercent: i === idx ? 0 : 100, zIndex: i === idx ? 5 : 1 });
+          });
+          setOreluneHud(idx, true);
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------
      5B. PASO B — CARRUSEL HORIZONTAL FIJADO (.ca-extras-pinned · CASANGELINA.COM)
      ------------------------------------------ */
   const extrasSection = document.querySelector('.ca-extras-pinned');

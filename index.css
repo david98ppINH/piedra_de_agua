@@ -2977,8 +2977,240 @@ html.ca-gsap-active .place-fig {
    PASO 3 DE 5 — ACTO 3: ESCAPARATE DE EXPERIENCIAS 66/34 SIN CAJAS
    (.ca-experiences-pin · ZERO GRADIENTS · PURE var(--bg-base))
    ========================================== */
-.ca-experiences-pin,
-#experiencias {
+/* ==========================================
+   ACTO 3 — EXPERIENCIAS TERMALES (.orelune-how-section · ORELUNE FULL-BLEED + HUD)
+   ========================================== */
+.orelune-how-section {
+  background-color: var(--bg-base);
+  position: relative;
+  width: 100%;
+  border-top: 1px solid var(--hairline-border);
+  border-radius: 0;
+}
+
+.orelune-intro-header {
+  background-color: var(--bg-base);
+  padding: clamp(5rem, 9vw, 8.5rem) 2rem 3rem;
+  text-align: center;
+}
+
+.orelune-intro-eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--primary-gold);
+}
+
+.orelune-intro-title {
+  max-width: 22ch;
+  margin-inline: auto;
+  margin-top: 1rem;
+  margin-bottom: 0;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 4.4vw, 4.2rem);
+  line-height: 1.08;
+  color: var(--text-main);
+}
+
+.orelune-pinned-stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--bg-base);
+  border-radius: 0;
+}
+
+.orelune-frame {
+  position: relative;
+  width: 68vw;
+  height: 64vh;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 0;
+  background-color: #0c0a09;
+  will-change: width, height;
+}
+
+.orelune-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0;
+  will-change: transform;
+}
+
+.orelune-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 0;
+}
+
+.orelune-slide-veil {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(12, 10, 9, 0.42);
+  pointer-events: none;
+}
+
+/* HUD Inferior Izquierdo */
+.orelune-hud-nav {
+  position: absolute;
+  left: clamp(2rem, 5vw, 5rem);
+  bottom: clamp(2.5rem, 6vh, 5rem);
+  z-index: 10;
+  width: min(330px, 34vw);
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(246, 242, 236, 0.16);
+}
+
+.orelune-hud-tab {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.15rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(246, 242, 236, 0.16);
+  border-radius: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.75vw, 1.65rem);
+  font-weight: 300;
+  color: rgba(246, 242, 236, 0.48);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.orelune-hud-tab:hover {
+  color: rgba(246, 242, 236, 0.82);
+}
+
+.orelune-hud-tab.is-active {
+  background-color: rgba(246, 242, 236, 0.12);
+  color: #f6f2ec;
+}
+
+.orelune-hud-dots {
+  color: var(--primary-gold);
+  letter-spacing: 0.25em;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.orelune-hud-tab.is-active .orelune-hud-dots {
+  opacity: 1;
+}
+
+/* HUD Inferior Derecho */
+.orelune-hud-detail {
+  position: absolute;
+  right: clamp(2rem, 5vw, 5rem);
+  bottom: clamp(2.5rem, 6vh, 5rem);
+  z-index: 10;
+  width: min(470px, 42vw);
+  color: #f6f2ec;
+}
+
+.orelune-hud-pane {
+  display: none;
+}
+
+.orelune-hud-pane.is-active {
+  display: block;
+}
+
+.orelune-hud-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 2.8vw, 2.75rem);
+  line-height: 1.08;
+  color: #f6f2ec;
+  margin: 0 0 0.75rem 0;
+}
+
+.orelune-hud-desc {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(246, 242, 236, 0.86);
+  margin: 0 0 1.25rem 0;
+}
+
+.orelune-hud-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.orelune-hud-check {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #f6f2ec;
+}
+
+.orelune-hud-check svg {
+  flex-shrink: 0;
+}
+
+.orelune-hud-cta {
+  display: inline-flex;
+  margin-top: 1.5rem;
+  color: var(--primary-gold);
+  border-radius: 0;
+}
+
+@media (max-width: 959px) {
+  .orelune-pinned-stage {
+    height: auto;
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .orelune-frame {
+    width: 100%;
+    height: 56vh;
+    min-height: 360px;
+  }
+
+  .orelune-hud-nav,
+  .orelune-hud-detail {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    background-color: #0c0a09;
+    padding: 1.75rem 1.5rem;
+  }
+}
+
+.ca-experiences-pin {
   background-color: var(--bg-base);
   position: relative;
   z-index: 2;
@@ -2992,8 +3224,7 @@ html.ca-gsap-active .place-fig {
 }
 
 @media (min-width: 960px) {
-  .ca-experiences-pin,
-  #experiencias {
+  .ca-experiences-pin {
     min-height: 100svh;
     height: 100svh;
     padding-block: 0;
