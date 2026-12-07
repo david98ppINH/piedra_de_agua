@@ -1752,59 +1752,149 @@ function initScrollAnimations() {
     );
   });
 
-  // 3. Índice Editorial Split con Hover Reveal (.ca-route-split · Casa Angelina)
-  const routeSplit = document.getElementById('ca-route-split');
-  if (routeSplit) {
-    const routeRows = gsap.utils.toArray('.ca-route-row', routeSplit);
-    const routeFigures = gsap.utils.toArray('.ca-route-figure', routeSplit);
-    let activeRouteIdx = 0;
+  // 3. Secuencia Editorial Fijada de 4 Capítulos (.ca-route-pinned · Estilo Casa Angelina)
+  const routePinned = document.querySelector('.ca-route-pinned');
+  if (routePinned) {
+    const routeMedia = gsap.utils.toArray('.ca-route-media', routePinned);
+    const routeSlides = gsap.utils.toArray('.ca-route-slide', routePinned);
+    const routeDots = gsap.utils.toArray('.ca-route-dot', routePinned);
+    const routeWatermark = document.getElementById('ca-route-watermark');
+    const routeProgressFill = document.getElementById('ca-route-progress-fill');
+    const totalRouteSteps = routeSlides.length;
+
+    let currentRouteIdx = 0;
     let routeZCounter = 3;
+    let routePinTrigger = null;
+    let isRouteProgrammatic = false;
 
-    const activateRouteStep = (idx) => {
-      if (idx === activeRouteIdx || !routeFigures[idx]) return;
-      activeRouteIdx = idx;
+    const goToRouteStep = (idx) => {
+      if (idx === currentRouteIdx || idx < 0 || idx >= totalRouteSteps) return;
+      currentRouteIdx = idx;
 
-      routeRows.forEach((row, i) => {
-        row.classList.toggle('is-active', i === idx);
-      });
+      const targetMedia = routeMedia[idx];
+      const targetImg = targetMedia ? targetMedia.querySelector('img') : null;
+      const targetSlide = routeSlides[idx];
 
-      const targetFig = routeFigures[idx];
-      const targetImg = targetFig.querySelector('img');
-      routeZCounter += 1;
+      // 1. Cortina fotográfica + zoom inverso
+      if (targetMedia) {
+        routeZCounter += 1;
+        gsap.killTweensOf(targetMedia);
+        if (targetImg) gsap.killTweensOf(targetImg);
 
-      gsap.killTweensOf(targetFig);
-      if (targetImg) gsap.killTweensOf(targetImg);
-
-      gsap.set(targetFig, { zIndex: routeZCounter });
-      gsap.fromTo(
-        targetFig,
-        { clipPath: 'inset(100% 0% 0% 0%)' },
-        {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 0.75,
-          ease: 'power3.out'
-        }
-      );
-
-      if (targetImg) {
+        gsap.set(targetMedia, { zIndex: routeZCounter });
         gsap.fromTo(
-          targetImg,
-          { scale: 1.1 },
+          targetMedia,
+          { clipPath: 'inset(100% 0% 0% 0%)' },
           {
-            scale: 1,
-            duration: 0.9,
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 0.95,
+            ease: 'power4.out'
+          }
+        );
+
+        if (targetImg) {
+          gsap.fromTo(
+            targetImg,
+            { scale: 1.12 },
+            {
+              scale: 1,
+              duration: 1.05,
+              ease: 'power4.out'
+            }
+          );
+        }
+      }
+
+      // 2. Cifra monumental de fondo (x: 35 -> 0)
+      if (routeWatermark && targetSlide) {
+        const metricText = targetSlide.getAttribute('data-metric') || '';
+        routeWatermark.textContent = metricText;
+        gsap.killTweensOf(routeWatermark);
+        gsap.fromTo(
+          routeWatermark,
+          { x: 35, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.75,
             ease: 'power3.out'
           }
         );
       }
+
+      // 3. Título y descripción en máscara (y: 24 -> 0)
+      routeSlides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === idx);
+      });
+      if (targetSlide) {
+        const textEls = targetSlide.querySelectorAll('.ca-route-kicker, .ca-route-title, .ca-route-desc');
+        gsap.killTweensOf(textEls);
+        gsap.fromTo(
+          textEls,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.06,
+            ease: 'power3.out'
+          }
+        );
+      }
+
+      // 4. Indicador de progreso y botones 01..04
+      routeDots.forEach((dot, i) => {
+        const active = i === idx;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+      if (routeProgressFill) {
+        routeProgressFill.style.width = `${((idx + 1) / totalRouteSteps) * 100}%`;
+      }
     };
 
-    routeRows.forEach((row) => {
-      const stepIdx = parseInt(row.getAttribute('data-step'), 10);
-      if (Number.isNaN(stepIdx)) return;
-      row.addEventListener('mouseenter', () => activateRouteStep(stepIdx));
-      row.addEventListener('focusin', () => activateRouteStep(stepIdx));
-      row.addEventListener('click', () => activateRouteStep(stepIdx));
+    const routeMM = gsap.matchMedia();
+    routeMM.add('(min-width: 960px)', () => {
+      routePinTrigger = ScrollTrigger.create({
+        trigger: '.ca-route-pinned',
+        start: 'top top',
+        end: '+=260%',
+        pin: true,
+        pinSpacing: true,
+        scrub: 0.65,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          if (isRouteProgrammatic) return;
+          const idx = Math.min(totalRouteSteps - 1, Math.floor(self.progress * totalRouteSteps));
+          if (idx !== currentRouteIdx) {
+            goToRouteStep(idx);
+          }
+        }
+      });
+
+      return () => {
+        routePinTrigger = null;
+      };
+    });
+
+    routeDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-target'), 10);
+        if (Number.isNaN(idx)) return;
+        if (routePinTrigger) {
+          isRouteProgrammatic = true;
+          goToRouteStep(idx);
+          const targetScroll =
+            routePinTrigger.start +
+            (routePinTrigger.end - routePinTrigger.start) * ((idx + 0.15) / totalRouteSteps);
+          window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+          setTimeout(() => {
+            isRouteProgrammatic = false;
+          }, 700);
+        } else {
+          goToRouteStep(idx);
+        }
+      });
     });
   }
 

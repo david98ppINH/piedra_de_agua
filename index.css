@@ -4804,108 +4804,55 @@ h1 em, h2 em, h3 em,
   transform: translateX(4px);
 }
 
-/* 4. Orelune Ritual Process & Metric Counters Section */
-.or-process-section {
+/* 4. Secuencia Editorial Fijada de 4 Capítulos (.ca-route-pinned · Estilo Casa Angelina) */
+.ca-route-pinned {
+  background-color: var(--bg-base);
   position: relative;
-  padding: clamp(5rem, 9vw, 8.5rem) clamp(1.5rem, 5vw, 4.5rem);
-  background-color: var(--bg-base);
-  border-top: 1px solid var(--hairline-border);
-  border-bottom: 1px solid var(--hairline-border);
-}
-
-.or-process-inner {
-  max-width: 1380px;
-  margin: 0 auto;
-}
-
-.or-process-header {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(1.5rem, 4vw, 4rem);
-  align-items: end;
-  margin-bottom: clamp(3rem, 5vw, 4.5rem);
-}
-
-.or-process-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 3.8vw, 3.6rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--text-main);
-}
-
-.or-process-lead {
-  font-family: var(--font-sans);
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  color: var(--text-muted);
-  max-width: 44ch;
-  justify-self: end;
-}
-
-/* Architectural Metric Counter Strip */
-.or-metrics-bar {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
-  padding: 0;
-  margin-bottom: 0;
-  border-top: 1px solid var(--hairline-border);
-  border-bottom: 1px solid var(--hairline-border);
-  border-radius: 0;
-}
-
-.or-metric-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 2.5vw, 2rem);
-  border-radius: 0;
-}
-
-.or-metric-item + .or-metric-item {
-  border-left: 1px solid var(--hairline-border);
-}
-
-.or-metric-value {
-  font-family: var(--font-sans);
-  font-size: clamp(2.6rem, 4.6vw, 4.4rem);
-  font-weight: 200;
-  line-height: 1;
-  color: var(--text-main);
-  font-variant-numeric: tabular-nums;
-}
-
-.or-metric-label {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--primary-gold);
-}
-
-/* Casa Angelina Split Editorial Index with Sticky Hover Reveal */
-.ca-route-split {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: clamp(2.5rem, 6vw, 6.5rem);
-  align-items: start;
-  margin-top: clamp(3.5rem, 6vw, 5.5rem);
-}
-
-.ca-route-preview {
-  position: sticky;
-  top: 14vh;
-  aspect-ratio: 4 / 5;
   width: 100%;
-  border-radius: 0;
   overflow: hidden;
-  border: 1px solid var(--hairline-border);
+  margin-top: clamp(4rem, 8vw, 7rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  padding-block: clamp(4rem, 7vw, 6rem);
+  border-top: 1px solid var(--hairline-border);
+  border-bottom: 1px solid var(--hairline-border);
+  border-radius: 0;
+}
+
+@media (min-width: 960px) {
+  .ca-route-pinned {
+    height: 100svh;
+    min-height: 680px;
+    padding-block: 0;
+    display: grid;
+    grid-template-columns: 58fr 42fr;
+    gap: 0;
+    align-items: center;
+  }
+}
+
+.ca-route-stage {
+  width: 100%;
+  height: 54vh;
+  min-height: 360px;
+  margin-left: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  overflow: hidden;
+  position: relative;
   background-color: var(--bg-base);
 }
 
-.ca-route-figure {
+@media (min-width: 960px) {
+  .ca-route-stage {
+    height: 82vh;
+    min-height: 520px;
+  }
+}
+
+.ca-route-media {
   position: absolute;
   inset: 0;
   margin: 0;
@@ -4918,12 +4865,12 @@ h1 em, h2 em, h3 em,
   will-change: clip-path;
 }
 
-.ca-route-figure.is-active {
+.ca-route-media.is-active {
   clip-path: inset(0% 0% 0% 0%);
   z-index: 2;
 }
 
-.ca-route-figure img {
+.ca-route-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -4933,83 +4880,163 @@ h1 em, h2 em, h3 em,
   will-change: transform;
 }
 
-.ca-route-list {
+.ca-route-panel {
+  padding-inline: clamp(2.5rem, 5vw, 5.5rem);
+  position: relative;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--hairline-border);
-}
-
-.ca-route-row {
-  padding-block: clamp(1.6rem, 2.8vw, 2.4rem);
-  border-bottom: 1px solid var(--hairline-border);
+  justify-content: center;
   background: transparent;
+  border: none;
   border-radius: 0;
-  cursor: pointer;
-  transition: opacity 0.4s ease;
 }
 
-.ca-route-list:hover .ca-route-row:not(:hover) {
-  opacity: 0.35;
+.ca-route-watermark {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: clamp(5.5rem, 11vw, 10.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  color: rgba(var(--primary-gold-rgb), 0.16);
+  position: absolute;
+  top: -3.5rem;
+  right: clamp(1.5rem, 4vw, 4rem);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
 }
 
-.ca-route-row-head {
-  display: flex;
-  align-items: baseline;
-  gap: 0;
+.ca-route-header {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 2.2rem;
 }
 
-.ca-route-num {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.35rem;
+.ca-route-eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
   color: var(--primary-gold);
-  min-width: 3.2rem;
-  flex-shrink: 0;
+  margin-bottom: 0.65rem;
+}
+
+.ca-route-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2vw, 1.85rem);
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.ca-route-heading em {
+  font-style: italic;
+  color: var(--text-main);
+}
+
+.ca-route-slides {
+  position: relative;
+  z-index: 2;
+  min-height: 220px;
+}
+
+.ca-route-slide {
+  display: none;
+}
+
+.ca-route-slide.is-active {
+  display: block;
+}
+
+.ca-route-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--primary-gold);
 }
 
 .ca-route-title {
   font-family: var(--font-serif);
   font-weight: 300;
-  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
-  line-height: 1.15;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1.04;
+  margin-block: 0.8rem 1.2rem;
   color: var(--text-main);
-  margin: 0;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ca-route-row:hover .ca-route-title,
-.ca-route-row.is-active .ca-route-title {
-  transform: translateX(16px);
 }
 
 .ca-route-desc {
-  padding-left: 3.2rem;
-  margin: 0.65rem 0 0 0;
   font-family: var(--font-sans);
-  font-size: 0.96rem;
-  line-height: 1.6;
+  font-size: 0.98rem;
+  line-height: 1.65;
   color: var(--text-muted);
-  max-width: 48ch;
+  max-width: 44ch;
+  margin: 0;
+}
+
+.ca-route-controls {
+  position: relative;
+  z-index: 2;
+  margin-top: 2.8rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--hairline-border);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ca-route-progress-track {
+  width: 100%;
+  height: 1px;
+  background-color: var(--hairline-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.ca-route-progress-fill {
+  display: block;
+  width: 25%;
+  height: 1px;
+  background-color: var(--primary-gold);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ca-route-chapters {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.ca-route-dot {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0.25rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.ca-route-dot:hover,
+.ca-route-dot.is-active {
+  color: var(--primary-gold);
 }
 
 @media (max-width: 959px) {
-  .ca-route-split {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+  .ca-route-panel {
+    padding-inline: 1.5rem;
   }
 
-  .ca-route-preview {
-    position: relative;
-    top: auto;
-    aspect-ratio: 16 / 10;
-  }
-
-  .or-metrics-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .or-metric-item + .or-metric-item {
-    border-left: none;
+  .ca-route-watermark {
+    top: -1.5rem;
+    right: 1.5rem;
+    font-size: clamp(4rem, 18vw, 6rem);
   }
 }
 
