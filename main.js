@@ -1968,72 +1968,49 @@ function initScrollAnimations() {
     });
   }
 
-  // 3B. Fase 2 — Monolitos de Roca y Agua (.mineral-monoliths-section)
-  const monolithsSection = document.getElementById('mineral-monoliths');
-  if (monolithsSection) {
-    const stoneImgs = gsap.utils.toArray('.monolith-stone img', monolithsSection);
-    const waterlines = gsap.utils.toArray('.monolith-waterline', monolithsSection);
-    const revealInners = gsap.utils.toArray('.monolith-reveal-inner', monolithsSection);
-    const monolithNums = gsap.utils.toArray('.monolith-num[data-count-target]', monolithsSection);
+  // 3B. Fase 2 — Silueta de Montaña Andina + Emergencia Ascendente de Cifras (.flyward-experience-stage)
+  const flywardExpStage = document.getElementById('flyward-experience-stage');
+  if (flywardExpStage) {
+    const stageBg = flywardExpStage.querySelector('.flyward-stage-bg');
+    const statRises = gsap.utils.toArray('.flyward-stat-rise', flywardExpStage);
 
-    const monolithTl = gsap.timeline({
+    gsap.set(statRises, { yPercent: 115 });
+    if (stageBg) gsap.set(stageBg, { scale: 1.08 });
+
+    const expStageTl = gsap.timeline({
       scrollTrigger: {
-        trigger: monolithsSection,
-        start: 'top 80%',
-        once: true,
-        onEnter: () => {
-          monolithNums.forEach((el) => {
-            const target = parseFloat(el.getAttribute('data-count-target') || '0');
-            const suffix = el.getAttribute('data-count-suffix') || '';
-            const counter = { val: 0 };
-            gsap.to(counter, {
-              val: target,
-              duration: 1.5,
-              ease: 'power2.out',
-              onUpdate: () => {
-                el.textContent = `${Math.round(counter.val)}${suffix}`;
-              }
-            });
-          });
-        }
+        trigger: flywardExpStage,
+        start: 'top top',
+        end: '+=140%',
+        pin: true,
+        pinSpacing: true,
+        scrub: 0.8,
+        invalidateOnRefresh: true
       }
     });
 
-    monolithTl
-      .fromTo(
-        stoneImgs,
-        { scale: 1.12 },
+    expStageTl.to(
+      statRises,
+      {
+        yPercent: 0,
+        ease: 'none',
+        stagger: 0.08,
+        duration: 0.75
+      },
+      0
+    );
+
+    if (stageBg) {
+      expStageTl.to(
+        stageBg,
         {
           scale: 1,
-          duration: 1.4,
-          ease: 'power3.out',
-          stagger: 0.12,
-          clearProps: 'transform'
+          ease: 'none',
+          duration: 1
         },
         0
-      )
-      .fromTo(
-        waterlines,
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 0.9,
-          ease: 'power3.inOut',
-          stagger: 0.12
-        },
-        0.15
-      )
-      .fromTo(
-        revealInners,
-        { yPercent: -115 },
-        {
-          yPercent: 0,
-          duration: 1.2,
-          ease: 'power4.out',
-          stagger: 0.15
-        },
-        0.25
       );
+    }
   }
 
   // 4. Aparición escalonada de preguntas frecuentes (.or-faq-item)
