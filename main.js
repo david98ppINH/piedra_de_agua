@@ -1968,14 +1968,14 @@ function initScrollAnimations() {
     });
   }
 
-  // 3B. Fase 2 — Silueta de Montaña Andina + Emergencia Ascendente de Cifras (.flyward-experience-stage)
+  // 3B. Fase 2 — Silueta de Montaña Andina + Oclusión Real de Rocas (.flyward-experience-stage)
   const flywardExpStage = document.getElementById('flyward-experience-stage');
   if (flywardExpStage) {
-    const stageBg = flywardExpStage.querySelector('.flyward-stage-bg');
+    const stageImgs = gsap.utils.toArray('.flyward-stage-bg, .flyward-stage-fg-rocks', flywardExpStage);
     const statRises = gsap.utils.toArray('.flyward-stat-rise', flywardExpStage);
 
     gsap.set(statRises, { yPercent: 115 });
-    if (stageBg) gsap.set(stageBg, { scale: 1.08 });
+    if (stageImgs.length > 0) gsap.set(stageImgs, { scale: 1.06 });
 
     const expStageTl = gsap.timeline({
       scrollTrigger: {
@@ -2000,9 +2000,9 @@ function initScrollAnimations() {
       0
     );
 
-    if (stageBg) {
+    if (stageImgs.length > 0) {
       expStageTl.to(
-        stageBg,
+        stageImgs,
         {
           scale: 1,
           ease: 'none',
