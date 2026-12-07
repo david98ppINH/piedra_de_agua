@@ -1984,7 +1984,7 @@ function initScrollAnimations() {
         end: '+=140%',
         pin: true,
         pinSpacing: true,
-        scrub: 0.8,
+        scrub: 0.85,
         invalidateOnRefresh: true
       }
     });

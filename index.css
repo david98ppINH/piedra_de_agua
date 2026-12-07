@@ -5299,7 +5299,7 @@ h1 em, h2 em, h3 em,
 .flyward-stage-veil {
   position: absolute;
   inset: 0;
-  background-color: rgba(12, 10, 9, 0.36);
+  background-color: rgba(12, 10, 9, 0.48);
   z-index: 1;
   pointer-events: none;
 }
@@ -5318,7 +5318,7 @@ h1 em, h2 em, h3 em,
   line-height: 1.06;
   letter-spacing: 0.02em;
   color: #f6f2ec;
-  margin: 0 0 clamp(3rem, 5.5vw, 4.8rem) 0;
+  margin: 0 0 clamp(3.2rem, 6vw, 5rem) 0;
 }
 
 .flyward-stage-grid {
@@ -5338,12 +5338,13 @@ h1 em, h2 em, h3 em,
   font-size: 0.68rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(246, 242, 236, 0.88);
+  color: rgba(246, 242, 236, 0.85);
   margin-bottom: 1.15rem;
 }
 
 .flyward-stat-mask {
   overflow: hidden;
+  height: clamp(6.5rem, 10vw, 9rem);
   padding-block: 0.2rem;
 }
 
@@ -5365,8 +5366,8 @@ h1 em, h2 em, h3 em,
 
 .flyward-stat-star {
   color: var(--primary-gold);
-  font-size: 1.2rem;
-  margin-top: 1.1rem;
+  font-size: 1.25rem;
+  margin-top: 1rem;
 }
 
 @media (max-width: 859px) {
