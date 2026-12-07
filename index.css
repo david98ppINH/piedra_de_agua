@@ -3051,12 +3051,15 @@ html.ca-gsap-active .place-fig {
 }
 
 .orelune-slide img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
   display: block;
   border-radius: 0;
+  z-index: 1;
 }
 
 .orelune-slide-veil {
@@ -3064,22 +3067,23 @@ html.ca-gsap-active .place-fig {
   inset: 0;
   background-color: rgba(12, 10, 9, 0.45);
   pointer-events: none;
+  z-index: 2;
 }
 
 .orelune-hud-nav,
 .orelune-hud-nav *,
-.orelune-hud-detail,
-.orelune-hud-detail * {
+.orelune-slide-detail,
+.orelune-slide-detail * {
   text-shadow: none !important;
   box-shadow: none !important;
 }
 
-/* HUD Inferior Izquierdo */
+/* HUD Inferior Izquierdo Fijo */
 .orelune-hud-nav {
   position: absolute;
   left: clamp(2rem, 5vw, 5rem);
   bottom: clamp(2.5rem, 6vh, 5rem);
-  z-index: 10;
+  z-index: 20;
   width: min(330px, 34vw);
   display: flex;
   flex-direction: column;
@@ -3146,22 +3150,15 @@ html.ca-gsap-active .place-fig {
   background-color: rgba(246, 242, 236, 0.45);
 }
 
-/* HUD Inferior Derecho */
-.orelune-hud-detail {
+/* Detalle Derecho Acoplado Dentro de Cada Slide */
+.orelune-slide-detail {
   position: absolute;
   right: clamp(2rem, 5vw, 5rem);
   bottom: clamp(2.5rem, 6vh, 5rem);
-  z-index: 10;
+  z-index: 3;
   width: min(470px, 42vw);
   color: #f6f2ec;
-}
-
-.orelune-hud-pane {
-  display: none;
-}
-
-.orelune-hud-pane.is-active {
-  display: block;
+  will-change: transform, opacity;
 }
 
 .orelune-hud-title {
@@ -3227,19 +3224,24 @@ html.ca-gsap-active .place-fig {
 
   .orelune-frame {
     width: 100%;
-    height: 56vh;
-    min-height: 360px;
+    height: 70vh;
+    min-height: 480px;
   }
 
-  .orelune-hud-nav,
-  .orelune-hud-detail {
+  .orelune-slide-detail {
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 1.75rem;
+    width: auto;
+  }
+
+  .orelune-hud-nav {
     position: relative;
     left: auto;
-    right: auto;
     bottom: auto;
     width: 100%;
     background-color: #0c0a09;
-    padding: 1.75rem 1.5rem;
+    padding: 1.25rem 1.5rem 2rem;
   }
 }
 

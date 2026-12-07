@@ -1340,7 +1340,6 @@ function initScrollAnimations() {
     const oreluneFrame = document.getElementById('orelune-frame');
     const oreluneSlides = gsap.utils.toArray('.orelune-slide', oreluneStage);
     const oreluneTabs = gsap.utils.toArray('.orelune-nav-item', oreluneStage);
-    const orelunePanes = gsap.utils.toArray('.orelune-hud-pane', oreluneStage);
     const totalOreluneSteps = oreluneSlides.length;
 
     let activeOreluneStep = 0;
@@ -1372,27 +1371,14 @@ function initScrollAnimations() {
       });
     };
 
-    const setOreluneHud = (idx, animate = true) => {
-      if (idx === activeOreluneStep && animate) return;
+    const setOreluneHud = (idx) => {
+      if (idx === activeOreluneStep) return;
       activeOreluneStep = idx;
 
       oreluneTabs.forEach((tab, i) => {
         const isActive = i === idx;
         tab.classList.toggle('is-active', isActive);
         tab.setAttribute('aria-current', isActive ? 'true' : 'false');
-      });
-
-      orelunePanes.forEach((pane, i) => {
-        const isActive = i === idx;
-        pane.classList.toggle('is-active', isActive);
-        if (isActive && animate) {
-          gsap.killTweensOf(pane);
-          gsap.fromTo(
-            pane,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' }
-          );
-        }
       });
     };
 
@@ -1404,6 +1390,10 @@ function initScrollAnimations() {
           scale: 1,
           zIndex: i + 1
         });
+        const detail = slide.querySelector('.orelune-slide-detail');
+        if (detail) {
+          gsap.set(detail, { y: i === 0 ? 0 : 36, opacity: 1 });
+        }
       });
 
       const tl = gsap.timeline({
@@ -1422,7 +1412,7 @@ function initScrollAnimations() {
             else if (p >= 0.45) stepIdx = 2;
             else if (p >= 0.22) stepIdx = 1;
             else stepIdx = 0;
-            setOreluneHud(stepIdx, true);
+            setOreluneHud(stepIdx);
             updateProgressLines(p, stepIdx);
           }
         }
@@ -1442,9 +1432,12 @@ function initScrollAnimations() {
         0
       );
 
-      // Fases 2-4 (18% -> 100%): Telón ascendente de slide 1, 2 y 3
+      // Fases 2-4 (18% -> 100%): Telón ascendente conjunto (imagen + texto) con parallax interno
       for (let i = 1; i < totalOreluneSteps; i++) {
         const label = `step-${i}`;
+        const prevDetail = oreluneSlides[i - 1].querySelector('.orelune-slide-detail');
+        const nextDetail = oreluneSlides[i].querySelector('.orelune-slide-detail');
+
         tl.addLabel(label);
         tl.to(
           oreluneSlides[i],
@@ -1464,6 +1457,29 @@ function initScrollAnimations() {
           },
           label
         );
+        if (nextDetail) {
+          tl.to(
+            nextDetail,
+            {
+              y: 0,
+              ease: 'none',
+              duration: 1.35
+            },
+            label
+          );
+        }
+        if (prevDetail) {
+          tl.to(
+            prevDetail,
+            {
+              y: -28,
+              opacity: 0.25,
+              ease: 'none',
+              duration: 1.35
+            },
+            label
+          );
+        }
       }
 
       return () => {
@@ -1485,7 +1501,7 @@ function initScrollAnimations() {
           oreluneSlides.forEach((slide, i) => {
             gsap.set(slide, { yPercent: i === idx ? 0 : 100, zIndex: i === idx ? 5 : 1 });
           });
-          setOreluneHud(idx, true);
+          setOreluneHud(idx);
         }
       });
     });
