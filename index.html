@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
@@ -184,106 +185,144 @@
       </div>
     </section>
 
-    <!-- ACTO 3 — ESCAPARATE DE EXPERIENCIAS 66/34 SIN CAJAS CON SCROLL PINNING -->
-    <section id="experiencias" class="ca-experiences-pin">
-      <!-- Columna Izquierda (66%): Visor Fotográfico Full-Bleed Lateral -->
-      <div class="ca-exp-stage">
-        <figure class="ca-exp-media is-active" data-index="0">
-          <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp" alt="El Club Termal">
-        </figure>
-        <figure class="ca-exp-media" data-index="1">
-          <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_21_Home-RocaDorada.webp" alt="Roca Dorada">
-        </figure>
-        <figure class="ca-exp-media" data-index="2">
-          <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp" alt="Tour Termal Subterráneo">
-        </figure>
-        <figure class="ca-exp-media" data-index="3">
-          <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_35_Home-Spa.webp" alt="Circuito de Spa Exterior">
-        </figure>
-      </div>
+    <!-- ACTO 3 — EXPERIENCIAS TERMALES CON ANIMACIÓN ORELUNE (EXPANSIÓN FULL-BLEED + TELÓN + HUD) -->
+    <section id="experiencias" class="orelune-how-section" aria-label="Experiencias Termales">
+      <header class="orelune-intro-header">
+        <span class="orelune-intro-eyebrow">&bull; EXPERIENCIAS TERMALES &middot; 01 &mdash; 04</span>
+        <h2 class="orelune-intro-title">Santuarios subterráneos de agua y roca volcánica.</h2>
+      </header>
 
-      <!-- Columna Derecha (34%): Narrativa Flotante con Watermark Gigante -->
-      <div class="ca-exp-panel">
-        <span class="ca-exp-watermark" id="ca-exp-watermark" aria-hidden="true">01</span>
-
-        <div class="ca-exp-eyebrow">
-          EXPERIENCIAS TERMALES &nbsp;&middot;&nbsp; <span id="ca-exp-counter">01</span> / 04
-        </div>
-
-        <div class="ca-exp-slides">
-          <article class="ca-exp-slide is-active" data-index="0">
-            <h3>El Club Termal</h3>
-            <p class="ca-exp-desc">
-              Un espacio de diseño impecable donde tratamientos termales y minerales de origen volcánico revitalizan cuerpo y alma.
-            </p>
-            <p class="ca-exp-amenities">
-              Lodos Rojo &amp; Azul &middot; Piscina Interior &middot; Baños de Cajón &middot; Vapor
-            </p>
-            <div>
-              <a href="circuito-de-spa/" class="btn-editorial-link">Ver Circuito <i class="ph-bold ph-arrow-right"></i></a>
-            </div>
-          </article>
-
-          <article class="ca-exp-slide" data-index="1">
-            <h3>Roca Dorada</h3>
-            <p class="ca-exp-desc">
-              Terapias de relajación y bienestar de diferentes partes del mundo, desarrolladas en un lujoso espacio subterráneo.
-            </p>
-            <p class="ca-exp-amenities">
-              Hammam &middot; Lodo Cenizo &middot; Micro Lluvia &middot; Sales Minerales
-            </p>
-            <div>
-              <a href="roca-dorada/" class="btn-editorial-link">Ver Circuito <i class="ph-bold ph-arrow-right"></i></a>
-            </div>
-          </article>
-
-          <article class="ca-exp-slide" data-index="2">
-            <h3>Tour Termal Subterráneo</h3>
-            <p class="ca-exp-desc">
-              Una experiencia mágica e inolvidable desarrollada en una cueva natural subterránea ambientada con velas y esencias.
-            </p>
-            <p class="ca-exp-amenities">
-              Cueva de Velas &middot; Contraste Térmico &middot; Sales &amp; Café &middot; Mudpacks
-            </p>
-            <div>
-              <a href="tour-termal-subterraneo/" class="btn-editorial-link">Ver Circuito <i class="ph-bold ph-arrow-right"></i></a>
-            </div>
-          </article>
-
-          <article class="ca-exp-slide" data-index="3">
-            <h3>Circuito de Spa Exterior</h3>
-            <p class="ca-exp-desc">
-              Relajación única al aire libre donde tu piel y cuerpo se beneficiarán de las propiedades de nuestros lodos termales.
-            </p>
-            <p class="ca-exp-amenities">
-              Piscinas Exteriores &middot; Termas Contraste &middot; Vapor Eucalipto
-            </p>
-            <div>
-              <a href="circuito-de-spa/#exterior" class="btn-editorial-link">Ver Circuito <i class="ph-bold ph-arrow-right"></i></a>
-            </div>
-          </article>
-        </div>
-
-        <div class="ca-exp-controls">
-          <div class="ca-exp-chapters" role="tablist" aria-label="Capítulos de experiencias">
-            <button type="button" class="ca-exp-dot is-active" data-target="0" aria-current="true">01</button>
-            <button type="button" class="ca-exp-dot" data-target="1">02</button>
-            <button type="button" class="ca-exp-dot" data-target="2">03</button>
-            <button type="button" class="ca-exp-dot" data-target="3">04</button>
+      <div class="orelune-pinned-stage" id="orelune-pinned-stage">
+        <div class="orelune-frame" id="orelune-frame">
+          <!-- Capa A: 4 Fotografías Apiladas -->
+          <div class="orelune-bg-slide" data-step="0">
+            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp" alt="El Club Termal">
+            <div class="orelune-slide-veil" aria-hidden="true"></div>
           </div>
-          <div class="ca-exp-arrows">
-            <button type="button" class="ca-exp-nav-btn" id="ca-exp-prev" aria-label="Experiencia anterior">&larr; ANTERIOR</button>
-            <button type="button" class="ca-exp-nav-btn" id="ca-exp-next" aria-label="Siguiente experiencia">SIGUIENTE &rarr;</button>
+          <div class="orelune-bg-slide" data-step="1">
+            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_21_Home-RocaDorada.webp" alt="Roca Dorada">
+            <div class="orelune-slide-veil" aria-hidden="true"></div>
           </div>
+          <div class="orelune-bg-slide" data-step="2">
+            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp" alt="Tour Termal Subterráneo">
+            <div class="orelune-slide-veil" aria-hidden="true"></div>
+          </div>
+          <div class="orelune-bg-slide" data-step="3">
+            <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_35_Home-Spa.webp" alt="Circuito de Spa Exterior">
+            <div class="orelune-slide-veil" aria-hidden="true"></div>
+          </div>
+
+          <!-- Capa B: 4 Bloques de Detalle Derecho Fijos Recortados por Clip-Path -->
+          <article class="orelune-detail-layer is-active" data-step="0">
+            <h3 class="orelune-hud-title">El Club Termal</h3>
+            <p class="orelune-hud-desc">Un espacio de diseño impecable donde tratamientos termales y minerales de origen volcánico revitalizan cuerpo y alma.</p>
+            <ul class="orelune-hud-checks">
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="#f6f2ec" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="#f6f2ec" stroke-width="1.2" stroke-linecap="square"/></svg>
+                <span>Lodos rojo &amp; azul</span>
+              </li>
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="#f6f2ec" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="#f6f2ec" stroke-width="1.2" stroke-linecap="square"/></svg>
+                <span>Piscina interior</span>
+              </li>
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="#f6f2ec" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="#f6f2ec" stroke-width="1.2" stroke-linecap="square"/></svg>
+                <span>Baños de cajón y vapor</span>
+              </li>
+            </ul>
+            <a href="circuito-de-spa/" class="btn-editorial-link orelune-hud-cta">VER CIRCUITO &rarr;</a>
+          </article>
+
+          <article class="orelune-detail-layer" data-step="1">
+            <h3 class="orelune-hud-title">Roca Dorada</h3>
+            <p class="orelune-hud-desc">Terapias de relajación y bienestar de diferentes partes del mundo, desarrolladas en un lujoso espacio subterráneo.</p>
+            <ul class="orelune-hud-checks">
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="#f6f2ec" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="#f6f2ec" stroke-width="1.2" stroke-linecap="square"/></svg>
+                <span>Hammam y lodo cenizo</span>
+              </li>
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="#f6f2ec" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="#f6f2ec" stroke-width="1.2" stroke-linecap="square"/></svg>
+                <span>Micro lluvia mineral</span>
+              </li>
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="#f6f2ec" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="#f6f2ec" stroke-width="1.2" stroke-linecap="square"/></svg>
+                <span>Sales minerales</span>
+              </li>
+            </ul>
+            <a href="roca-dorada/" class="btn-editorial-link orelune-hud-cta">VER CIRCUITO &rarr;</a>
+          </article>
+
+          <article class="orelune-detail-layer" data-step="2">
+            <h3 class="orelune-hud-title">Tour Termal Subterráneo</h3>
+            <p class="orelune-hud-desc">Una experiencia mágica e inolvidable desarrollada en una cueva natural subterránea ambientada con velas y esencias.</p>
+            <ul class="orelune-hud-checks">
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="#f6f2ec" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="#f6f2ec" stroke-width="1.2" stroke-linecap="square"/></svg>
+                <span>Cueva de velas y contraste térmico</span>
+              </li>
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="#f6f2ec" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="#f6f2ec" stroke-width="1.2" stroke-linecap="square"/></svg>
+                <span>Sales &amp; café</span>
+              </li>
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="#f6f2ec" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="#f6f2ec" stroke-width="1.2" stroke-linecap="square"/></svg>
+                <span>Mudpacks volcánicos</span>
+              </li>
+            </ul>
+            <a href="tour-termal-subterraneo/" class="btn-editorial-link orelune-hud-cta">VER CIRCUITO &rarr;</a>
+          </article>
+
+          <article class="orelune-detail-layer" data-step="3">
+            <h3 class="orelune-hud-title">Circuito de Spa Exterior</h3>
+            <p class="orelune-hud-desc">Relajación única al aire libre donde tu piel y cuerpo se beneficiarán de las propiedades de nuestros lodos termales.</p>
+            <ul class="orelune-hud-checks">
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="#f6f2ec" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="#f6f2ec" stroke-width="1.2" stroke-linecap="square"/></svg>
+                <span>Piscinas exteriores</span>
+              </li>
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="#f6f2ec" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="#f6f2ec" stroke-width="1.2" stroke-linecap="square"/></svg>
+                <span>Termas contraste</span>
+              </li>
+              <li class="orelune-hud-check">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="#f6f2ec" stroke-width="1.2"/><path d="M6.5 10.2L8.9 12.6L13.8 7.5" stroke="#f6f2ec" stroke-width="1.2" stroke-linecap="square"/></svg>
+                <span>Vapor eucalipto</span>
+              </li>
+            </ul>
+            <a href="circuito-de-spa/#exterior" class="btn-editorial-link orelune-hud-cta">VER CIRCUITO &rarr;</a>
+          </article>
         </div>
+
+        <!-- HUD Inferior Izquierdo Fijo: Selector de 4 Experiencias -->
+        <nav class="orelune-hud-nav" aria-label="Experiencias termales">
+          <button type="button" class="orelune-nav-item is-active" data-step="0" aria-current="true">
+            <span class="orelune-nav-label">El Club Termal</span>
+            <span class="orelune-hud-dots" aria-hidden="true">&middot;&middot;&middot;&middot;</span>
+            <span class="orelune-progress-line" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="orelune-nav-item" data-step="1">
+            <span class="orelune-nav-label">Roca Dorada</span>
+            <span class="orelune-hud-dots" aria-hidden="true">&middot;&middot;&middot;&middot;</span>
+            <span class="orelune-progress-line" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="orelune-nav-item" data-step="2">
+            <span class="orelune-nav-label">Tour Termal Subterráneo</span>
+            <span class="orelune-hud-dots" aria-hidden="true">&middot;&middot;&middot;&middot;</span>
+            <span class="orelune-progress-line" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="orelune-nav-item" data-step="3">
+            <span class="orelune-nav-label">Circuito de Spa Exterior</span>
+            <span class="orelune-hud-dots" aria-hidden="true">&middot;&middot;&middot;&middot;</span>
+            <span class="orelune-progress-line" aria-hidden="true"></span>
+          </button>
+        </nav>
       </div>
     </section>
 
     <!-- PASO B — CARRUSEL HORIZONTAL FIJADO (THE EXTRAS THAT COUNT · CASA ANGELINA) -->
     <section class="ca-extras-pinned" id="ca-extras-pinned" aria-label="La esencia volcánica y rituales de bienestar">
-      <img class="ca-extras-bg" src="./Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_52_Banner-1-Roca-Dorada-1200x920-1.jpg" alt="Santuario volcánico subterráneo Piedra de Agua" loading="lazy">
-      <div class="ca-extras-scrim" aria-hidden="true"></div>
-
+      <span class="ca-extras-watermark" aria-hidden="true">SANTUARIO</span>
       <!-- Encabezado Flotante Superior Derecho -->
       <header class="ca-extras-header">
         <span class="ca-extras-eyebrow">rituales &amp; bienestar</span>
@@ -371,87 +410,164 @@
       </div>
     </section>
 
-    <!-- ORELUNE-INSPIRED SECTION: PROCESO DEL RITUAL & MÉTRICAS ANIMADAS -->
-    <section class="or-process-section" id="ritual-proceso" aria-label="Cómo funciona tu ritual termal">
-      <div class="or-process-inner">
-        <header class="or-process-header">
-          <div>
-            <span class="or-eyebrow">
-              <span class="or-eyebrow-dot" aria-hidden="true"></span>
-              TU CAMINO AL BIENESTAR
-            </span>
-            <h2 class="or-process-title">Tu ruta hacia una <em>relajación profunda</em> y duradera.</h2>
-          </div>
-          <p class="or-process-lead">
-            Cada detalle en Piedra de Agua está diseñado para que desaceleres el ritmo, respires el vapor mineral de la montaña y te reconectes contigo mismo.
-          </p>
-        </header>
+    <!-- PARTE 1 — RECORRIDO EN ZIGZAG DE 4 PASOS CON TRAZO TOPOGRÁFICO (.flyward-journey-section) -->
+    <section class="flyward-journey-section" id="ritual-proceso" aria-label="Cómo funciona tu ritual termal">
+      <header class="flyward-journey-head">
+        <span class="flyward-eyebrow">TU CAMINO AL BIENESTAR</span>
+        <h2 class="flyward-title">Tu ruta hacia una <em>relajación profunda</em> y duradera.</h2>
+        <p class="flyward-subtitle">
+          Cada detalle en Piedra de Agua está diseñado para que desaceleres el ritmo, respires el vapor mineral de la montaña y te reconectes contigo mismo.
+        </p>
+      </header>
 
-        <div class="or-metrics-bar" aria-label="Indicadores del santuario">
-          <div class="or-metric-item">
-            <span class="or-metric-value" data-counter-number>41°C</span>
-            <span class="or-metric-label">Aguas Termales Volcánicas</span>
-          </div>
-          <div class="or-metric-item">
-            <span class="or-metric-value" data-counter-number>365</span>
-            <span class="or-metric-label">Días Abierto al Año</span>
-          </div>
-          <div class="or-metric-item">
-            <span class="or-metric-value" data-counter-number>100%</span>
-            <span class="or-metric-label">Minerales &amp; Lodos Naturales</span>
-          </div>
-          <div class="or-metric-item">
-            <span class="or-metric-value" data-counter-number>15+</span>
-            <span class="or-metric-label">Rituales &amp; Terapias Únicas</span>
-          </div>
-        </div>
+      <div class="flyward-path-canvas" id="flyward-path-canvas">
+        <!-- Hilo de Oro Vivo con Curvas Topográficas Sutiles (z-index: 1, detrás de fotos) -->
+        <svg class="flyward-topo-svg" viewBox="0 0 1200 2200" preserveAspectRatio="none" aria-hidden="true">
+          <path class="flyward-topo-contour" d="M-80 280 C 260 160, 420 460, 740 350 C 980 260, 1120 420, 1280 300" />
+          <path class="flyward-topo-contour" d="M-60 820 C 220 700, 520 960, 860 800 C 1060 710, 1150 860, 1290 780" />
+          <path class="flyward-topo-contour" d="M-90 1380 C 180 1260, 480 1540, 820 1360 C 1020 1260, 1140 1440, 1280 1340" />
+          <path class="flyward-topo-contour" d="M-70 1900 C 240 1760, 540 2040, 900 1860 C 1080 1770, 1160 1920, 1280 1820" />
+          <path
+            id="flyward-gold-path"
+            class="flyward-gold-path"
+            d="M 380 120 C 380 460, 920 440, 920 780 C 920 1120, 420 1100, 420 1440 C 420 1780, 820 1760, 720 2320"
+          />
+        </svg>
 
-        <div class="or-process-grid">
-          <article class="or-step-card">
-            <div class="or-step-top">
-              <span class="or-step-num">01</span>
-              <i class="ph-bold ph-compass or-step-icon" aria-hidden="true"></i>
+        <!-- Retícula Asimétrica de 12 Columnas (Broken Grid) -->
+        <div class="flyward-broken-grid">
+          <!-- Estación 01: Reserva tu momento (Izquierda, 3/4) -->
+          <article class="flyward-step is-station-1">
+            <span class="flyward-carved-word" aria-hidden="true">ORIGEN</span>
+            <div class="flyward-step-media">
+              <span class="flyward-step-badge" aria-hidden="true">01</span>
+              <figure class="flyward-step-fig">
+                <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_35_Home-Spa.webp" alt="Reserva tu momento — Spa Piedra de Agua" loading="lazy">
+              </figure>
             </div>
-            <div>
-              <h3 class="or-step-title">Elige tu ritual</h3>
-              <p class="or-step-desc">Explora nuestros circuitos termales, cuevas subterráneas, lodoterapia y masajes geotermales.</p>
+            <div class="flyward-step-copy is-offset-copy">
+              <div class="flyward-step-meta">
+                <span class="flyward-meta-rule" aria-hidden="true"></span>
+                <span class="flyward-meta-tag">01 &middot; RESERVA PRIVADA &middot; 365 DÍAS</span>
+              </div>
+              <h3 class="flyward-step-title">Reserva tu momento</h3>
+              <p class="flyward-step-desc">Agenda el horario ideal para ti, en pareja o en grupo, con atención todos los días del año.</p>
             </div>
           </article>
 
-          <article class="or-step-card">
-            <div class="or-step-top">
-              <span class="or-step-num">02</span>
-              <i class="ph-bold ph-calendar-check or-step-icon" aria-hidden="true"></i>
+          <!-- Estación 02: Elige tu ritual (Derecha elevada, 16/10) -->
+          <article class="flyward-step is-station-2">
+            <span class="flyward-carved-word" aria-hidden="true">RITUAL</span>
+            <div class="flyward-step-media">
+              <span class="flyward-step-badge" aria-hidden="true">02</span>
+              <figure class="flyward-step-fig">
+                <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_20_Home-Club-Termal.webp" alt="Elige tu ritual — Circuito Termal" loading="lazy">
+              </figure>
             </div>
-            <div>
-              <h3 class="or-step-title">Reserva tu momento</h3>
-              <p class="or-step-desc">Agenda el horario ideal para ti, en pareja o en grupo, con atención todos los días del año.</p>
-            </div>
-          </article>
-
-          <article class="or-step-card">
-            <div class="or-step-top">
-              <span class="or-step-num">03</span>
-              <i class="ph-bold ph-waves or-step-icon" aria-hidden="true"></i>
-            </div>
-            <div>
-              <h3 class="or-step-title">Llega y desconecta</h3>
-              <p class="or-step-desc">Deja atrás el ruido de la ciudad entre vapor de eucalipto, piedra volcánica y agua caliente natural.</p>
+            <div class="flyward-step-copy">
+              <div class="flyward-step-meta">
+                <span class="flyward-meta-rule" aria-hidden="true"></span>
+                <span class="flyward-meta-tag">02 &middot; CIRCUITO SUBTERRÁNEO &middot; 41°C</span>
+              </div>
+              <h3 class="flyward-step-title">Elige tu ritual</h3>
+              <p class="flyward-step-desc">Explora nuestros circuitos termales, cuevas subterráneas, lodoterapia y masajes geotermales.</p>
             </div>
           </article>
 
-          <article class="or-step-card">
-            <div class="or-step-top">
-              <span class="or-step-num">04</span>
-              <i class="ph-bold ph-sparkle or-step-icon" aria-hidden="true"></i>
+          <!-- Estación 03: Sumérgete sin prisa (Izquierda centro, 4/5) -->
+          <article class="flyward-step is-station-3">
+            <span class="flyward-carved-word" aria-hidden="true">INMERSIÓN</span>
+            <div class="flyward-step-media">
+              <span class="flyward-step-badge" aria-hidden="true">03</span>
+              <figure class="flyward-step-fig">
+                <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_33_Home-TourTermal.webp" alt="Sumérgete sin prisa — Cuevas Subterráneas" loading="lazy">
+              </figure>
             </div>
-            <div>
-              <h3 class="or-step-title">Renueva tu energía</h3>
-              <p class="or-step-desc">Completa tu jornada en Libélula Restaurante y lleva nuestra cosmética volcánica a tu hogar.</p>
+            <div class="flyward-step-copy">
+              <div class="flyward-step-meta">
+                <span class="flyward-meta-rule" aria-hidden="true"></span>
+                <span class="flyward-meta-tag">03 &middot; LODOS &amp; SALES MINERALES</span>
+              </div>
+              <h3 class="flyward-step-title">Sumérgete sin prisa</h3>
+              <p class="flyward-step-desc">Deja atrás el ruido de la ciudad entre vapor de eucalipto, piedra volcánica y agua caliente natural.</p>
+            </div>
+          </article>
+
+          <!-- Estación 04: Renueva tu energía (Derecha, 16/9) -->
+          <article class="flyward-step is-station-4">
+            <span class="flyward-carved-word" aria-hidden="true">CALMA</span>
+            <div class="flyward-step-media">
+              <span class="flyward-step-badge" aria-hidden="true">04</span>
+              <figure class="flyward-step-fig">
+                <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp" alt="Renueva tu energía — Libélula Restaurante" loading="lazy">
+              </figure>
+            </div>
+            <div class="flyward-step-copy">
+              <div class="flyward-step-meta">
+                <span class="flyward-meta-rule" aria-hidden="true"></span>
+                <span class="flyward-meta-tag">04 &middot; LIBÉLULA &amp; COSMÉTICA VOLCÁNICA</span>
+              </div>
+              <h3 class="flyward-step-title">Renueva tu energía</h3>
+              <p class="flyward-step-desc">Completa tu jornada en Libélula Restaurante y lleva nuestra cosmética volcánica a tu hogar.</p>
             </div>
           </article>
         </div>
       </div>
+    </section>
+
+    <!-- PARTE 2 — SECCIÓN PANORÁMICA DE CIFRAS (.flyward-experience-stage) -->
+    <section class="flyward-experience-stage" id="flyward-experience-stage" aria-label="Indicadores del santuario">
+      <!-- Divisor SVG Único de Silueta Andina (fill: #ECE6DF) -->
+      <svg class="flyward-mountain-crest" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          fill="#ECE6DF"
+          d="M0,0 L1440,0 L1440,74 C1320,56 1210,92 1080,76 C940,58 830,28 690,52 C550,76 430,98 280,72 C170,54 85,68 0,62 Z"
+        />
+      </svg>
+      <div class="horizon-mist-top" aria-hidden="true"></div>
+
+      <img src="image_51.png" alt="Cordillera andina y aguas termales al amanecer en Piedra de Agua" class="flyward-stage-bg" loading="lazy">
+      <div class="flyward-stage-veil" aria-hidden="true"></div>
+
+      <div class="flyward-stage-content">
+        <h2 class="flyward-stage-heading">EXPERIENCIA QUE PUEDES SENTIR</h2>
+        <div class="flyward-stage-grid">
+          <div class="flyward-stage-col">
+            <span class="flyward-stat-label">AGUAS TERMALES VOLCÁNICAS</span>
+            <div class="flyward-stat-rise">
+              <span class="flyward-stat-num"><span class="flyward-stat-count">41</span>°C</span>
+              <span class="flyward-stat-star" aria-hidden="true">*</span>
+            </div>
+          </div>
+
+          <div class="flyward-stage-col">
+            <span class="flyward-stat-label">DÍAS ABIERTO AL AÑO</span>
+            <div class="flyward-stat-rise">
+              <span class="flyward-stat-num"><span class="flyward-stat-count">365</span></span>
+              <span class="flyward-stat-star" aria-hidden="true">*</span>
+            </div>
+          </div>
+
+          <div class="flyward-stage-col">
+            <span class="flyward-stat-label">MINERALES &amp; LODOS NATURALES</span>
+            <div class="flyward-stat-rise">
+              <span class="flyward-stat-num"><span class="flyward-stat-count">100</span>%</span>
+              <span class="flyward-stat-star" aria-hidden="true">*</span>
+            </div>
+          </div>
+
+          <div class="flyward-stage-col">
+            <span class="flyward-stat-label">RITUALES &amp; TERAPIAS ÚNICAS</span>
+            <div class="flyward-stat-rise">
+              <span class="flyward-stat-num"><span class="flyward-stat-count">15</span>+</span>
+              <span class="flyward-stat-star" aria-hidden="true">*</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <img src="image_51.png" alt="" aria-hidden="true" class="flyward-stage-fg-rocks" loading="lazy">
+      <div class="horizon-mist-bottom" aria-hidden="true"></div>
     </section>
 
     <!-- PASO C — SECCIÓN GASTRONOMÍA & BOUTIQUE CON COLUMNA DERECHA STICKY (ESTILO TASTE CASANGELINA.COM) -->

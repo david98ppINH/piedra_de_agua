@@ -1294,7 +1294,9 @@ function initScrollAnimations() {
         start: 'top top',
         end: '+=260%',
         pin: true,
+        pinSpacing: true,
         scrub: 0.6,
+        invalidateOnRefresh: true,
         onUpdate: (self) => {
           if (isProgrammaticScroll) return;
           const idx = Math.min(totalExp - 1, Math.floor(self.progress * totalExp));
@@ -1331,6 +1333,184 @@ function initScrollAnimations() {
   }
 
   /* ------------------------------------------
+     5A-ORELUNE. #experiencias — EXPANSIÓN FULL-BLEED + TELÓN ASCENDENTE + HUD
+     ------------------------------------------ */
+  const oreluneStage = document.getElementById('orelune-pinned-stage');
+  if (oreluneStage) {
+    const oreluneFrame = document.getElementById('orelune-frame');
+    const oreluneBgSlides = gsap.utils.toArray('.orelune-bg-slide', oreluneStage);
+    const oreluneDetailLayers = gsap.utils.toArray('.orelune-detail-layer', oreluneStage);
+    const oreluneTabs = gsap.utils.toArray('.orelune-nav-item', oreluneStage);
+    const totalOreluneSteps = oreluneBgSlides.length;
+
+    let activeOreluneStep = 0;
+    let oreluneTrigger = null;
+
+    const stepRanges = [
+      [0, 0.22],
+      [0.22, 0.45],
+      [0.45, 0.72],
+      [0.72, 1]
+    ];
+
+    const syncDetailClips = () => {
+      oreluneDetailLayers.forEach((layer, i) => {
+        const rect = layer.getBoundingClientRect();
+        if (!rect.height) return;
+
+        let topClip = 0;
+        if (i > 0 && oreluneBgSlides[i]) {
+          const yCutIn = oreluneBgSlides[i].getBoundingClientRect().top;
+          topClip = Math.max(0, Math.min(100, ((yCutIn - rect.top) / rect.height) * 100));
+        }
+
+        let bottomClip = 0;
+        if (i < totalOreluneSteps - 1 && oreluneBgSlides[i + 1]) {
+          const yCutOut = oreluneBgSlides[i + 1].getBoundingClientRect().top;
+          const nextTopClip = Math.max(0, Math.min(100, ((yCutOut - rect.top) / rect.height) * 100));
+          bottomClip = 100 - nextTopClip;
+        }
+
+        layer.style.clipPath = `inset(${topClip}% 0% ${bottomClip}% 0%)`;
+      });
+    };
+
+    const updateProgressLines = (globalProgress, activeIdx) => {
+      oreluneTabs.forEach((tab, i) => {
+        const line = tab.querySelector('.orelune-progress-line');
+        if (!line) return;
+        if (i < activeIdx) {
+          tab.classList.add('is-completed');
+          line.style.transform = 'scaleX(1)';
+        } else if (i === activeIdx) {
+          tab.classList.remove('is-completed');
+          const [startP, endP] = stepRanges[i] || [0, 1];
+          const localP = Math.max(0, Math.min(1, (globalProgress - startP) / (endP - startP)));
+          line.style.transform = `scaleX(${localP})`;
+        } else {
+          tab.classList.remove('is-completed');
+          line.style.transform = 'scaleX(0)';
+        }
+      });
+    };
+
+    const setOreluneHud = (idx) => {
+      if (idx === activeOreluneStep) return;
+      activeOreluneStep = idx;
+
+      oreluneTabs.forEach((tab, i) => {
+        const isActive = i === idx;
+        tab.classList.toggle('is-active', isActive);
+        tab.setAttribute('aria-current', isActive ? 'true' : 'false');
+      });
+
+      oreluneDetailLayers.forEach((layer, i) => {
+        layer.classList.toggle('is-active', i === idx);
+      });
+    };
+
+    const oreluneMM = gsap.matchMedia();
+    oreluneMM.add('(min-width: 960px)', () => {
+      oreluneBgSlides.forEach((slide, i) => {
+        gsap.set(slide, {
+          yPercent: i === 0 ? 0 : 100,
+          scale: 1,
+          zIndex: i + 1
+        });
+      });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: oreluneStage,
+          start: 'top top',
+          end: '+=340%',
+          pin: true,
+          pinSpacing: true,
+          scrub: 0.85,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const p = self.progress;
+            let stepIdx = 0;
+            if (p >= 0.72) stepIdx = 3;
+            else if (p >= 0.45) stepIdx = 2;
+            else if (p >= 0.22) stepIdx = 1;
+            else stepIdx = 0;
+            setOreluneHud(stepIdx);
+            updateProgressLines(p, stepIdx);
+            syncDetailClips();
+          }
+        }
+      });
+
+      oreluneTrigger = tl.scrollTrigger;
+
+      // Fase 1 (0% -> 18%): Expansión del marco a 100vw x 100svh
+      tl.to(
+        oreluneFrame,
+        {
+          width: '100vw',
+          height: '100svh',
+          ease: 'none',
+          duration: 0.9
+        },
+        0
+      );
+
+      // Fases 2-4 (18% -> 100%): Telón ascendente de fotografías con guillotina clip-path sincronizada
+      for (let i = 1; i < totalOreluneSteps; i++) {
+        const label = `step-${i}`;
+        tl.addLabel(label);
+        tl.to(
+          oreluneBgSlides[i],
+          {
+            yPercent: 0,
+            ease: 'none',
+            duration: 1.35
+          },
+          label
+        );
+        tl.to(
+          oreluneBgSlides[i - 1],
+          {
+            scale: 0.96,
+            ease: 'none',
+            duration: 1.35
+          },
+          label
+        );
+      }
+
+      syncDetailClips();
+
+      return () => {
+        oreluneTrigger = null;
+      };
+    });
+
+    const stepScrollAnchors = [0.18, 0.38, 0.65, 0.95];
+    oreluneTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = parseInt(tab.getAttribute('data-step'), 10);
+        if (Number.isNaN(idx)) return;
+        if (oreluneTrigger) {
+          const targetY =
+            oreluneTrigger.start +
+            (oreluneTrigger.end - oreluneTrigger.start) * (stepScrollAnchors[idx] || 0);
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        } else {
+          oreluneBgSlides.forEach((slide, i) => {
+            gsap.set(slide, { yPercent: i === idx ? 0 : 100, zIndex: i === idx ? 5 : 1 });
+          });
+          oreluneDetailLayers.forEach((layer, i) => {
+            layer.style.clipPath = i === idx ? 'inset(0% 0% 0% 0%)' : 'inset(100% 0% 0% 0%)';
+          });
+          setOreluneHud(idx);
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------
      5B. PASO B — CARRUSEL HORIZONTAL FIJADO (.ca-extras-pinned · CASANGELINA.COM)
      ------------------------------------------ */
   const extrasSection = document.querySelector('.ca-extras-pinned');
@@ -1349,6 +1529,7 @@ function initScrollAnimations() {
             start: 'top top',
             end: '+=220%',
             pin: true,
+            pinSpacing: true,
             scrub: 0.9,
             invalidateOnRefresh: true
           }
@@ -1356,6 +1537,10 @@ function initScrollAnimations() {
       );
     });
   }
+
+  window.addEventListener('load', () => {
+    ScrollTrigger.refresh();
+  });
 
   /* ------------------------------------------
      5C. ACTO 4 — BANDA PANORÁMICA FULL-BLEED (LEGACY IF PRESENT)
@@ -1745,25 +1930,186 @@ function initScrollAnimations() {
     );
   });
 
-  // 3. Aparición escalonada de tarjetas de proceso (.or-step-card)
-  const processGrid = document.querySelector('.or-process-grid');
-  if (processGrid) {
-    const stepCards = gsap.utils.toArray('.or-step-card', processGrid);
-    if (stepCards.length > 0) {
-      gsap.from(stepCards, {
-        y: 34,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.12,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
+  // 3. Recorrido en Zigzag con Trazo Topográfico + Cierre Panorámico de Cifras (Estilo Flyward)
+  const flywardCanvas = document.getElementById('flyward-path-canvas');
+  const flywardGoldPath = document.getElementById('flyward-gold-path');
+  if (flywardCanvas && flywardGoldPath) {
+    const pathLen = flywardGoldPath.getTotalLength();
+    gsap.set(flywardGoldPath, {
+      strokeDasharray: pathLen,
+      strokeDashoffset: pathLen
+    });
+
+    gsap.to(flywardGoldPath, {
+      strokeDashoffset: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: flywardCanvas,
+        start: 'top 75%',
+        end: 'bottom 35%',
+        scrub: 0.6
+      }
+    });
+
+    const flywardSteps = gsap.utils.toArray('.flyward-step', flywardCanvas);
+    flywardSteps.forEach((step) => {
+      const fig = step.querySelector('.flyward-step-fig');
+      const img = step.querySelector('.flyward-step-fig img');
+      const carvedWord = step.querySelector('.flyward-carved-word');
+
+      if (fig) {
+        gsap.fromTo(
+          fig,
+          { clipPath: 'inset(100% 0% 0% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 1.4,
+            ease: 'power4.out',
+            scrollTrigger: {
+              trigger: step,
+              start: 'top 84%',
+              once: true
+            }
+          }
+        );
+      }
+
+      if (img) {
+        gsap.fromTo(
+          img,
+          { scale: 1.15 },
+          {
+            scale: 1,
+            duration: 1.8,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: step,
+              start: 'top 84%',
+              once: true
+            }
+          }
+        );
+      }
+
+      // Parallax inverso en palabras talladas en piedra (yPercent: 18 -> -18)
+      if (carvedWord) {
+        gsap.fromTo(
+          carvedWord,
+          { yPercent: 18 },
+          {
+            yPercent: -18,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: step,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
+          }
+        );
+      }
+    });
+
+    // Parallax diferencial entre fotos y bloques de texto en desktop
+    const flywardParallaxMM = gsap.matchMedia();
+    flywardParallaxMM.add('(min-width: 860px)', () => {
+      flywardSteps.forEach((step, idx) => {
+        const copy = step.querySelector('.flyward-step-copy');
+        const isOdd = idx % 2 === 0;
+        gsap.fromTo(
+          step,
+          { yPercent: isOdd ? -4 : 5 },
+          {
+            yPercent: isOdd ? 4 : -5,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: step,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
+          }
+        );
+        if (copy) {
+          gsap.fromTo(
+            copy,
+            { yPercent: 8 },
+            {
+              yPercent: -8,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: step,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true
+              }
+            }
+          );
+        }
+      });
+    });
+  }
+
+  // 3B. Fase 2 — Emergencia desde las Rocas + Conteo Progresivo (.flyward-experience-stage)
+  const flywardExpStage = document.getElementById('flyward-experience-stage');
+  if (flywardExpStage) {
+    const statRises = gsap.utils.toArray('.flyward-stat-rise', flywardExpStage);
+    const statCounts = gsap.utils.toArray('.flyward-stat-count', flywardExpStage);
+    const statStars = gsap.utils.toArray('.flyward-stat-star', flywardExpStage);
+
+    if (statRises.length > 0) {
+      gsap.fromTo(
+        statRises,
+        { yPercent: 105, opacity: 0.25 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          ease: 'none',
+          stagger: 0.08,
+          scrollTrigger: {
+            trigger: flywardExpStage,
+            start: 'top 80%',
+            end: 'center 50%',
+            scrub: 0.7
+          }
+        }
+      );
+    }
+
+    statCounts.forEach((el) => {
+      gsap.from(el, {
+        innerText: 0,
+        duration: 1.4,
+        ease: 'power2.out',
+        snap: { innerText: 1 },
         scrollTrigger: {
-          trigger: processGrid,
-          start: 'top 84%',
-          toggleActions: 'play none none none',
+          trigger: flywardExpStage,
+          start: 'top 72%',
           once: true
         }
       });
+    });
+
+    if (statStars.length > 0) {
+      gsap.fromTo(
+        statStars,
+        { scale: 0, rotation: -45, opacity: 0 },
+        {
+          scale: 1,
+          rotation: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.1,
+          delay: 0.45,
+          ease: 'back.out(1.6)',
+          scrollTrigger: {
+            trigger: flywardExpStage,
+            start: 'top 72%',
+            once: true
+          }
+        }
+      );
     }
   }
 

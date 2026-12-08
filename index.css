@@ -2977,44 +2977,330 @@ html.ca-gsap-active .place-fig {
    PASO 3 DE 5 — ACTO 3: ESCAPARATE DE EXPERIENCIAS 66/34 SIN CAJAS
    (.ca-experiences-pin · ZERO GRADIENTS · PURE var(--bg-base))
    ========================================== */
+/* ==========================================
+   ACTO 3 — EXPERIENCIAS TERMALES (.orelune-how-section · ORELUNE FULL-BLEED + HUD)
+   ========================================== */
+.orelune-how-section {
+  background-color: var(--bg-base);
+  position: relative;
+  width: 100%;
+  border-top: 1px solid var(--hairline-border);
+  border-radius: 0;
+}
+
+.orelune-intro-header {
+  background-color: var(--bg-base);
+  padding: clamp(5rem, 9vw, 8.5rem) 2rem 3rem;
+  text-align: center;
+}
+
+.orelune-intro-eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--primary-gold);
+}
+
+.orelune-intro-title {
+  max-width: 22ch;
+  margin-inline: auto;
+  margin-top: 1rem;
+  margin-bottom: 0;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 4.4vw, 4.2rem);
+  line-height: 1.08;
+  color: var(--text-main);
+}
+
+.orelune-pinned-stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--bg-base);
+  border-radius: 0;
+}
+
+.orelune-frame {
+  position: relative;
+  width: 68vw;
+  height: 64vh;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 0;
+  background-color: #0c0a09;
+  will-change: width, height;
+}
+
+.orelune-bg-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0;
+  will-change: transform;
+}
+
+.orelune-bg-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 0;
+  z-index: 1;
+}
+
+.orelune-slide-veil {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(12, 10, 9, 0.45);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.orelune-hud-nav,
+.orelune-hud-nav *,
+.orelune-detail-layer,
+.orelune-detail-layer * {
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+/* HUD Inferior Izquierdo Fijo */
+.orelune-hud-nav {
+  position: absolute;
+  left: clamp(2rem, 5vw, 5rem);
+  bottom: clamp(2.5rem, 6vh, 5rem);
+  z-index: 20;
+  width: min(330px, 34vw);
+  display: flex;
+  flex-direction: column;
+}
+
+.orelune-nav-item {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.05rem 0;
+  background: transparent !important;
+  border: none;
+  border-bottom: 1px solid rgba(246, 242, 236, 0.2);
+  border-radius: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.orelune-nav-label {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.98rem;
+  letter-spacing: 0.02em;
+  color: rgba(246, 242, 236, 0.45);
+  transition: color 0.35s ease;
+}
+
+.orelune-nav-item:hover .orelune-nav-label {
+  color: rgba(246, 242, 236, 0.8);
+}
+
+.orelune-nav-item.is-active .orelune-nav-label {
+  color: #f6f2ec;
+  font-weight: 400;
+}
+
+.orelune-hud-dots {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  color: rgba(246, 242, 236, 0.28);
+  transition: color 0.35s ease;
+}
+
+.orelune-nav-item.is-active .orelune-hud-dots {
+  color: #f6f2ec;
+}
+
+.orelune-progress-line {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: #f6f2ec;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.orelune-nav-item.is-completed .orelune-progress-line {
+  background-color: rgba(246, 242, 236, 0.45);
+}
+
+/* Capa B: 4 Bloques de Detalle Derecho Fijos Recortados por Clip-Path */
+.orelune-detail-layer {
+  position: absolute;
+  right: clamp(2rem, 5vw, 5rem);
+  bottom: clamp(2.5rem, 6vh, 5rem);
+  z-index: 15;
+  width: min(470px, 42vw);
+  color: #f6f2ec;
+  pointer-events: none;
+  clip-path: inset(100% 0% 0% 0%);
+  will-change: clip-path;
+}
+
+.orelune-detail-layer[data-step="0"] {
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+.orelune-detail-layer.is-active {
+  pointer-events: auto;
+}
+
+.orelune-hud-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 3.1vw, 3rem);
+  line-height: 1.08;
+  color: #f6f2ec;
+  margin: 0 0 0.75rem 0;
+}
+
+.orelune-hud-desc {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: rgba(246, 242, 236, 0.88);
+  margin: 0 0 1.25rem 0;
+}
+
+.orelune-hud-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.orelune-hud-check {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #f6f2ec;
+}
+
+.orelune-hud-check svg {
+  flex-shrink: 0;
+}
+
+.orelune-hud-cta {
+  display: inline-flex;
+  margin-top: 1.5rem;
+  color: #f6f2ec;
+  border-bottom: 1px solid rgba(246, 242, 236, 0.5);
+  padding-bottom: 0.25rem;
+  border-radius: 0;
+}
+
+.orelune-hud-cta::after {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .orelune-pinned-stage {
+    height: auto;
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .orelune-frame {
+    width: 100%;
+    height: 70vh;
+    min-height: 480px;
+  }
+
+  .orelune-detail-layer {
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 1.75rem;
+    width: auto;
+  }
+
+  .orelune-hud-nav {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    background-color: #0c0a09;
+    padding: 1.25rem 1.5rem 2rem;
+  }
+}
+
 .ca-experiences-pin {
   background-color: var(--bg-base);
   position: relative;
+  z-index: 2;
   width: 100%;
   overflow: hidden;
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.5rem;
   padding-block: clamp(4.5rem, 8vw, 6.5rem);
+  border-radius: 0;
 }
 
 @media (min-width: 960px) {
   .ca-experiences-pin {
+    min-height: 100svh;
     height: 100svh;
     padding-block: 0;
-    grid-template-columns: 66fr 34fr;
+    display: grid;
+    grid-template-columns: 62fr 38fr;
     gap: 0;
     align-items: center;
+    background-color: var(--bg-base);
+    position: relative;
+    z-index: 2;
   }
 }
 
-/* Columna Izquierda: Visor Fotográfico Full-Bleed Lateral (66%) */
+/* Columna Izquierda: Visor Fotográfico Full-Bleed Lateral (62%) */
 .ca-exp-stage {
   width: 100%;
-  height: 54vh;
-  min-height: 320px;
+  height: 78vh;
+  min-height: 520px;
   margin-left: 0;
   border-radius: 0;
   border: none;
   box-shadow: none;
   overflow: hidden;
   position: relative;
-  background-color: #0c0a09;
+  background-color: var(--bg-base);
 }
 
 @media (min-width: 960px) {
   .ca-exp-stage {
-    height: 80vh;
+    width: 100%;
+    height: 78vh;
     min-height: 520px;
   }
 }
@@ -3029,6 +3315,7 @@ html.ca-gsap-active .place-fig {
   clip-path: inset(100% 0% 0% 0%);
   z-index: 1;
   will-change: clip-path;
+  border-radius: 0;
 }
 
 .ca-exp-media.is-active {
@@ -3040,7 +3327,9 @@ html.ca-gsap-active .place-fig {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
+  border-radius: 0;
   will-change: transform;
 }
 
@@ -4222,256 +4511,6 @@ html.ca-gsap-active .place-fig {
 }
 
 /* ==========================================
-   PASO B — CARRUSEL HORIZONTAL FIJADO (.ca-extras-pinned)
-   ESTILO "THE EXTRAS THAT COUNT" CASANGELINA.COM · ZERO GRADIENTS
-   ========================================== */
-.ca-extras-pinned {
-  --primary-gold: #d4af37;
-  position: relative;
-  width: 100%;
-  height: 100svh;
-  min-height: 680px;
-  overflow: hidden;
-  background-color: #0c0a09;
-  color: #f6f2ec;
-}
-
-.ca-extras-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: blur(22px) saturate(0.75);
-  transform: scale(1.08);
-  z-index: 0;
-}
-
-.ca-extras-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background-color: rgba(10, 9, 8, 0.56);
-  pointer-events: none;
-}
-
-/* Encabezado Flotante Superior Derecho */
-.ca-extras-header {
-  position: absolute;
-  top: clamp(5.8rem, 10.5vh, 7rem);
-  right: clamp(2rem, 6vw, 6.5rem);
-  z-index: 5;
-  max-width: 680px;
-  text-align: right;
-  color: #f6f2ec;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.4rem;
-  pointer-events: none;
-}
-
-.ca-extras-eyebrow {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.25rem;
-  color: var(--primary-gold);
-  line-height: 1.1;
-}
-
-.ca-extras-sub {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 400;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: rgba(246, 242, 236, 0.85);
-}
-
-.ca-extras-title {
-  font-family: var(--font-sans);
-  font-weight: 200;
-  font-size: clamp(1.9rem, 3.3vw, 3.2rem);
-  line-height: 1.06;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #f6f2ec;
-  margin: 0.2rem 0 0 0;
-  max-width: 22ch;
-}
-
-/* Cinta Horizontal Deslizable (#ca-extras-track) */
-.ca-extras-track {
-  position: absolute;
-  bottom: clamp(2rem, 4.2vh, 3.75rem);
-  left: 0;
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(3.25rem, 5.5vw, 6rem);
-  padding-left: 12vw;
-  padding-right: 18vw;
-  z-index: 4;
-  will-change: transform;
-}
-
-.ca-extra-card {
-  flex: 0 0 auto;
-  width: clamp(260px, 24vw, 340px);
-  padding-left: 2.25rem;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.ca-extra-media-wrap {
-  position: relative;
-  width: 100%;
-  margin-bottom: 0;
-}
-
-/* Firma visual de Casa Angelina: etiqueta vertical rotada -90deg al borde inferior izquierdo */
-.ca-extra-vlabel {
-  position: absolute;
-  left: -2.25rem;
-  bottom: 0;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-family: var(--font-sans);
-  font-weight: 200;
-  font-size: clamp(1.15rem, 1.7vw, 1.65rem);
-  letter-spacing: 0.14em;
-  line-height: 1;
-  color: #f6f2ec;
-  text-transform: uppercase;
-  white-space: nowrap;
-  user-select: none;
-  pointer-events: none;
-}
-
-.ca-extra-frame {
-  width: 100%;
-  height: clamp(240px, 34vh, 330px);
-  margin: 0;
-  border-radius: 0;
-  overflow: hidden;
-  background-color: #0c0a09;
-  max-height: 37svh;
-}
-
-.ca-extra-h1 .ca-extra-frame {
-  height: min(270px, 32svh);
-}
-
-.ca-extra-h2 .ca-extra-frame {
-  height: min(330px, 37svh);
-}
-
-.ca-extra-h3 .ca-extra-frame {
-  height: min(285px, 33svh);
-}
-
-.ca-extra-h4 .ca-extra-frame {
-  height: min(320px, 36svh);
-}
-
-.ca-extra-h5 .ca-extra-frame {
-  height: min(275px, 32.5svh);
-}
-
-.ca-extra-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ca-extra-card:hover .ca-extra-frame img {
-  transform: scale(1.05);
-}
-
-.ca-extra-card-title {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(1.35rem, 1.75vw, 1.65rem);
-  line-height: 1.15;
-  color: #f6f2ec;
-  margin: 1rem 0 0.45rem 0;
-}
-
-.ca-extra-card-desc {
-  font-family: var(--font-sans);
-  font-size: 0.88rem;
-  font-weight: 300;
-  line-height: 1.55;
-  color: rgba(246, 242, 236, 0.85);
-  margin: 0 0 0.85rem 0;
-}
-
-.ca-extra-card-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-}
-
-.ca-extras-pinned .btn-editorial-link {
-  color: var(--primary-gold);
-  font-weight: 400;
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  padding-bottom: 0.3rem;
-}
-
-.ca-extras-pinned .btn-editorial-link:hover {
-  color: #f6f2ec;
-}
-
-.ca-extras-pinned .btn-editorial-link::after {
-  background: var(--primary-gold);
-}
-
-/* Fallback limpio en Móvil (< 960px) */
-@media (max-width: 959px) {
-  .ca-extras-pinned {
-    height: auto;
-    min-height: 0;
-    padding-block: 5.5rem 4rem;
-  }
-
-  .ca-extras-header {
-    position: relative;
-    top: auto;
-    right: auto;
-    padding-inline: 1.5rem;
-    margin-bottom: 2.75rem;
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .ca-extras-track {
-    position: relative;
-    bottom: auto;
-    left: auto;
-    overflow-x: auto;
-    padding-inline: 1.5rem;
-    gap: 2.25rem;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .ca-extras-track::-webkit-scrollbar {
-    display: none;
-  }
-
-  .ca-extra-frame {
-    max-height: 360px;
-  }
-}
-
-/* ==========================================
    PASO C — SECCIÓN GASTRONOMÍA & BOUTIQUE STICKY (.ca-taste-sticky)
    ESTILO "TASTE" CASANGELINA.COM · SOLID #0c0a09 · ZERO GRADIENTS
    ========================================== */
@@ -5041,149 +5080,445 @@ h1 em, h2 em, h3 em,
   transform: translateX(4px);
 }
 
-/* 4. Orelune Ritual Process & Metric Counters Section */
-.or-process-section {
+/* 4. Sección Recorrido en Zigzag con Trazo Topográfico + Cierre Panorámico de Cifras (Estilo Flyward) */
+.flyward-journey-section {
+  background-color: #ECE6DF;
+  padding-top: clamp(6rem, 11vw, 11rem);
+  padding-bottom: clamp(6rem, 10vw, 9rem);
   position: relative;
-  padding: clamp(5rem, 9vw, 8.5rem) clamp(1.5rem, 5vw, 4.5rem);
-  background-color: var(--bg-base);
-  border-top: 1px solid var(--hairline-border);
-  border-bottom: 1px solid var(--hairline-border);
+  overflow-x: clip;
+  overflow-y: visible;
+  border-radius: 0;
 }
 
-.or-process-inner {
-  max-width: 1380px;
-  margin: 0 auto;
+.flyward-journey-head {
+  width: min(92%, 1100px);
+  margin-inline: auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
 }
 
-.or-process-header {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(1.5rem, 4vw, 4rem);
-  align-items: end;
-  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+.flyward-eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #9a6b25;
 }
 
-.or-process-title {
+.flyward-title {
+  max-width: 24ch;
+  margin-inline: auto;
+  margin-top: 1rem;
+  margin-bottom: 0;
   font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 3.8vw, 3.6rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--text-main);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 4.4vw, 4.2rem);
+  line-height: 1.06;
+  color: #2a2320;
 }
 
-.or-process-lead {
+.flyward-title em {
+  font-style: italic;
+  color: #9a6b25;
+}
+
+.flyward-subtitle {
+  max-width: 54ch;
+  margin-inline: auto;
+  margin-top: 1.1rem;
+  margin-bottom: 0;
   font-family: var(--font-sans);
   font-size: var(--fs-body);
-  line-height: 1.6;
-  color: var(--text-muted);
-  max-width: 44ch;
-  justify-self: end;
+  line-height: 1.65;
+  color: rgba(42, 35, 32, 0.78);
 }
 
-/* Metric Counter Strip */
-.or-metrics-bar {
+.flyward-path-canvas {
+  width: min(92%, 1380px);
+  margin: clamp(4.5rem, 8vw, 7.5rem) auto 0;
+  position: relative;
+}
+
+.flyward-topo-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flyward-topo-contour {
+  fill: none;
+  stroke: rgba(42, 35, 32, 0.07);
+  stroke-width: 1;
+}
+
+.flyward-gold-path {
+  fill: none;
+  stroke: #a3752c;
+  stroke-width: 1.4;
+}
+
+/* Retícula Asimétrica de 12 Columnas (Broken Grid) */
+.flyward-broken-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
-  padding: 2rem 0;
-  margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
-  border-top: 1px solid var(--hairline-border);
-  border-bottom: 1px solid var(--hairline-border);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(5rem, 9vw, 9rem) 2rem;
+  position: relative;
+  z-index: 2;
 }
 
-.or-metric-item {
+.flyward-step {
+  position: relative;
+  z-index: 2;
+  border-radius: 0;
+}
+
+.flyward-step.is-station-1 {
+  grid-column: 2 / 7;
+}
+
+.flyward-step.is-station-2 {
+  grid-column: 7 / 13;
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+.flyward-step.is-station-3 {
+  grid-column: 3 / 8;
+}
+
+.flyward-step.is-station-4 {
+  grid-column: 6 / 12;
+}
+
+/* Tipografía Monumental Tallada en Piedra */
+.flyward-carved-word {
+  position: absolute;
+  top: -3.5rem;
+  left: -2.5rem;
+  z-index: 0;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(5.5rem, 12vw, 11.5rem);
+  letter-spacing: 0.08em;
+  color: #e2dad0;
+  line-height: 0.9;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.flyward-step.is-station-2 .flyward-carved-word,
+.flyward-step.is-station-4 .flyward-carved-word {
+  left: auto;
+  right: -2rem;
+}
+
+.flyward-step-media {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  border-radius: 0;
+}
+
+.flyward-step-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #2a2320;
+  color: #f6f2ec;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 4;
+}
+
+.flyward-step-fig {
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 0;
+  overflow: hidden;
+  background-color: #ECE6DF;
+}
+
+.flyward-step.is-station-1 .flyward-step-fig {
+  aspect-ratio: 3 / 4;
+}
+
+.flyward-step.is-station-2 .flyward-step-fig {
+  aspect-ratio: 16 / 10;
+}
+
+.flyward-step.is-station-3 .flyward-step-fig {
+  aspect-ratio: 4 / 5;
+}
+
+.flyward-step.is-station-4 .flyward-step-fig {
+  aspect-ratio: 16 / 9;
+}
+
+.flyward-step-fig img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 0;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flyward-step:hover .flyward-step-fig img {
+  transform: scale(1.04);
+}
+
+.flyward-step-copy {
+  position: relative;
+  z-index: 2;
+  margin-top: 1.65rem;
+}
+
+.flyward-step-copy.is-offset-copy {
+  margin-left: 14%;
+}
+
+.flyward-step-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.flyward-meta-rule {
+  display: inline-block;
+  width: 36px;
+  height: 1px;
+  background-color: #a3752c;
+  flex-shrink: 0;
+}
+
+.flyward-meta-tag {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #a3752c;
+}
+
+.flyward-step-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.85rem, 2.6vw, 2.45rem);
+  line-height: 1.12;
+  color: #2a2320;
+  margin: 0 0 0.65rem 0;
+}
+
+.flyward-step-desc {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: rgba(42, 35, 32, 0.78);
+  max-width: 44ch;
+  margin: 0;
+}
+
+/* Parte 2: Sección Panorámica Limpia de Cifras (.flyward-experience-stage) */
+.flyward-experience-stage {
+  width: 100%;
+  min-height: 100svh;
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 0;
+  background-color: #0c0a09;
 }
 
-.or-metric-value {
+.flyward-experience-stage * {
+  text-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.flyward-mountain-crest {
+  position: absolute;
+  top: -12px;
+  left: -3%;
+  width: 106%;
+  height: clamp(110px, 14vw, 190px);
+  z-index: 5;
+  filter: blur(10px);
+  pointer-events: none;
+  display: block;
+}
+
+.horizon-mist-top {
+  position: absolute;
+  top: -55px;
+  left: -8%;
+  width: 116%;
+  height: 140px;
+  z-index: 5;
+  pointer-events: none;
+  background-color: #ECE6DF;
+  filter: blur(42px);
+  opacity: 0.96;
+}
+
+.horizon-mist-bottom {
+  position: absolute;
+  bottom: -55px;
+  left: -8%;
+  width: 116%;
+  height: 145px;
+  z-index: 4;
+  pointer-events: none;
+  background-color: #0c0a09;
+  filter: blur(44px);
+  opacity: 0.98;
+}
+
+.flyward-stage-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.flyward-stage-veil {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(12, 10, 9, 0.36);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.flyward-stage-content {
+  position: relative;
+  z-index: 2;
+  width: min(92%, 1240px);
+  padding-top: 6rem;
+  padding-bottom: clamp(6rem, 11vh, 9rem);
+}
+
+.flyward-stage-fg-rocks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 3;
+  pointer-events: none;
+  filter: brightness(0.72);
+  clip-path: polygon(0% 80%, 15% 77%, 30% 81%, 46% 78%, 62% 82%, 78% 76%, 92% 72%, 100% 69%, 100% 100%, 0% 100%);
+}
+
+.flyward-stat-rise {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+}
+
+.flyward-stage-heading {
   font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 3.6vw, 3.2rem);
-  font-weight: 500;
+  font-weight: 300;
+  font-size: clamp(2.3rem, 4.4vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: 0.02em;
+  color: #f6f2ec;
+  margin: 0 0 clamp(3.2rem, 6vw, 5rem) 0;
+}
+
+.flyward-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.flyward-stage-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flyward-stat-label {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 236, 0.85);
+  margin-bottom: 1.15rem;
+}
+
+.flyward-stat-num {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(3.5rem, 6vw, 5.8rem);
   line-height: 1;
-  color: var(--primary-gold);
+  color: #f6f2ec;
   font-variant-numeric: tabular-nums;
 }
 
-.or-metric-label {
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-/* 4-Step Ritual Process Cards */
-.or-process-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.or-step-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2.25rem;
-  padding: 1.75rem 1.5rem;
-  border-radius: 0.75rem;
-  border: 1px solid var(--hairline-border);
-  background-color: var(--bg-elevated);
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.45s ease,
-    background-color 0.45s ease;
-}
-
-.or-step-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--primary-gold);
-}
-
-.or-step-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.or-step-num {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+.flyward-stat-star {
   color: var(--primary-gold);
-  padding: 0.3rem 0.65rem;
-  border-radius: 9999px;
-  border: 1px solid var(--hairline-border);
-}
-
-.or-step-icon {
   font-size: 1.25rem;
-  color: var(--text-muted);
-  transition: color 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 1rem;
 }
 
-.or-step-card:hover .or-step-icon {
-  color: var(--primary-gold);
-  transform: scale(1.12);
-}
+@media (max-width: 859px) {
+  .flyward-stage-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 1.5rem;
+  }
 
-.or-step-title {
-  font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-weight: 500;
-  line-height: 1.25;
-  color: var(--text-main);
-  margin-bottom: 0.6rem;
-}
+  .flyward-topo-svg,
+  .flyward-carved-word {
+    display: none;
+  }
 
-.or-step-desc {
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.55;
-  color: var(--text-muted);
+  .flyward-broken-grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+
+  .flyward-step,
+  .flyward-step.is-station-1,
+  .flyward-step.is-station-2,
+  .flyward-step.is-station-3,
+  .flyward-step.is-station-4 {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+  }
+
+  .flyward-step-copy.is-offset-copy {
+    margin-left: 0;
+  }
+
+  .flyward-step-badge {
+    top: 12px;
+    right: 12px;
+  }
 }
 
 /* 5. Orelune FAQ Accordion Section */
@@ -7288,5 +7623,268 @@ h1 em, h2 em, h3 em,
   .or-contact-cards,
   .or-contact-row-2 {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   PASO B — CARRUSEL HORIZONTAL FIJADO (.ca-extras-pinned)
+   PALETA OFICIAL ÚNICA (--bg-base) · ZERO BLUR · ZERO GRADIENTS · 0px RADIUS
+   ========================================== */
+.ca-extras-pinned {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 680px;
+  overflow: hidden;
+  background: var(--bg-base) !important;
+  background-color: var(--bg-base) !important;
+  background-image: none !important;
+  color: var(--text-main) !important;
+  border-top: 1px solid var(--hairline-border);
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.ca-extras-pinned::before,
+.ca-extras-pinned::after {
+  content: none !important;
+  display: none !important;
+}
+
+.ca-extras-pinned *,
+.ca-extras-pinned img {
+  border-radius: 0 !important;
+}
+
+.ca-extras-watermark {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: clamp(6rem, 14vw, 14rem);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: rgba(var(--primary-gold-rgb), 0.08);
+  position: absolute;
+  top: 10vh;
+  left: 4vw;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.ca-extras-header {
+  position: absolute;
+  top: clamp(5.8rem, 10.5vh, 7rem);
+  right: clamp(2rem, 6vw, 6.5rem);
+  z-index: 5;
+  max-width: 680px;
+  text-align: right;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+
+.ca-extras-header .eyebrow,
+.ca-extras-eyebrow {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.25rem;
+  color: var(--primary-gold);
+  line-height: 1.1;
+}
+
+.ca-extras-sub {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ca-extras-header h2,
+.ca-extras-title {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: clamp(1.9rem, 3.3vw, 3.2rem);
+  line-height: 1.06;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  margin: 0.2rem 0 0 0;
+  max-width: 22ch;
+}
+
+#ca-extras-track,
+.ca-extras-track {
+  position: absolute;
+  bottom: clamp(2rem, 4.2vh, 3.75rem);
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(3.25rem, 5.5vw, 6rem);
+  padding-left: 12vw;
+  padding-right: 18vw;
+  z-index: 4;
+  will-change: transform;
+}
+
+.ca-extra-card {
+  flex: 0 0 auto;
+  width: clamp(260px, 24vw, 340px);
+  padding-left: 2.25rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ca-extra-media-wrap {
+  position: relative;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.ca-extra-vlabel {
+  position: absolute;
+  left: -2.25rem;
+  bottom: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: clamp(1.15rem, 1.7vw, 1.65rem);
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: var(--primary-gold);
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+.ca-extra-frame {
+  width: 100%;
+  height: clamp(240px, 34vh, 330px);
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background-color: var(--bg-base);
+  max-height: 37svh;
+}
+
+.ca-extra-h1 .ca-extra-frame {
+  height: min(270px, 32svh);
+}
+
+.ca-extra-h2 .ca-extra-frame {
+  height: min(330px, 37svh);
+}
+
+.ca-extra-h3 .ca-extra-frame {
+  height: min(285px, 33svh);
+}
+
+.ca-extra-h4 .ca-extra-frame {
+  height: min(320px, 36svh);
+}
+
+.ca-extra-h5 .ca-extra-frame {
+  height: min(275px, 32.5svh);
+}
+
+.ca-extra-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ca-extra-card:hover .ca-extra-frame img {
+  transform: scale(1.05);
+}
+
+.ca-extra-card h3,
+.ca-extra-card-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 1.75vw, 1.65rem);
+  line-height: 1.15;
+  color: var(--text-main);
+  margin: 1rem 0 0.45rem 0;
+}
+
+.ca-extra-card-desc {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 0 0 0.85rem 0;
+}
+
+.ca-extra-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.ca-extras-pinned .btn-editorial-link {
+  color: var(--primary-gold);
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  padding-bottom: 0.3rem;
+}
+
+.ca-extras-pinned .btn-editorial-link:hover {
+  color: var(--text-main);
+}
+
+.ca-extras-pinned .btn-editorial-link::after {
+  background: var(--primary-gold);
+}
+
+@media (max-width: 959px) {
+  .ca-extras-pinned {
+    height: auto;
+    min-height: 0;
+    padding-block: 5.5rem 4rem;
+  }
+
+  .ca-extras-header {
+    position: relative;
+    top: auto;
+    right: auto;
+    padding-inline: 1.5rem;
+    margin-bottom: 2.75rem;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  #ca-extras-track,
+  .ca-extras-track {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    overflow-x: auto;
+    padding-inline: 1.5rem;
+    gap: 2.25rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #ca-extras-track::-webkit-scrollbar,
+  .ca-extras-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ca-extra-frame {
+    max-height: 360px;
   }
 }
