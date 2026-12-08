@@ -10,6 +10,7 @@
   <meta name="description" content="Piedra de Agua reúne y concentra servicios basados en agua, vapor y lodo termal de origen volcánico en un ambiente de relajación único en Cuenca, Ecuador.">
   
   <!-- Libraries (CDNs) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -129,33 +130,41 @@
     <section class="ca-hero-morph-stage" id="ca-hero-morph-stage">
       <!-- Fotografía Principal Protagonista que se encoge al hacer scroll -->
       <div class="ca-hero-pure or-about-hero" id="ca-hero-morph-box">
-        <img class="ca-hero-media or-about-hero-bg" id="or-about-hero-bg" src="https://assets.cdn.filesafe.space/vKgJmIGrNvX9v3gNSYZc/media/6a20f5e3da24932f12014c9a.webp" alt="Piedra de Agua Fuente Termal &amp; Spa" loading="eager" fetchpriority="high">
+        <video
+          id="or-about-hero-bg"
+          class="ca-hero-media or-about-hero-bg"
+          src="Piedra%20de%20Agua%20-%20Web.mp4"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+          disablepictureinpicture
+        ></video>
         <div class="ca-hero-scrim or-about-hero-scrim" aria-hidden="true"></div>
 
-        <div class="or-about-hero-main">
-          <div class="or-about-hero-content">
-            <div class="or-about-stars" aria-label="5 estrellas">
-              <i class="ph-bold ph-star" aria-hidden="true"></i>
-              <i class="ph-bold ph-star" aria-hidden="true"></i>
-              <i class="ph-bold ph-star" aria-hidden="true"></i>
-              <i class="ph-bold ph-star" aria-hidden="true"></i>
-              <i class="ph-bold ph-star" aria-hidden="true"></i>
-            </div>
-            <span class="or-eyebrow">FUENTE TERMAL &amp; SPA · CUENCA, ECUADOR</span>
-            <h1 class="or-about-hero-title">
-              Piedra de Agua, santuario de <em>energía volcánica</em>.
-            </h1>
-          </div>
+        <div class="ca-hero-center hero-center-signature-wrap">
+          <span class="hero-center-kicker">— &nbsp; FUENTE TERMAL &amp; SPA · CUENCA, ECUADOR &nbsp; —</span>
+          <div class="hero-center-signature" aria-label="Piedra de Agua">Piedra de Agua</div>
+          <div class="hero-center-hairline" aria-hidden="true"></div>
         </div>
 
-        <div class="or-about-hero-footer">
-          <p class="or-about-hero-desc">
-            El único Spa Termal en Cuenca desarrollado sobre una vertiente de agua caliente e impresionantes cuevas subterráneas de origen volcánico.
-          </p>
+        <div class="or-about-hero-footer hero-bottom-editorial">
+          <div class="hero-bottom-left">
+            <div class="hero-bottom-stars" aria-label="5 estrellas">☆☆☆☆☆</div>
+            <h1 class="hero-base-title">Santuario de energía volcánica.</h1>
+          </div>
 
-          <button type="button" id="ca-ambient-toggle" class="or-about-pause-btn" aria-pressed="false" aria-label="Pausar o activar movimiento ambiental">
-            <i class="ph-bold ph-pause" aria-hidden="true"></i>
-          </button>
+          <span class="hero-scroll-hint" aria-hidden="true">↓ DESCUBRIR</span>
+
+          <div class="hero-bottom-right">
+            <p class="hero-bottom-desc">
+              El único Spa Termal en Cuenca desarrollado sobre una vertiente de agua caliente e impresionantes cuevas subterráneas de origen volcánico.
+            </p>
+            <button type="button" id="ca-ambient-toggle" class="or-about-pause-btn" aria-pressed="false" aria-label="Pausar o activar movimiento ambiental">
+              <i class="ph-bold ph-pause" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -517,53 +526,45 @@
 
     <!-- PARTE 2 — SECCIÓN PANORÁMICA DE CIFRAS (.flyward-experience-stage) -->
     <section class="flyward-experience-stage" id="flyward-experience-stage" aria-label="Indicadores del santuario">
-      <!-- Divisor SVG Único de Silueta Andina (fill: #ECE6DF) -->
-      <svg class="flyward-mountain-crest" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-        <path
-          fill="#ECE6DF"
-          d="M0,0 L1440,0 L1440,74 C1320,56 1210,92 1080,76 C940,58 830,28 690,52 C550,76 430,98 280,72 C170,54 85,68 0,62 Z"
-        />
-      </svg>
-      <div class="horizon-mist-top" aria-hidden="true"></div>
-
-      <img src="image_51.png" alt="Cordillera andina y aguas termales al amanecer en Piedra de Agua" class="flyward-stage-bg" loading="lazy">
-      <div class="flyward-stage-veil" aria-hidden="true"></div>
+      <div class="experience-photo-layer">
+        <img src="image_51.png" alt="Cordillera andina y aguas termales al amanecer en Piedra de Agua" class="flyward-stage-bg" loading="lazy">
+        <div class="flyward-stage-veil" aria-hidden="true"></div>
+      </div>
 
       <div class="flyward-stage-content">
-        <h2 class="flyward-stage-heading">EXPERIENCIA QUE PUEDES SENTIR</h2>
-        <div class="flyward-stage-grid">
-          <div class="flyward-stage-col">
-            <span class="flyward-stat-label">AGUAS TERMALES VOLCÁNICAS</span>
-            <div class="flyward-stat-rise">
-              <span class="flyward-stat-num"><span class="flyward-stat-count">41</span>°C</span>
-              <span class="flyward-stat-star" aria-hidden="true">*</span>
-            </div>
+        <div class="experience-top-hairline" aria-hidden="true"></div>
+        <span class="experience-panoramic-kicker">— &nbsp; SANTUARIO TERMAL &amp; VOLCÁNICO &nbsp; —</span>
+        <h2 class="experience-panoramic-title">EXPERIENCIA QUE PUEDES <em>sentir</em></h2>
+        <div class="experience-panoramic-grid">
+          <div class="experience-panoramic-stat">
+            <span class="panoramic-stat-label">AGUAS TERMALES VOLCÁNICAS</span>
+            <span class="panoramic-stat-num" data-target="41" data-suffix="°C">41°C</span>
+            <span class="panoramic-stat-sub">Vertiente natural geotérmica</span>
+            <span class="panoramic-stat-dot" aria-hidden="true"></span>
           </div>
 
-          <div class="flyward-stage-col">
-            <span class="flyward-stat-label">DÍAS ABIERTO AL AÑO</span>
-            <div class="flyward-stat-rise">
-              <span class="flyward-stat-num"><span class="flyward-stat-count">365</span></span>
-              <span class="flyward-stat-star" aria-hidden="true">*</span>
-            </div>
+          <div class="experience-panoramic-stat">
+            <span class="panoramic-stat-label">DÍAS ABIERTO AL AÑO</span>
+            <span class="panoramic-stat-num" data-target="365" data-suffix="">365</span>
+            <span class="panoramic-stat-sub">Refugio permanente de descanso</span>
+            <span class="panoramic-stat-dot" aria-hidden="true"></span>
           </div>
 
-          <div class="flyward-stage-col">
-            <span class="flyward-stat-label">MINERALES &amp; LODOS NATURALES</span>
-            <div class="flyward-stat-rise">
-              <span class="flyward-stat-num"><span class="flyward-stat-count">100</span>%</span>
-              <span class="flyward-stat-star" aria-hidden="true">*</span>
-            </div>
+          <div class="experience-panoramic-stat">
+            <span class="panoramic-stat-label">MINERALES &amp; LODOS NATURALES</span>
+            <span class="panoramic-stat-num" data-target="100" data-suffix="%">100%</span>
+            <span class="panoramic-stat-sub">Arcillas volcánicas sin aditivos</span>
+            <span class="panoramic-stat-dot" aria-hidden="true"></span>
           </div>
 
-          <div class="flyward-stage-col">
-            <span class="flyward-stat-label">RITUALES &amp; TERAPIAS ÚNICAS</span>
-            <div class="flyward-stat-rise">
-              <span class="flyward-stat-num"><span class="flyward-stat-count">15</span>+</span>
-              <span class="flyward-stat-star" aria-hidden="true">*</span>
-            </div>
+          <div class="experience-panoramic-stat">
+            <span class="panoramic-stat-label">RITUALES &amp; TERAPIAS ÚNICAS</span>
+            <span class="panoramic-stat-num" data-target="15" data-suffix="+">15+</span>
+            <span class="panoramic-stat-sub">Recorridos subterráneos de autor</span>
+            <span class="panoramic-stat-dot" aria-hidden="true"></span>
           </div>
         </div>
+      </div>
       </div>
 
       <img src="image_51.png" alt="" aria-hidden="true" class="flyward-stage-fg-rocks" loading="lazy">
@@ -576,7 +577,7 @@
         <!-- Columna Izquierda (1.25fr): Galería Vertical que Fluye con el Scroll -->
         <div class="ca-taste-feed">
           <!-- Bloque 1: Libélula Restaurante -->
-          <article class="ca-taste-item">
+          <article class="ca-taste-item" data-sabor-group="0">
             <figure class="img-frame-editorial ca-taste-pano">
               <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp" alt="Libélula Restaurante Piedra de Agua" loading="lazy">
             </figure>
@@ -588,7 +589,7 @@
           </article>
 
           <!-- Bloque 2: Experiencia Culinaria & Valle Termal (2 fotos en paralelo 4/5) -->
-          <div class="ca-taste-pair">
+          <div class="ca-taste-pair" data-sabor-group="0">
             <figure class="ca-taste-pair-card">
               <div class="img-frame-editorial ca-taste-portrait">
                 <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_15_SPA-DES1-P-400x533.webp" alt="Ingredientes Orgánicos Frescos" loading="lazy">
@@ -605,7 +606,7 @@
           </div>
 
           <!-- Bloque 3: Nuestra Línea Cosmética Volcánica -->
-          <article class="ca-taste-item">
+          <article class="ca-taste-item" data-sabor-group="1">
             <figure class="img-frame-editorial ca-taste-pano">
               <img src="./Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_56_Home-Productos.webp" alt="Nuestra Línea Cosmética Volcánica" loading="lazy">
             </figure>
@@ -619,20 +620,33 @@
 
         <!-- Columna Derecha (0.75fr): Narrativa Fijada (Sticky) -->
         <aside class="ca-taste-sticky-col">
-          <span class="ca-taste-eyebrow">sabor &amp; materia</span>
+          <span class="ca-taste-eyebrow">sabor <span class="editorial-amp">&amp;</span> materia</span>
 
           <div class="ca-taste-copy-block">
-            <p class="ca-taste-desc">
-              Deleita tu paladar con nuevas sensaciones en <strong>Libélula Restaurante</strong>. Ofrecemos una carta variada de comida nacional e internacional, coctelería clásica y de autor, así como café de especialidad y postres finos. El complemento perfecto para un día de relajación termal absoluta, ideal también para eventos corporativos y celebraciones íntimas.
-            </p>
-            <p class="ca-taste-desc">
-              Lleva los beneficios minerales del spa volcánico a tu hogar con <strong>Nuestra Línea Cosmética Volcánica</strong>: lodos rojos y azules tradicionales, y agua termal embotellada para limpiar, hidratar y rejuvenecer la piel. Nuestros productos son 100% naturales, envasados directamente en la fuente y libres de aditivos químicos.
-            </p>
+            <div class="editorial-chapter is-active" data-chapter="0">
+              <div class="editorial-chapter-head">
+                <h3 class="editorial-chapter-title">01. Libélula Restaurante</h3>
+                <span class="editorial-chapter-tag">COCINA &amp; COCTELERÍA DE AUTOR</span>
+              </div>
+              <p class="ca-taste-desc">
+                Deleita tu paladar con nuestra carta de gastronomía nacional e internacional, coctelería clásica y de autor, café de especialidad y postres finos. El complemento perfecto para un día de relajación termal absoluta, ideal también para eventos corporativos y celebraciones íntimas.
+              </p>
+            </div>
+
+            <div class="editorial-chapter" data-chapter="1">
+              <div class="editorial-chapter-head">
+                <h3 class="editorial-chapter-title">02. Línea Cosmética Volcánica</h3>
+                <span class="editorial-chapter-tag">100% NATURAL · EN LA FUENTE</span>
+              </div>
+              <p class="ca-taste-desc">
+                Lleva los beneficios minerales del spa a tu hogar con nuestros lodos rojos y azules tradicionales y agua termal embotellada para limpiar, hidratar y rejuvenecer la piel. Productos envasados directamente en la fuente y libres de aditivos químicos.
+              </p>
+            </div>
           </div>
 
           <div class="ca-taste-actions">
-            <a href="libelula-restaurante/" class="ca-taste-btn" data-cursor-text="Ver Menú">Ver Restaurante</a>
-            <a href="tienda/" class="ca-taste-btn" data-cursor-text="Boutique">Explorar Boutique</a>
+            <a href="libelula-restaurante/" class="ca-taste-btn is-active" data-chapter-btn="0" data-cursor-text="Ver Menú">Ver Restaurante</a>
+            <a href="tienda/" class="ca-taste-btn" data-chapter-btn="1" data-cursor-text="Boutique">Explorar Boutique</a>
           </div>
         </aside>
       </div>

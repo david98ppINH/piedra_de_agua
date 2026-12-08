@@ -235,6 +235,11 @@ function initCasaAngelinaControls() {
         if (paused) window.__caHeroKenBurns.pause();
         else window.__caHeroKenBurns.resume();
       }
+      const heroVideo = pureHero.querySelector('video.ca-hero-media');
+      if (heroVideo) {
+        if (paused) heroVideo.pause();
+        else heroVideo.play().catch(() => {});
+      }
     });
   }
 }
@@ -864,6 +869,267 @@ function initScrollAnimations() {
   }
 
   if (typeof ScrollTrigger === 'undefined') return;
+
+  // Coreografía Awwwards del Hero: entrada con desenfoque líquido, micro-parallax y disolución al scroll
+  const heroSigWrap = document.querySelector('.hero-center-signature-wrap');
+  const heroBottomEl = document.querySelector('.hero-bottom-editorial');
+  if (heroSigWrap) {
+    const sigKicker = heroSigWrap.querySelector('.hero-center-kicker');
+    const sigTitle = heroSigWrap.querySelector('.hero-center-signature');
+    const sigHairline = heroSigWrap.querySelector('.hero-center-hairline');
+
+    const heroIntroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    if (sigKicker) {
+      heroIntroTl.from(sigKicker, { opacity: 0, y: 10, duration: 1.1, delay: 0.2 });
+    }
+    if (sigTitle) {
+      heroIntroTl.from(
+        sigTitle,
+        { opacity: 0, y: 14, filter: 'blur(6px)', duration: 1.4, clearProps: 'filter' },
+        '-=0.85'
+      );
+    }
+    if (sigHairline) {
+      heroIntroTl.from(
+        sigHairline,
+        { scaleY: 0, transformOrigin: 'top center', duration: 0.9 },
+        '-=0.9'
+      );
+    }
+    if (heroBottomEl) {
+      heroIntroTl.from(heroBottomEl, { opacity: 0, y: 12, duration: 1 }, '-=0.8');
+    }
+
+    // Disolución coreografiada al iniciar el scroll
+    const heroFadeTargets = heroBottomEl ? [heroSigWrap, heroBottomEl] : [heroSigWrap];
+    gsap.to(heroFadeTargets, {
+      opacity: 0,
+      y: -24,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#ca-hero-morph-stage',
+        start: 'top top',
+        end: '38% top',
+        scrub: true
+      }
+    });
+  }
+
+  const heroScrollHint = document.querySelector('.hero-scroll-hint');
+  if (heroScrollHint) {
+    heroScrollHint.addEventListener('click', () => {
+      const target = document.getElementById('esencia');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
+
+  // Vista panorámica (.flyward-experience-stage): desintegración en partículas, neblina, parallax y conteo GSAP
+  const expStage = document.querySelector('.flyward-experience-stage');
+  if (expStage) {
+    (function initDirectPhotoMaskErosion() {
+      const photoLayer = document.querySelector('.flyward-experience-stage .experience-photo-layer');
+      const stage = document.querySelector('.flyward-experience-stage');
+      if (!photoLayer || !stage) return;
+
+      const maskCanvas = document.createElement('canvas');
+      const ctx = maskCanvas.getContext('2d');
+
+      let w = 0;
+      let h = 0;
+      const bandHeight = 230;
+      const grain = 2;
+      let cols = 0;
+      let bandRows = 0;
+      let noiseField = null;
+
+      function fineSandNoise(x, y) {
+        const macro = Math.sin(x * 0.022 + Math.cos(y * 0.035) * 2.2) * 0.5 + 0.5;
+        const meso = Math.cos(x * 0.09 - y * 0.08) * 0.5 + 0.5;
+        const hash = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
+        return macro * 0.42 + meso * 0.23 + hash * 0.35;
+      }
+
+      function setupMask() {
+        const rect = photoLayer.getBoundingClientRect();
+        w = Math.max(320, Math.floor(rect.width));
+        h = Math.max(400, Math.floor(rect.height));
+        maskCanvas.width = w;
+        maskCanvas.height = h;
+
+        cols = Math.ceil(w / grain);
+        bandRows = Math.ceil(bandHeight / grain);
+        noiseField = new Float32Array(cols * bandRows);
+
+        for (let r = 0; r < bandRows; r++) {
+          const ny = r / bandRows;
+          const curve = Math.pow(ny, 1.75);
+          for (let c = 0; c < cols; c++) {
+            noiseField[r * cols + c] = curve * 0.86 + fineSandNoise(c, r) * 0.42;
+          }
+        }
+      }
+
+      function updateMask(progress) {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#000000';
+
+        ctx.fillRect(0, bandHeight - 2, w, h - bandHeight + 4);
+
+        const cutoff = 0.84 - progress * 0.46;
+
+        ctx.beginPath();
+        for (let r = 0; r < bandRows; r++) {
+          const y = r * grain;
+          for (let c = 0; c < cols; c++) {
+            if (noiseField[r * cols + c] > cutoff) {
+              ctx.rect(c * grain, y, grain, grain);
+            }
+          }
+        }
+        ctx.fill();
+
+        const dataUrl = maskCanvas.toDataURL('image/png');
+        photoLayer.style.webkitMaskImage = `url(${dataUrl})`;
+        photoLayer.style.maskImage = `url(${dataUrl})`;
+      }
+
+      let currentProgress = 0;
+      setupMask();
+      updateMask(0);
+
+      window.addEventListener('resize', () => {
+        setupMask();
+        updateMask(currentProgress);
+      });
+
+      if (typeof ScrollTrigger !== 'undefined') {
+        ScrollTrigger.create({
+          trigger: stage,
+          start: 'top 95%',
+          end: 'top 15%',
+          scrub: true,
+          onUpdate: (self) => {
+            currentProgress = self.progress;
+            updateMask(currentProgress);
+          }
+        });
+      }
+    })();
+
+    const stageBg = expStage.querySelector('.flyward-stage-bg');
+    if (stageBg) {
+      gsap.fromTo(
+        stageBg,
+        { yPercent: -7, scale: 1.1 },
+        {
+          yPercent: 7,
+          scale: 1.1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: expStage,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
+          }
+        }
+      );
+    }
+
+    const stageContent = expStage.querySelector('.flyward-stage-content');
+    if (stageContent) {
+      gsap.fromTo(
+        stageContent,
+        { filter: 'blur(6px)', y: 28, opacity: 0 },
+        {
+          filter: 'blur(0px)',
+          y: 0,
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: expStage,
+            start: 'top 80%',
+            end: 'top 25%',
+            scrub: 0.6
+          }
+        }
+      );
+    }
+
+    const statNumbers = expStage.querySelectorAll('.panoramic-stat-num[data-target]');
+    const expTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: expStage,
+        start: 'top 72%',
+        once: true
+      }
+    });
+
+    statNumbers.forEach((numEl) => {
+      const targetVal = parseInt(numEl.getAttribute('data-target'), 10);
+      const suffix = numEl.getAttribute('data-suffix') || '';
+      const counter = { val: 0 };
+      expTl.to(
+        counter,
+        {
+          val: targetVal,
+          duration: 1.6,
+          ease: 'power2.out',
+          onUpdate: () => {
+            numEl.textContent = Math.round(counter.val) + suffix;
+          }
+        },
+        0
+      );
+    });
+  }
+
+  // Sincronización de capítulos de Sabor & Materia por posición en pantalla
+  const tasteSection = document.getElementById('gastronomia-boutique');
+  if (tasteSection) {
+    const mediaGroup0 = tasteSection.querySelector('[data-sabor-group="0"]');
+    const mediaGroup1 = tasteSection.querySelector('[data-sabor-group="1"]');
+    const chapter0 = tasteSection.querySelector('.editorial-chapter[data-chapter="0"]');
+    const chapter1 = tasteSection.querySelector('.editorial-chapter[data-chapter="1"]');
+    const btnRestaurante = tasteSection.querySelector('[data-chapter-btn="0"]');
+    const btnBoutique = tasteSection.querySelector('[data-chapter-btn="1"]');
+
+    const setActiveSaborChapter = (idx) => {
+      if (!chapter0 || !chapter1) return;
+      const isCosmetica = idx === 1;
+      chapter0.classList.toggle('is-active', !isCosmetica);
+      chapter1.classList.toggle('is-active', isCosmetica);
+      if (btnRestaurante) btnRestaurante.classList.toggle('is-active', !isCosmetica);
+      if (btnBoutique) btnBoutique.classList.toggle('is-active', isCosmetica);
+    };
+
+    const updateSaborOnScroll = () => {
+      if (!mediaGroup1) return;
+      const rect1 = mediaGroup1.getBoundingClientRect();
+      const triggerLine = window.innerHeight * 0.55;
+      if (rect1.top <= triggerLine) {
+        setActiveSaborChapter(1);
+      } else {
+        setActiveSaborChapter(0);
+      }
+    };
+
+    setActiveSaborChapter(0);
+    window.addEventListener('scroll', updateSaborOnScroll, { passive: true });
+    updateSaborOnScroll();
+
+    if (chapter0 && mediaGroup0) {
+      chapter0.addEventListener('click', () => {
+        mediaGroup0.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+    if (chapter1 && mediaGroup1) {
+      chapter1.addEventListener('click', () => {
+        mediaGroup1.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+  }
 
   /* ------------------------------------------
      7. INDICADOR DE PROGRESO DE LECTURA ULTRAFINO (1px)
