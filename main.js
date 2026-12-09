@@ -928,95 +928,6 @@ function initScrollAnimations() {
   // Vista panorámica (.flyward-experience-stage): desintegración en partículas, neblina, parallax y conteo GSAP
   const expStage = document.querySelector('.flyward-experience-stage');
   if (expStage) {
-    (function initDirectPhotoMaskErosion() {
-      const photoLayer = document.querySelector('.flyward-experience-stage .experience-photo-layer');
-      const stage = document.querySelector('.flyward-experience-stage');
-      if (!photoLayer || !stage) return;
-
-      const maskCanvas = document.createElement('canvas');
-      const ctx = maskCanvas.getContext('2d');
-
-      let w = 0;
-      let h = 0;
-      const bandHeight = 230;
-      const grain = 2;
-      let cols = 0;
-      let bandRows = 0;
-      let noiseField = null;
-
-      function fineSandNoise(x, y) {
-        const macro = Math.sin(x * 0.022 + Math.cos(y * 0.035) * 2.2) * 0.5 + 0.5;
-        const meso = Math.cos(x * 0.09 - y * 0.08) * 0.5 + 0.5;
-        const hash = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
-        return macro * 0.42 + meso * 0.23 + hash * 0.35;
-      }
-
-      function setupMask() {
-        const rect = photoLayer.getBoundingClientRect();
-        w = Math.max(320, Math.floor(rect.width));
-        h = Math.max(400, Math.floor(rect.height));
-        maskCanvas.width = w;
-        maskCanvas.height = h;
-
-        cols = Math.ceil(w / grain);
-        bandRows = Math.ceil(bandHeight / grain);
-        noiseField = new Float32Array(cols * bandRows);
-
-        for (let r = 0; r < bandRows; r++) {
-          const ny = r / bandRows;
-          const curve = Math.pow(ny, 1.75);
-          for (let c = 0; c < cols; c++) {
-            noiseField[r * cols + c] = curve * 0.86 + fineSandNoise(c, r) * 0.42;
-          }
-        }
-      }
-
-      function updateMask(progress) {
-        ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = '#000000';
-
-        ctx.fillRect(0, bandHeight - 2, w, h - bandHeight + 4);
-
-        const cutoff = 0.84 - progress * 0.46;
-
-        ctx.beginPath();
-        for (let r = 0; r < bandRows; r++) {
-          const y = r * grain;
-          for (let c = 0; c < cols; c++) {
-            if (noiseField[r * cols + c] > cutoff) {
-              ctx.rect(c * grain, y, grain, grain);
-            }
-          }
-        }
-        ctx.fill();
-
-        const dataUrl = maskCanvas.toDataURL('image/png');
-        photoLayer.style.webkitMaskImage = `url(${dataUrl})`;
-        photoLayer.style.maskImage = `url(${dataUrl})`;
-      }
-
-      let currentProgress = 0;
-      setupMask();
-      updateMask(0);
-
-      window.addEventListener('resize', () => {
-        setupMask();
-        updateMask(currentProgress);
-      });
-
-      if (typeof ScrollTrigger !== 'undefined') {
-        ScrollTrigger.create({
-          trigger: stage,
-          start: 'top 95%',
-          end: 'top 15%',
-          scrub: true,
-          onUpdate: (self) => {
-            currentProgress = self.progress;
-            updateMask(currentProgress);
-          }
-        });
-      }
-    })();
 
     const stageBg = expStage.querySelector('.flyward-stage-bg');
     if (stageBg) {
@@ -2221,7 +2132,6 @@ function initScrollAnimations() {
     flywardSteps.forEach((step) => {
       const fig = step.querySelector('.flyward-step-fig');
       const img = step.querySelector('.flyward-step-fig img');
-      const carvedWord = step.querySelector('.flyward-carved-word');
 
       if (fig) {
         gsap.fromTo(
@@ -2253,24 +2163,6 @@ function initScrollAnimations() {
               trigger: step,
               start: 'top 84%',
               once: true
-            }
-          }
-        );
-      }
-
-      // Parallax inverso en palabras talladas en piedra (yPercent: 18 -> -18)
-      if (carvedWord) {
-        gsap.fromTo(
-          carvedWord,
-          { yPercent: 18 },
-          {
-            yPercent: -18,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: step,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true
             }
           }
         );
@@ -2552,6 +2444,357 @@ function initOreluneInteractions() {
       });
     }
   }
+
+  (function initRouteSilkWaterRibbon() {
+    const canvas = document.getElementById('route-silk-water-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const routeSection = canvas.parentElement;
+    const guideSvg = routeSection.querySelector('svg');
+    const guidePath = guideSvg ? (guideSvg.querySelector('#flyward-gold-path') || guideSvg.querySelector('path')) : null;
+    if (!guideSvg || !guidePath) return;
+
+    let w = 0;
+    let h = 0;
+    let spine = [];
+    let targetProgress = 0;
+    let currentProgress = 0;
+
+    const silkStrands = [
+      { color: 'rgba(196, 181, 162, 0.22)', width: 1.4, amp: 22, freq: 0.045, phase: 0.0, speed: 0.9 },
+      { color: 'rgba(208, 195, 178, 0.28)', width: 1.2, amp: 18, freq: 0.055, phase: 0.7, speed: 1.1 },
+      { color: 'rgba(182, 166, 146, 0.30)', width: 1.6, amp: 14, freq: 0.040, phase: 1.3, speed: 0.8 },
+      { color: 'rgba(216, 205, 190, 0.26)', width: 1.1, amp: 26, freq: 0.050, phase: 1.9, speed: 1.2 },
+      { color: 'rgba(190, 174, 155, 0.32)', width: 1.5, amp: 11, freq: 0.062, phase: 2.5, speed: 1.0 },
+      { color: 'rgba(222, 212, 198, 0.30)', width: 1.0, amp: 20, freq: 0.048, phase: 3.1, speed: 1.3 },
+      { color: 'rgba(186, 170, 150, 0.26)', width: 1.3, amp: 16, freq: 0.058, phase: 3.8, speed: 0.85 },
+      { color: 'rgba(202, 188, 170, 0.24)', width: 1.2, amp: 24, freq: 0.042, phase: 4.4, speed: 0.95 },
+      { color: 'rgba(226, 217, 204, 0.32)', width: 1.0, amp: 19, freq: 0.052, phase: 5.0, speed: 1.15 },
+      { color: 'rgba(194, 179, 160, 0.28)', width: 1.3, amp: 13, freq: 0.065, phase: 5.6, speed: 1.05 },
+      { color: 'rgba(178, 162, 142, 0.24)', width: 1.1, amp: 28, freq: 0.038, phase: 0.4, speed: 0.75 },
+      { color: 'rgba(214, 203, 188, 0.30)', width: 0.9, amp: 15, freq: 0.060, phase: 2.1, speed: 1.25 }
+    ];
+
+    function sampleSpine() {
+      const rect = routeSection.getBoundingClientRect();
+      w = rect.width;
+      h = rect.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const svgRect = guideSvg.getBoundingClientRect();
+      const vb = guideSvg.viewBox.baseVal;
+      const scaleX = vb && vb.width ? svgRect.width / vb.width : 1;
+      const scaleY = vb && vb.height ? svgRect.height / vb.height : 1;
+      const offX = svgRect.left - rect.left;
+      const offY = svgRect.top - rect.top;
+
+      const totalLen = guidePath.getTotalLength();
+      const samples = 240;
+      spine = [];
+
+      for (let i = 0; i <= samples; i++) {
+        const dist = (i / samples) * totalLen;
+        const p0 = guidePath.getPointAtLength(dist);
+        const p1 = guidePath.getPointAtLength(Math.min(totalLen, dist + 2));
+        const dx = (p1.x - p0.x) * scaleX;
+        const dy = (p1.y - p0.y) * scaleY;
+        const ang = Math.atan2(dy, dx);
+        spine.push({
+          x: offX + p0.x * scaleX,
+          y: offY + p0.y * scaleY,
+          nx: -Math.sin(ang),
+          ny: Math.cos(ang),
+          t: i / samples
+        });
+      }
+
+      if (spine.length > 1) {
+        const last = spine[spine.length - 1];
+        const extraSteps = 35;
+        const targetBottomY = h - 18;
+        const spanY = Math.max(120, targetBottomY - last.y);
+        for (let j = 1; j <= extraSteps; j++) {
+          const ratio = j / extraSteps;
+          const swayX = Math.sin(ratio * Math.PI) * 28;
+          const x = last.x + swayX;
+          const y = last.y + ratio * spanY;
+          const ang = Math.atan2(spanY / extraSteps, Math.cos(ratio * Math.PI) * 2.5);
+          spine.push({
+            x,
+            y,
+            nx: -Math.sin(ang),
+            ny: Math.cos(ang),
+            t: 1
+          });
+        }
+      }
+    }
+
+    sampleSpine();
+    window.addEventListener('resize', sampleSpine);
+    window.addEventListener('load', sampleSpine);
+    setTimeout(sampleSpine, 350);
+
+    function updateFallbackProgress() {
+      const rect = routeSection.getBoundingClientRect();
+      if (!rect.height) return;
+      const p = (window.innerHeight * 0.68 - rect.top) / rect.height;
+      targetProgress = Math.max(0, Math.min(1, p));
+    }
+
+    window.addEventListener('scroll', updateFallbackProgress, { passive: true });
+    updateFallbackProgress();
+
+    if (typeof ScrollTrigger !== 'undefined') {
+      ScrollTrigger.create({
+        trigger: routeSection,
+        start: 'top 65%',
+        end: 'bottom 58%',
+        scrub: true,
+        onUpdate: (self) => {
+          targetProgress = self.progress;
+        }
+      });
+    }
+
+    function drawSilkRibbon() {
+      ctx.clearRect(0, 0, w, h);
+      currentProgress += (targetProgress - currentProgress) * 0.14;
+      if (spine.length < 4 || currentProgress <= 0.005) {
+        requestAnimationFrame(drawSilkRibbon);
+        return;
+      }
+
+      const time = performance.now() * 0.0011;
+      const maxIdx = Math.max(2, Math.floor(currentProgress * (spine.length - 1)));
+
+      ctx.beginPath();
+      for (let i = 0; i <= maxIdx; i++) {
+        const pt = spine[i];
+        const envelope = Math.sin((i / maxIdx) * Math.PI);
+        const spread = (14 + envelope * 18) + Math.sin(i * 0.05 - time) * 8;
+        const x = pt.x + pt.nx * spread;
+        const y = pt.y + pt.ny * spread;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      for (let i = maxIdx; i >= 0; i--) {
+        const pt = spine[i];
+        const envelope = Math.sin((i / maxIdx) * Math.PI);
+        const spread = -((14 + envelope * 18) + Math.cos(i * 0.045 - time * 0.9) * 8);
+        const x = pt.x + pt.nx * spread;
+        const y = pt.y + pt.ny * spread;
+        ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(204, 190, 172, 0.11)';
+      ctx.fill();
+
+      for (let s = 0; s < silkStrands.length; s++) {
+        const strand = silkStrands[s];
+        ctx.beginPath();
+        for (let i = 0; i <= maxIdx; i++) {
+          const pt = spine[i];
+          const tipFade = Math.min(1, (maxIdx - i) / 14);
+          const startFade = Math.min(1, i / 12);
+          const envelope = tipFade * startFade;
+
+          const wave1 = Math.sin(i * strand.freq - time * strand.speed + strand.phase) * strand.amp;
+          const wave2 = Math.cos(i * (strand.freq * 0.55) + time * 0.6 + strand.phase) * (strand.amp * 0.45);
+          const offset = (wave1 + wave2) * envelope;
+
+          const x = pt.x + pt.nx * offset;
+          const y = pt.y + pt.ny * offset;
+
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = strand.color;
+        ctx.lineWidth = strand.width;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(drawSilkRibbon);
+    }
+
+    drawSilkRibbon();
+  })();
+
+  (function initVolcanicRockCut() {
+    const photoLayer = document.querySelector('.flyward-experience-stage .experience-photo-layer');
+    const stage = document.querySelector('.flyward-experience-stage');
+    const edgeCanvas = document.getElementById('volcanic-rock-seam-edge');
+    if (!photoLayer || !stage) return;
+
+    const maskCanvas = document.createElement('canvas');
+    const mCtx = maskCanvas.getContext('2d');
+    const eCtx = edgeCanvas ? edgeCanvas.getContext('2d') : null;
+
+    let w = 0;
+    let h = 0;
+    const bandHeight = 220;
+
+    function fracturedRockY(x, baseLine) {
+      const nx = x * 0.0042;
+      const ridge1 = Math.pow(1 - Math.abs(Math.sin(nx * 1.15 + 0.35)), 1.65) * 62;
+      const ridge2 = Math.pow(1 - Math.abs(Math.sin(nx * 2.9 + 1.9)), 1.4) * 28;
+      const crag = (1 - Math.abs(Math.cos(nx * 7.4 - 0.8))) * 13;
+      const chip = (1 - Math.abs(Math.sin(nx * 19.5 + 2.1))) * 5;
+      const micro = Math.sin(x * 0.14) * 1.6 + Math.cos(x * 0.31) * 0.9;
+      return baseLine - (ridge1 + ridge2 + crag + chip + micro);
+    }
+
+    function resizeCanvases() {
+      const rect = photoLayer.getBoundingClientRect();
+      w = Math.max(320, Math.floor(rect.width));
+      h = Math.max(400, Math.floor(rect.height));
+      maskCanvas.width = w;
+      maskCanvas.height = h;
+      if (edgeCanvas) {
+        edgeCanvas.width = w;
+        edgeCanvas.height = 260;
+      }
+    }
+
+    function renderRockEdge(progress) {
+      mCtx.clearRect(0, 0, w, h);
+      mCtx.fillStyle = '#000000';
+
+      const rise = progress * 36;
+      const baseLine = bandHeight - 34 - rise;
+
+      mCtx.beginPath();
+      mCtx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 1) {
+        mCtx.lineTo(x, fracturedRockY(x, baseLine));
+      }
+      mCtx.lineTo(w, h);
+      mCtx.closePath();
+      mCtx.fill();
+
+      const dataUrl = maskCanvas.toDataURL('image/png');
+      photoLayer.style.webkitMaskImage = `url(${dataUrl})`;
+      photoLayer.style.maskImage = `url(${dataUrl})`;
+
+      if (eCtx && edgeCanvas) {
+        eCtx.clearRect(0, 0, w, edgeCanvas.height);
+
+        eCtx.beginPath();
+        for (let x = 0; x <= w; x += 2) {
+          const yTop = fracturedRockY(x, baseLine) - 1.5;
+          if (x === 0) eCtx.moveTo(x, yTop);
+          else eCtx.lineTo(x, yTop);
+        }
+        for (let x = w; x >= 0; x -= 2) {
+          const thickness = 2.5 + Math.abs(Math.sin(x * 0.025)) * 3.5;
+          const yBot = fracturedRockY(x, baseLine) + thickness;
+          eCtx.lineTo(x, yBot);
+        }
+        eCtx.closePath();
+        eCtx.fillStyle = 'rgba(198, 182, 162, 0.55)';
+        eCtx.fill();
+
+        eCtx.beginPath();
+        for (let x = 0; x <= w; x += 2) {
+          const yLip = fracturedRockY(x, baseLine) + 1.5;
+          if (x === 0) eCtx.moveTo(x, yLip);
+          else eCtx.lineTo(x, yLip);
+        }
+        eCtx.strokeStyle = 'rgba(42, 24, 16, 0.42)';
+        eCtx.lineWidth = 1.4;
+        eCtx.stroke();
+      }
+    }
+
+    let currentProgress = 0.55;
+    resizeCanvases();
+    renderRockEdge(currentProgress);
+
+    window.__renderVolcanicRockCut = () => {
+      resizeCanvases();
+      renderRockEdge(currentProgress);
+    };
+
+    window.addEventListener('resize', () => {
+      resizeCanvases();
+      renderRockEdge(currentProgress);
+    });
+
+    if (typeof ScrollTrigger !== 'undefined') {
+      ScrollTrigger.create({
+        trigger: stage,
+        start: 'top 95%',
+        end: 'top 15%',
+        scrub: true,
+        onUpdate: (self) => {
+          currentProgress = self.progress;
+          renderRockEdge(currentProgress);
+        }
+      });
+    }
+  })();
+
+  (function initWaterEditorialCursor() {
+    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    const cursor = document.getElementById('water-editorial-cursor');
+    const labelEl = document.getElementById('water-cursor-label');
+    if (!cursor || !labelEl) return;
+
+    let mouseX = -100;
+    let mouseY = -100;
+    let curX = -100;
+    let curY = -100;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+
+      const target = e.target;
+      if (!target || typeof target.closest !== 'function') return;
+
+      const expStage = target.closest('.flyward-experience-stage');
+      const extraCard = target.closest('.ca-extra-card');
+      const routeStep = target.closest('.flyward-step');
+      const mediaImg = target.closest('img, .experience-photo-layer');
+
+      if (expStage) {
+        labelEl.textContent = 'SENTIR';
+        cursor.classList.add('is-active', 'is-dark-surface');
+      } else if (routeStep) {
+        labelEl.textContent = 'INMERSIÓN';
+        cursor.classList.add('is-active');
+        cursor.classList.remove('is-dark-surface');
+      } else if (extraCard) {
+        labelEl.textContent = 'RITUAL';
+        cursor.classList.add('is-active');
+        cursor.classList.remove('is-dark-surface');
+      } else if (mediaImg) {
+        labelEl.textContent = 'EXPLORAR';
+        cursor.classList.add('is-active');
+        cursor.classList.remove('is-dark-surface');
+      } else {
+        cursor.classList.remove('is-active', 'is-dark-surface');
+      }
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      cursor.classList.remove('is-active', 'is-dark-surface');
+    });
+
+    function animateCursor() {
+      curX += (mouseX - curX) * 0.18;
+      curY += (mouseY - curY) * 0.18;
+      cursor.style.left = `${curX}px`;
+      cursor.style.top = `${curY}px`;
+      requestAnimationFrame(animateCursor);
+    }
+
+    animateCursor();
+  })();
 
   const faqItems = document.querySelectorAll('.or-faq-item');
   if (!faqItems.length) return;
