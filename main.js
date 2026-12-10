@@ -2796,6 +2796,26 @@ function initOreluneInteractions() {
     animateCursor();
   })();
 
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    const awardsPanoImg = document.querySelector('.awards-panoramic-frame img');
+    if (awardsPanoImg) {
+      gsap.fromTo(
+        awardsPanoImg,
+        { scale: 1.08 },
+        {
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.awards-panoramic-stage',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1
+          }
+        }
+      );
+    }
+  }
+
   const faqItems = document.querySelectorAll('.or-faq-item');
   if (!faqItems.length) return;
 
