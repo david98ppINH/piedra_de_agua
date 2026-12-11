@@ -2738,63 +2738,7 @@ function initOreluneInteractions() {
     }
   })();
 
-  (function initWaterEditorialCursor() {
-    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
-    const cursor = document.getElementById('water-editorial-cursor');
-    const labelEl = document.getElementById('water-cursor-label');
-    if (!cursor || !labelEl) return;
 
-    let mouseX = -100;
-    let mouseY = -100;
-    let curX = -100;
-    let curY = -100;
-
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-
-      const target = e.target;
-      if (!target || typeof target.closest !== 'function') return;
-
-      const expStage = target.closest('.flyward-experience-stage');
-      const extraCard = target.closest('.ca-extra-card');
-      const routeStep = target.closest('.flyward-step');
-      const mediaImg = target.closest('img, .experience-photo-layer');
-
-      if (expStage) {
-        labelEl.textContent = 'SENTIR';
-        cursor.classList.add('is-active', 'is-dark-surface');
-      } else if (routeStep) {
-        labelEl.textContent = 'INMERSIÓN';
-        cursor.classList.add('is-active');
-        cursor.classList.remove('is-dark-surface');
-      } else if (extraCard) {
-        labelEl.textContent = 'RITUAL';
-        cursor.classList.add('is-active');
-        cursor.classList.remove('is-dark-surface');
-      } else if (mediaImg) {
-        labelEl.textContent = 'EXPLORAR';
-        cursor.classList.add('is-active');
-        cursor.classList.remove('is-dark-surface');
-      } else {
-        cursor.classList.remove('is-active', 'is-dark-surface');
-      }
-    }, { passive: true });
-
-    document.addEventListener('mouseleave', () => {
-      cursor.classList.remove('is-active', 'is-dark-surface');
-    });
-
-    function animateCursor() {
-      curX += (mouseX - curX) * 0.18;
-      curY += (mouseY - curY) * 0.18;
-      cursor.style.left = `${curX}px`;
-      cursor.style.top = `${curY}px`;
-      requestAnimationFrame(animateCursor);
-    }
-
-    animateCursor();
-  })();
 
   if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     const awardsPanoImg = document.querySelector('.awards-panoramic-frame img');
