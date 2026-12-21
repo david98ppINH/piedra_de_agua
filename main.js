@@ -832,32 +832,231 @@ function initScrollAnimations() {
     }
   }
 
+  const runLogoParticleAssembly = (imgEl, canvasEl, opts = {}) => {
+    const {
+      canvasScale = 1.8,
+      scatterMin = 36,
+      scatterMax = 145,
+      assembleDuration = 1550,
+      fadeOutDuration = 600,
+      targetOpacity = 0.94,
+      onAssembled = null,
+      onFallback = null
+    } = opts;
+
+    const launch = () => {
+      const rect = imgEl.getBoundingClientRect();
+      const logoW = Math.max(180, Math.round(rect.width));
+      const logoH = Math.max(80, Math.round(rect.height));
+      const canvasW = Math.round(logoW * canvasScale);
+      const canvasH = Math.round(logoH * canvasScale);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvasEl.width = canvasW * dpr;
+      canvasEl.height = canvasH * dpr;
+
+      const ctx = canvasEl.getContext('2d');
+      if (!ctx) {
+        if (onFallback) onFallback();
+        return;
+      }
+      ctx.scale(dpr, dpr);
+
+      const off = document.createElement('canvas');
+      off.width = logoW;
+      off.height = logoH;
+      const offCtx = off.getContext('2d');
+      offCtx.drawImage(imgEl, 0, 0, logoW, logoH);
+
+      let imgData;
+      try {
+        imgData = offCtx.getImageData(0, 0, logoW, logoH).data;
+      } catch (err) {
+        if (onFallback) onFallback();
+        return;
+      }
+
+      const offsetX = (canvasW - logoW) / 2;
+      const offsetY = (canvasH - logoH) / 2;
+      const step = logoW > 300 ? 4 : 3;
+      const particles = [];
+      const palette = [
+        'rgba(246, 224, 178,',
+        'rgba(235, 224, 208,',
+        'rgba(196, 164, 124,',
+        'rgba(255, 248, 235,'
+      ];
+
+      for (let y = 0; y < logoH; y += step) {
+        for (let x = 0; x < logoW; x += step) {
+          const idx = (y * logoW + x) * 4;
+          if (imgData[idx + 3] > 85) {
+            const tx = offsetX + x;
+            const ty = offsetY + y;
+            const angle = Math.random() * Math.PI * 2;
+            const dist = scatterMin + Math.random() * (scatterMax - scatterMin);
+            particles.push({
+              sx: tx + Math.cos(angle) * dist,
+              sy: ty + Math.sin(angle) * dist + (Math.random() - 0.35) * 42,
+              tx,
+              ty,
+              size: 0.9 + Math.random() * 1.45,
+              delay: Math.random() * 0.28,
+              color: palette[Math.floor(Math.random() * palette.length)],
+              twinkle: Math.random() * Math.PI * 2
+            });
+          }
+        }
+      }
+
+      if (particles.length === 0) {
+        if (onFallback) onFallback();
+        return;
+      }
+
+      gsap.set(imgEl, { opacity: 0 });
+      const startTime = performance.now();
+      let logoRevealed = false;
+      let assembledNotified = false;
+      const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
+
+      const renderFrame = (now) => {
+        const elapsed = now - startTime;
+        ctx.clearRect(0, 0, canvasW, canvasH);
+
+        const globalProgress = Math.min(1, elapsed / assembleDuration);
+        let particleAlphaScale = 1;
+
+        if (elapsed > assembleDuration * 0.72 && !logoRevealed) {
+          logoRevealed = true;
+          gsap.to(imgEl, {
+            opacity: targetOpacity,
+            duration: 0.8,
+            ease: 'power2.out'
+          });
+        }
+
+        if (elapsed >= assembleDuration && !assembledNotified) {
+          assembledNotified = true;
+          if (onAssembled) onAssembled();
+        }
+
+        if (elapsed > assembleDuration) {
+          const fadeProgress = Math.min(1, (elapsed - assembleDuration) / fadeOutDuration);
+          particleAlphaScale = 1 - fadeProgress;
+        }
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const localT = Math.max(0, Math.min(1, (globalProgress - p.delay) / (1 - p.delay)));
+          const eased = easeOutQuart(localT);
+          const x = p.sx + (p.tx - p.sx) * eased;
+          const y = p.sy + (p.ty - p.sy) * eased;
+          const flicker = 0.75 + 0.25 * Math.sin(now * 0.008 + p.twinkle);
+          const alpha = Math.min(1, localT * 1.6) * particleAlphaScale * flicker;
+
+          if (alpha > 0.01) {
+            ctx.fillStyle = `${p.color} ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(x, y, p.size * (1.25 - 0.3 * eased), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        if (elapsed < assembleDuration + fadeOutDuration) {
+          requestAnimationFrame(renderFrame);
+        } else {
+          ctx.clearRect(0, 0, canvasW, canvasH);
+        }
+      };
+
+      requestAnimationFrame(renderFrame);
+    };
+
+    if (imgEl.complete && imgEl.naturalWidth > 0) {
+      launch();
+    } else {
+      gsap.set(imgEl, { opacity: 0 });
+      imgEl.addEventListener('load', launch, { once: true });
+    }
+  };
+
   if (preloader) {
     const preloaderInner = preloader.querySelector('.ca-preloader-inner');
-    const preTl = gsap.timeline({
-      onComplete: () => {
-        preloader.classList.add('is-done');
-        preloader.style.display = 'none';
-      }
-    });
+    const preloaderCanvas = preloader.querySelector('.ca-preloader-particles');
+    const preloaderLogo = preloader.querySelector('.ca-preloader-logo');
+    const preloaderKicker = preloader.querySelector('.ca-preloader-kicker');
+    const preloaderLine = preloader.querySelector('.ca-preloader-line');
 
-    if (preloaderInner) {
-      preTl.to(preloaderInner, {
-        y: -18,
-        opacity: 0,
-        duration: 0.45,
-        delay: 0.18,
-        ease: 'power3.in'
+    let preloaderDismissed = false;
+    const dismissPreloader = (delayBeforeLift = 0.35) => {
+      if (preloaderDismissed) return;
+      preloaderDismissed = true;
+      const isImmersive = preloader.classList.contains('ca-preloader--immersive');
+
+      const preTl = gsap.timeline({
+        onComplete: () => {
+          preloader.classList.add('is-done');
+          preloader.style.display = 'none';
+        }
       });
+
+      if (preloaderInner) {
+        preTl.to(preloaderInner, {
+          opacity: 0,
+          duration: 0.45,
+          delay: delayBeforeLift,
+          ease: 'power2.inOut'
+        });
+      }
+
+      if (isImmersive) {
+        preTl.to(preloader, {
+          opacity: 0,
+          backdropFilter: 'blur(0px)',
+          duration: 0.85,
+          ease: 'power2.inOut'
+        }, preloaderInner ? '-=0.2' : 0.15);
+      } else {
+        preTl.to(preloader, {
+          clipPath: 'inset(0 0 100% 0)',
+          duration: 1.15,
+          ease: 'power4.inOut'
+        }, preloaderInner ? '-=0.1' : 0.15);
+      }
+
+      preTl.call(runHeroEntrance, null, '-=0.55');
+    };
+
+    if (preloaderCanvas && preloaderLogo) {
+      if (preloaderKicker) {
+        gsap.fromTo(preloaderKicker, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 1.0, delay: 0.35, ease: 'power2.out' });
+      }
+      if (preloaderLine) {
+        gsap.fromTo(preloaderLine, { scaleX: 0 }, { scaleX: 1, duration: 1.35, delay: 0.15, ease: 'power2.inOut' });
+      }
+
+      const failSafeTimer = setTimeout(() => dismissPreloader(0.1), 3800);
+      runLogoParticleAssembly(preloaderLogo, preloaderCanvas, {
+        canvasScale: 2.4,
+        scatterMin: 55,
+        scatterMax: 220,
+        assembleDuration: 1350,
+        fadeOutDuration: 550,
+        targetOpacity: 0.96,
+        onAssembled: () => {
+          clearTimeout(failSafeTimer);
+          dismissPreloader(0.45);
+        },
+        onFallback: () => {
+          clearTimeout(failSafeTimer);
+          gsap.set(preloaderLogo, { opacity: 0.96 });
+          dismissPreloader(0.25);
+        }
+      });
+    } else {
+      dismissPreloader(0.18);
     }
-
-    preTl.to(preloader, {
-      clipPath: 'inset(0 0 100% 0)',
-      duration: 1.1,
-      ease: 'power4.inOut'
-    }, preloaderInner ? '-=0.1' : 0.15);
-
-    preTl.call(runHeroEntrance, null, '-=0.55');
   } else {
     runHeroEntrance();
   }
@@ -868,6 +1067,17 @@ function initScrollAnimations() {
     gsap.fromTo(legacyHeroBg, { scale: 1.07 }, { scale: 1.0, duration: 2.2, ease: 'power2.out' });
   }
 
+  // Home header: mostrar logo y fondo fijo solo al hacer scroll
+  const homeHeader = document.querySelector('.or-header--home');
+  if (homeHeader) {
+    const updateHomeHeader = () => {
+      const threshold = Math.max(140, Math.round(window.innerHeight * 0.24));
+      homeHeader.classList.toggle('is-scrolled', window.scrollY > threshold);
+    };
+    updateHomeHeader();
+    window.addEventListener('scroll', updateHomeHeader, { passive: true });
+  }
+
   if (typeof ScrollTrigger === 'undefined') return;
 
   // Coreografía Awwwards del Hero: entrada con desenfoque líquido, micro-parallax y disolución al scroll
@@ -875,7 +1085,7 @@ function initScrollAnimations() {
   const heroBottomEl = document.querySelector('.hero-bottom-editorial');
   if (heroSigWrap) {
     const sigKicker = heroSigWrap.querySelector('.hero-center-kicker');
-    const sigTitle = heroSigWrap.querySelector('.hero-center-signature');
+    const sigTitle = heroSigWrap.querySelector('.hero-center-signature, .hero-center-logo');
     const sigHairline = heroSigWrap.querySelector('.hero-center-hairline');
 
     const heroIntroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -883,11 +1093,50 @@ function initScrollAnimations() {
       heroIntroTl.from(sigKicker, { opacity: 0, y: 10, duration: 1.1, delay: 0.2 });
     }
     if (sigTitle) {
-      heroIntroTl.from(
-        sigTitle,
-        { opacity: 0, y: 14, filter: 'blur(6px)', duration: 1.4, clearProps: 'filter' },
-        '-=0.85'
-      );
+      const particleCanvas = heroSigWrap.querySelector('.hero-logo-particles');
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const runFallbackLogoReveal = () => {
+        heroIntroTl.fromTo(
+          sigTitle,
+          {
+            opacity: 0,
+            scale: 0.94,
+            clipPath: 'inset(0% 50% 0% 50%)',
+            filter: 'blur(8px)'
+          },
+          {
+            opacity: 0.94,
+            scale: 1,
+            clipPath: 'inset(0% 0% 0% 0%)',
+            filter: 'blur(0px)',
+            duration: 1.55,
+            ease: 'power3.inOut',
+            clearProps: 'clipPath,filter,transform'
+          },
+          '-=0.85'
+        );
+      };
+
+      if (sigTitle.classList.contains('hero-center-logo') && particleCanvas && !prefersReducedMotion) {
+        runLogoParticleAssembly(sigTitle, particleCanvas, {
+          canvasScale: 1.8,
+          scatterMin: 36,
+          scatterMax: 145,
+          assembleDuration: 1550,
+          fadeOutDuration: 600,
+          targetOpacity: 0.94,
+          onFallback: runFallbackLogoReveal
+        });
+      } else if (sigTitle.classList.contains('hero-center-logo')) {
+        runFallbackLogoReveal();
+      } else {
+        heroIntroTl.from(
+          sigTitle,
+          { opacity: 0, y: 14, filter: 'blur(6px)', duration: 1.4, clearProps: 'filter' },
+          '-=0.85'
+        );
+      }
     }
     if (sigHairline) {
       heroIntroTl.from(

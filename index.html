@@ -10,7 +10,7 @@
   <meta name="description" content="Piedra de Agua reúne y concentra servicios basados en agua, vapor y lodo termal de origen volcánico en un ambiente de relajación único en Cuenca, Ecuador.">
   
   <!-- Libraries (CDNs) -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -18,23 +18,27 @@
   
   <!-- Core Design System -->
   <link rel="stylesheet" href="index.css">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
   <!-- INDICADOR DE PROGRESO DE LECTURA ULTRAFINO (1px) -->
   <div id="ca-reading-progress" aria-hidden="true"></div>
 
-  <!-- PRELOADER DE TELÓN VERTICAL (COLOR SÓLIDO, CERO DEGRADADOS) -->
-  <div id="ca-preloader" aria-hidden="true">
+  <!-- PRELOADER INMERSIVO DE PARTÍCULAS -->
+  <div id="ca-preloader" class="ca-preloader--immersive" aria-hidden="true">
     <div class="ca-preloader-inner">
-      <img src="./Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua" class="ca-preloader-logo">
+      <div class="ca-preloader-stage">
+        <canvas class="ca-preloader-particles" aria-hidden="true"></canvas>
+        <img src="./assets/logo/logo%20SVG.png" alt="Piedra de Agua" class="ca-preloader-logo">
+      </div>
+      <span class="ca-preloader-kicker">FUENTE TERMAL &amp; SPA · CUENCA</span>
       <span class="ca-preloader-line"></span>
     </div>
   </div>
 
   <!-- ORELUNE HEADER UNIFICADO -->
-  <header class="or-header">
+  <header class="or-header or-header--home">
     <div class="or-header-inner">
       <button type="button" id="ca-menu-trigger" class="or-header-btn" aria-expanded="false" aria-controls="ca-drawer" aria-label="Abrir menú">
         <i class="ph-bold ph-list" aria-hidden="true"></i>
@@ -42,7 +46,7 @@
       </button>
 
       <a href="index.html" class="or-header-logo" aria-label="Piedra de Agua Logo">
-        <img src="Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_1_Piedra-de-Agua-Logo-Dorado-500.png" alt="Piedra de Agua">
+        <img src="assets/logo/logo%20SVG.png" alt="Piedra de Agua">
       </a>
 
       <div class="or-header-right">
@@ -146,7 +150,10 @@
 
         <div class="ca-hero-center hero-center-signature-wrap">
           <span class="hero-center-kicker">— &nbsp; FUENTE TERMAL &amp; SPA · CUENCA, ECUADOR &nbsp; —</span>
-          <div class="hero-center-signature" aria-label="Piedra de Agua">Piedra de Agua</div>
+          <div class="hero-logo-construct">
+            <canvas class="hero-logo-particles" aria-hidden="true"></canvas>
+            <img src="assets/logo/logo%20SVG.png" alt="Piedra de Agua" class="hero-center-logo">
+          </div>
           <div class="hero-center-hairline" aria-hidden="true"></div>
         </div>
 
@@ -643,7 +650,7 @@
           y="138"
           text-anchor="middle"
           fill="url(#pdaFooterFade)"
-          font-family="'Cormorant Garamond', Georgia, serif"
+          font-family="'EB Garamond', Georgia, serif"
           font-weight="300"
           font-size="148"
           letter-spacing="10">PIEDRA DE AGUA</text>
