@@ -8055,3 +8055,16 @@ strong, b {
     max-width: min(100%, 64ch);
   }
 }
+
+/* Centrado exacto del encabezado de la sección de métricas */
+.metrics-section .section-header,
+.stats-section .section-header,
+[class*="metric"] h2,
+[class*="stat"] h2,
+.experience-panoramic-title {
+  margin-left: auto;
+  margin-right: auto;
+  margin-inline: auto;
+  text-align: center;
+  max-width: none;
+}
