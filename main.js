@@ -1351,10 +1351,10 @@ function initScrollAnimations() {
       morphTl.fromTo(
         morphBox,
         {
-          top: '0svh',
+          top: '0vh',
           left: '0vw',
           width: '100vw',
-          height: '100svh'
+          height: '100vh'
         },
         {
           top: '118svh',
@@ -1937,30 +1937,23 @@ function initScrollAnimations() {
   }
 
   /* ------------------------------------------
-     5B. PASO B — CARRUSEL HORIZONTAL FIJADO (.ca-extras-pinned · CASANGELINA.COM)
+     5B. PASO B — GALERÍA BENTO EDITORIAL (.ca-extras-pinned)
      ------------------------------------------ */
   const extrasSection = document.querySelector('.ca-extras-pinned');
-  const extrasTrack = document.getElementById('ca-extras-track');
-  if (extrasSection && extrasTrack) {
-    const extrasMM = gsap.matchMedia();
-    extrasMM.add('(min-width: 960px)', () => {
-      gsap.fromTo(
-        extrasTrack,
-        { x: 0 },
-        {
-          x: () => -Math.max(0, extrasTrack.scrollWidth - window.innerWidth),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: extrasSection,
-            start: 'top top',
-            end: '+=220%',
-            pin: true,
-            pinSpacing: true,
-            scrub: 0.9,
-            invalidateOnRefresh: true
-          }
-        }
-      );
+  const extrasCards = extrasSection ? extrasSection.querySelectorAll('.ca-extra-card') : [];
+  if (extrasSection && extrasCards.length > 0) {
+    gsap.from(extrasCards, {
+      y: 28,
+      opacity: 0,
+      duration: 0.85,
+      stagger: 0.1,
+      ease: 'power2.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: {
+        trigger: extrasSection,
+        start: 'top 78%',
+        once: true
+      }
     });
   }
 
