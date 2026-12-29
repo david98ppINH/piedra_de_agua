@@ -9174,7 +9174,8 @@ strong, b {
 
 /* Sección 6: Galería Panorámica "01 / 05 — Siguiente" */
 .ca-sn-gallery {
-  background-color: #161311;
+  background-color: #ffffff;
+  padding-bottom: 110px;
 }
 
 .ca-sn-gallery-stage {
@@ -9182,7 +9183,7 @@ strong, b {
   width: 100%;
   height: 80vh;
   min-height: 520px;
-  overflow: hidden;
+  overflow: visible;
   background-color: #161311;
 }
 
@@ -9230,7 +9231,8 @@ strong, b {
 .ca-sn-gal-next-card {
   position: absolute;
   right: 0;
-  bottom: 0;
+  bottom: -56px;
+  z-index: 10;
   background-color: #EAE5DF;
   padding: 1.25rem 1.5rem;
   width: 290px;
@@ -9546,12 +9548,17 @@ strong, b {
     position: static;
   }
 
+  .ca-sn-gallery {
+    padding-bottom: 84px;
+  }
+
   .ca-sn-gallery-stage {
     height: 62vh;
     min-height: 380px;
   }
 
   .ca-sn-gal-next-card {
+    bottom: -40px;
     width: 200px;
     padding: 0.85rem 1rem;
   }
