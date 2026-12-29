@@ -3,110 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sobre Nosotros | Piedra de Agua Fuente Termal & Spa</title>
-  
+  <title>Sobre Nosotros | Piedra de Agua Fuente Termal &amp; Spa</title>
+
   <!-- SEO Meta Tags -->
   <meta name="description" content="Descubre la historia, valores y prestigiosos premios mundiales de Piedra de Agua, el Spa Termal volcánico pionero en Cuenca, Ecuador.">
-  
+
   <!-- Libraries (CDNs) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  
-  <!-- Core Design System -->
-  <link rel="stylesheet" href="../index.css">
-  
-  <style>
-    /* Award Item Styles */
-    .award-card {
-      padding: 2rem;
-      display: flex;
-      gap: 1.5rem;
-      align-items: center;
-      transition: var(--transition-smooth);
-    }
-    
-    .award-card img {
-      height: 80px;
-      width: auto;
-      object-fit: contain;
-      flex-shrink: 0;
-      transition: var(--transition-smooth);
-    }
-    
-    .award-card:hover img {
-      transform: scale(1.1) rotate(5deg);
-    }
-    
-    .award-card h3 {
-      font-size: 1.35rem;
-      font-family: var(--font-sans);
-      font-weight: 600;
-      margin-bottom: 0.25rem;
-    }
-    
-    .award-card span.year {
-      display: inline-block;
-      padding: 0.2rem 0.6rem;
-      background: var(--primary-gold);
-      color: var(--bg-base);
-      font-weight: 700;
-      font-size: 0.75rem;
-      border-radius: 4px;
-      margin-bottom: 0.5rem;
-    }
 
-    [data-theme="light"] .award-card span.year {
-      color: #fff;
-    }
-
-    /* Collage style grid for heritage gallery */
-    .collage-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      grid-template-rows: repeat(12, 1fr);
-      gap: 1rem;
-      height: 600px;
-    }
-    
-    .collage-item {
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow-lux);
-    }
-    
-    .collage-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    
-    .item-1 { grid-column: 1 / 8; grid-row: 1 / 8; }
-    .item-2 { grid-column: 8 / 13; grid-row: 1 / 6; }
-    .item-3 { grid-column: 1 / 6; grid-row: 8 / 13; }
-    .item-4 { grid-column: 6 / 13; grid-row: 6 / 13; }
-
-    @media (max-width: 768px) {
-      .collage-grid {
-        height: 350px;
-        gap: 0.5rem;
-      }
-      .award-card {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
-  </style>
+  <!-- Typography: Cormorant Garamond + Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
-</head>
-<body>
 
-  <!-- Background WebGPU Canvas -->
+  <!-- Core Design System -->
+  <link rel="stylesheet" href="../index.css">
+</head>
+<body class="ca-sn-page">
+
+  <!-- Background Canvas -->
   <div class="background-canvas-container"></div>
   <div class="volcanic-noise"></div>
 
-  <!-- ORELUNE HEADER: MENU IZQUIERDA · LOGO CENTRO · RESERVAR DERECHA -->
+  <!-- HEADER: MENU IZQUIERDA · LOGO CENTRO · RESERVAR DERECHA -->
   <header class="or-header">
     <div class="or-header-inner">
       <button type="button" id="ca-menu-trigger" class="or-header-btn" aria-expanded="false" aria-controls="ca-drawer" aria-label="Abrir menú">
@@ -195,401 +118,268 @@
       </div>
     </div>
   </div>
-  </div>
 
-  <!-- MAIN LAYOUT (ORELUNE ABOUT INSPIRED) -->
-  <main>
+  <main class="ca-sn-main">
 
-    <!-- 1. ABOUT HERO (ESQUEMA ORELUNE) -->
-    <section class="or-about-hero" aria-label="Nuestra historia">
-      <img class="or-about-hero-bg" id="or-about-hero-bg" src="../assets/fotos/espacios/piedra-de-agua-club-termal-pozas-minerales-exteriores.webp" alt="Santuario Termal Piedra de Agua en Cuenca">
-      <div class="or-about-hero-scrim" aria-hidden="true"></div>
+    <!-- SECCIONES 1 + 2 CON BANDA LATERAL PIEDRA CONTINUA (#EAE5DF) -->
+    <div class="ca-sn-band-grid">
+      <aside class="ca-sn-rail" aria-hidden="true">
+        <span class="ca-sn-rail-word">santuario</span>
+      </aside>
 
-      <div class="or-about-hero-main">
-        <div class="or-about-hero-content">
-          <div class="or-about-stars" aria-label="5 estrellas">
-            <i class="ph-bold ph-star" aria-hidden="true"></i>
-            <i class="ph-bold ph-star" aria-hidden="true"></i>
-            <i class="ph-bold ph-star" aria-hidden="true"></i>
-            <i class="ph-bold ph-star" aria-hidden="true"></i>
-            <i class="ph-bold ph-star" aria-hidden="true"></i>
+      <div class="ca-sn-band-content">
+        <!-- SECCIÓN 1: HERO ASIMÉTRICO -->
+        <section class="ca-sn-hero" aria-label="Sobre Nosotros">
+          <div class="ca-sn-hero-head">
+            <h1 class="ca-sn-h1">Sobre Nosotros</h1>
+            <p class="ca-sn-eyebrow">EL ÚNICO SPA TERMAL SUBTERRÁNEO EN CUENCA</p>
           </div>
-          <span class="or-eyebrow">GALARDONADOS A NIVEL MUNDIAL · DESDE 2008</span>
-          <h1 class="or-about-hero-title">
-            Experiencias termales diseñadas para restaurar tu cuerpo, calmar tu mente y renovar.
-          </h1>
+          <figure class="ca-sn-hero-media">
+            <img src="../assets/fotos/espacios/piedra-de-agua-club-termal-pozas-minerales-exteriores.webp" alt="Pozas termales en roca viva de Piedra de Agua en Cuenca">
+          </figure>
+        </section>
+
+        <!-- SECCIÓN 2: NARRATIVA EDITORIAL + LISTA DE ATRIBUTOS + BOTÓN PÍLDORA -->
+        <section class="ca-sn-narrative" id="nuestra-historia" aria-label="Historia y esencia del santuario">
+          <h2 class="ca-sn-h2">Donde nuestro viaje comenzó con intención</h2>
+          <p class="ca-sn-lead">
+            Desde 2008 ofrecemos salud, bienestar y descanso sobre una vertiente termal subterránea y minas volcánicas en Baños, Cuenca.
+          </p>
+          <blockquote class="ca-sn-quote">
+            “Nuestra misión es fusionar la ciencia de la hidroterapia moderna con la mística y los beneficios de los lodos y minerales de la Cordillera de los Andes.”
+          </blockquote>
+          <p class="ca-sn-copy">
+            Piedra de Agua, Fuente Termal &amp; Spa, es una empresa ecuatoriana especializada en tratamientos de salud, bienestar y descanso con agua, lodos y vapores obtenidos de sus propias fuentes minerales.
+          </p>
+          <p class="ca-sn-copy">
+            Desarrollado directamente sobre una vertiente termal subterránea y espectaculares minas de lodos de origen volcánico y cuarzos, en la parroquia Baños de la histórica ciudad de Cuenca, Ecuador.
+          </p>
+
+          <p class="ca-sn-list-title">Esencia del Santuario:</p>
+          <ul class="ca-sn-attr-list">
+            <li>Vertiente geotérmica natural (36°C–41°C)</li>
+            <li>Cuevas volcánicas subterráneas</li>
+            <li>Lodos minerales volcánicos</li>
+            <li>Baños de cajón y vapor</li>
+            <li>Descanso en roca viva</li>
+          </ul>
+
+          <a href="../circuito-de-spa/" class="ca-sn-pill-btn">
+            <span>Explorar experiencias</span>
+            <span class="ca-sn-pill-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </section>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 3: COMPOSICIÓN DOBLE DE FOTOS ESCALONADAS -->
+    <section class="ca-sn-stagger" aria-label="Arquitectura y detalles volcánicos">
+      <figure class="ca-sn-stagger-detail">
+        <img src="../assets/fotos/espacios/piedra-de-agua-circuito-de-spa-poza-termal-cueva.webp" alt="Detalle de poza termal subterránea" loading="lazy">
+      </figure>
+      <figure class="ca-sn-stagger-main">
+        <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg" alt="Cuevas volcánicas subterráneas talladas en roca viva" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- SECCIÓN 4: BLOQUE HORIZONTAL PIEDRA ARENA "ESPACIOS" + DATOS -->
+    <section class="ca-sn-spaces-block" aria-label="Origen y arquitectura subterránea">
+      <div class="ca-sn-spaces-data">
+        <div class="ca-sn-space-item">
+          <span class="ca-sn-space-label">ORIGEN &amp; TEMPERATURA</span>
+          <span class="ca-sn-space-value">36°C – 41°C / vertiente geotérmica natural</span>
+        </div>
+        <div class="ca-sn-space-item">
+          <span class="ca-sn-space-label">ARQUITECTURA SUBTERRÁNEA</span>
+          <span class="ca-sn-space-value">Desde 2008 / cuevas talladas en roca volcánica</span>
+        </div>
+        <div class="ca-sn-space-item">
+          <span class="ca-sn-space-label">TRAYECTORIA &amp; SERVICIO</span>
+          <span class="ca-sn-space-value">8+ premios internacionales &middot; 365 días al año</span>
         </div>
       </div>
+      <p class="ca-sn-spaces-word" aria-hidden="true">ESPACIOS</p>
+    </section>
 
-      <div class="or-about-hero-footer">
-        <p class="or-about-hero-desc">
-          Cada detalle está pensado para crear una experiencia serena y personalizada donde el confort, el agua volcánica y el bienestar fluyen de forma natural durante toda tu visita.
-        </p>
+    <!-- SECCIÓN 5: "servicios & bienestar" + FOTO VERTICAL -->
+    <section class="ca-sn-services" aria-label="Servicios y bienestar">
+      <h2 class="ca-sn-giant-title">servicios &amp; bienestar</h2>
+      <div class="ca-sn-services-grid">
+        <ul class="ca-sn-services-list">
+          <li>Aguas termales 36°C–41°C</li>
+          <li>Lodoterapia volcánica roja, azul y ceniza</li>
+          <li>Baños de cajón y vapor</li>
+          <li>Masajes geotérmicos</li>
+          <li>Libélula Restaurante</li>
+        </ul>
+        <figure class="ca-sn-services-media">
+          <img src="../assets/fotos/espacios/piedra-de-agua-tour-termal-subterraneo-poza-iluminada.webp" alt="Poza termal subterránea iluminada" loading="lazy">
+        </figure>
+      </div>
+    </section>
 
-        <button type="button" id="or-about-ambient-btn" class="or-about-pause-btn" aria-label="Pausar movimiento de fondo">
-          <i class="ph-bold ph-pause" aria-hidden="true"></i>
+    <!-- SECCIÓN 6: GALERÍA PANORÁMICA CON TARJETA "01 / 05 — Siguiente" -->
+    <section class="ca-sn-gallery" id="ca-sn-gallery" aria-label="Galería del santuario">
+      <div class="ca-sn-gallery-stage">
+        <img
+          id="ca-sn-gal-active"
+          class="ca-sn-gal-active"
+          src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_52_Banner-1-Roca-Dorada-1200x920-1.jpg"
+          alt="Roca Dorada Hammam"
+        >
+
+        <button type="button" class="ca-sn-gal-prev" id="ca-sn-gal-prev" aria-label="Imagen anterior">&larr;</button>
+
+        <button type="button" class="ca-sn-gal-next-card" id="ca-sn-gal-next" aria-label="Siguiente imagen">
+          <div class="ca-sn-gal-card-head">
+            <span id="ca-sn-gal-counter">01 / 05</span>
+            <span>Siguiente</span>
+          </div>
+          <img
+            id="ca-sn-gal-preview"
+            class="ca-sn-gal-preview"
+            src="../assets/fotos/espacios/piedra-de-agua-experiencias-termales-piscina-principal.webp"
+            alt="Vista previa de la siguiente fotografía"
+          >
         </button>
       </div>
     </section>
 
-    <!-- 2. OUR JOURNEY (STICKY LEFT + SCROLLING EDITORIAL RIGHT) -->
-    <section class="or-journey-section" id="nuestra-historia" aria-label="Nuestro origen">
-      <div class="or-journey-grid">
-        <div class="or-journey-left">
-          <span class="or-eyebrow">
-            <span class="or-eyebrow-dot" aria-hidden="true"></span>
-            NUESTRO ORIGEN
-          </span>
-          <h2 class="or-journey-title">Donde nuestro viaje comenzó con intención</h2>
-          <blockquote class="or-journey-quote">
-            “Nuestra misión es fusionar la ciencia de la hidroterapia moderna con la mística y los beneficios de los lodos y minerales de la Cordillera de los Andes.”
-          </blockquote>
+    <!-- SECCIÓN 7: BANDA PIEDRA TOPO "DETALLES" + 5 FOTOS + 3 COLUMNAS -->
+    <section class="ca-sn-details" aria-label="Detalles, reconocimientos y premios">
+      <h2 class="ca-sn-details-title">DETALLES</h2>
+
+      <div class="ca-sn-details-photos">
+        <img src="../assets/fotos/espacios/piedra-de-agua-roca-dorada-piscina-termal-privada.webp" alt="Piscina termal privada Roca Dorada" loading="lazy">
+        <img src="../assets/fotos/espacios/piedra-de-agua-circuito-de-spa-cascada-agua-termal.webp" alt="Cascada de agua termal" loading="lazy">
+        <img src="../assets/fotos/espacios/piedra-de-agua-circuito-de-spa-banos-de-vapor-cajon.webp" alt="Baños de cajón y vapor" loading="lazy">
+        <img src="../assets/fotos/espacios/piedra-de-agua-tour-termal-subterraneo-estalactitas-pozas.webp" alt="Estalactitas y pozas subterráneas" loading="lazy">
+        <img src="../assets/fotos/espacios/piedra-de-agua-area-de-descanso-termas.webp" alt="Área de descanso termal" loading="lazy">
+      </div>
+
+      <p class="ca-sn-details-intro">
+        Ganadores de los <strong>World Spa &amp; Wellness Awards</strong> y galardonados por <strong>TripAdvisor</strong>, unimos sabiduría ancestral andina y hospitalidad termal de primer nivel.
+      </p>
+
+      <div class="ca-sn-details-grid">
+        <div class="ca-sn-detail-col">
+          <span class="ca-sn-detail-year">2022</span>
+          <h3>Winner Spa of the Year</h3>
+          <p>North &amp; South America — World Spa &amp; Wellness Awards, Londres.</p>
         </div>
+        <div class="ca-sn-detail-col">
+          <span class="ca-sn-detail-year">2022</span>
+          <h3>International Spa &amp; Beauty Awards</h3>
+          <p>Premio global a los mejores servicios estéticos y de spa por votación del público.</p>
+        </div>
+        <div class="ca-sn-detail-col">
+          <span class="ca-sn-detail-year">2014</span>
+          <h3>Certificado de Excelencia TripAdvisor</h3>
+          <p>Calidad continua y opiniones sobresalientes de huéspedes turísticos.</p>
+        </div>
+        <div class="ca-sn-detail-col">
+          <span class="ca-sn-detail-year">2014</span>
+          <h3>Best Swimming Pool in Cuenca</h3>
+          <p>Galardón otorgado por GringoPost tras votación de la comunidad internacional.</p>
+        </div>
+        <div class="ca-sn-detail-col">
+          <span class="ca-sn-detail-year">2013</span>
+          <h3>Certificado de Excelencia TripAdvisor</h3>
+          <p>Reconocimiento consecutivo con puntuaciones de 5/5 por viajeros.</p>
+        </div>
+        <div class="ca-sn-detail-col">
+          <span class="ca-sn-detail-year">2011 / 2012</span>
+          <h3>Mérito Turístico Cantonal</h3>
+          <p>Ilustre Municipio de Cuenca por aporte innovador al turismo local.</p>
+        </div>
+        <div class="ca-sn-detail-col">
+          <span class="ca-sn-detail-year">2011</span>
+          <h3>Mérito Turístico del Cantón Cuenca</h3>
+          <p>Pioneros en impulsar el turismo internacional de salud termal en Azuay.</p>
+        </div>
+        <div class="ca-sn-detail-col">
+          <span class="ca-sn-detail-year">2011</span>
+          <h3>Reconocimiento de Innovación Turística</h3>
+          <p>Aprovechamiento termal, tecnológico y ecológico de recursos volcánicos nativos.</p>
+        </div>
+        <div class="ca-sn-detail-col">
+          <span class="ca-sn-detail-year">DESDE 2008</span>
+          <h3>Santuario Termal Pionero</h3>
+          <p>Más de 15 años de hospitalidad andina abierta los 365 días del año.</p>
+        </div>
+      </div>
 
-        <div class="or-journey-right">
-          <p class="or-journey-copy">
-            Piedra de Agua, Fuente Termal &amp; Spa, es una empresa ecuatoriana que desde el año 2008 se especializa en ofrecer tratamientos de salud, bienestar y descanso utilizando agua, lodos y vapores termales obtenidos de sus propias fuentes naturales ricas en minerales.
-          </p>
-          <p class="or-journey-copy">
-            Nuestro Spa Termal está desarrollado directamente sobre una vertiente termal subterránea y espectaculares minas de lodos de origen volcánico y cuarzos, localizado en la parroquia Baños, en la histórica ciudad de Cuenca, Ecuador.
-          </p>
+      <div class="ca-sn-seals-strip" aria-label="Sellos oficiales">
+        <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_5_WSW-Awards.png" alt="World Luxury Spa Awards Medal" loading="lazy">
+        <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_6_winner-badge-2.png" alt="Winner Badge" loading="lazy">
+        <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_7_TA2014.png" alt="TripAdvisor 2014" loading="lazy">
+        <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_8_GP2014-2.png" alt="GringoPost Award" loading="lazy">
+        <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_9_TA2013.png" alt="TripAdvisor 2013" loading="lazy">
+        <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_10_MT.png" alt="Mérito Turístico" loading="lazy">
+        <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_11_C.png" alt="Cantón Cuenca" loading="lazy">
+        <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_12_IA.png" alt="Innovación Turística" loading="lazy">
+      </div>
+    </section>
 
-          <div class="or-journey-media-pair">
-            <figure class="or-curtain-frame or-journey-frame">
-              <div class="or-curtain-bg" aria-hidden="true"></div>
-              <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_52_Banner-1-Roca-Dorada-1200x920-1.jpg" alt="Roca Dorada Hammam" loading="lazy">
-            </figure>
-            <figure class="or-curtain-frame or-journey-frame">
-              <div class="or-curtain-bg" aria-hidden="true"></div>
-              <img src="../assets/fotos/espacios/piedra-de-agua-tour-termal-subterraneo-poza-iluminada.webp" alt="Tour Termal Subterráneo" loading="lazy">
-            </figure>
-          </div>
-
-          <figure class="or-curtain-frame or-journey-wide">
-            <div class="or-curtain-bg" aria-hidden="true"></div>
-            <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_47_Banner-2-Tour-Termal-Subterraneo-1920x920-1.jpg" alt="Cuevas volcánicas subterráneas" loading="lazy">
+    <!-- SECCIÓN 8: CATÁLOGO EDITORIAL "más experiencias" -->
+    <section class="ca-sn-more" aria-label="Más experiencias">
+      <div class="ca-sn-more-cards">
+        <a href="../circuito-de-spa/" class="ca-sn-more-card">
+          <figure>
+            <img src="../assets/fotos/espacios/piedra-de-agua-club-termal-pozas-minerales-exteriores.webp" alt="El Club Termal" loading="lazy">
           </figure>
-        </div>
+          <h3>El Club Termal</h3>
+          <span>Lodos volcánicos &amp; circuito interior</span>
+        </a>
+
+        <a href="../roca-dorada/" class="ca-sn-more-card">
+          <figure>
+            <img src="../assets/fotos/espacios/piedra-de-agua-roca-dorada-piscina-termal-privada.webp" alt="Roca Dorada" loading="lazy">
+          </figure>
+          <h3>Roca Dorada</h3>
+          <span>Hammam &amp; terapias subterráneas</span>
+        </a>
+
+        <a href="../tour-termal-subterraneo/" class="ca-sn-more-card">
+          <figure>
+            <img src="../assets/fotos/espacios/piedra-de-agua-tour-termal-subterraneo-poza-iluminada.webp" alt="Tour Termal Subterráneo" loading="lazy">
+          </figure>
+          <h3>Tour Termal Subterráneo</h3>
+          <span>Cueva natural de velas &amp; vapor</span>
+        </a>
+
+        <a href="../libelula-restaurante/" class="ca-sn-more-card">
+          <figure>
+            <img src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp" alt="Libélula Restaurante" loading="lazy">
+          </figure>
+          <h3>Libélula Restaurante</h3>
+          <span>Gastronomía de autor andina</span>
+        </a>
       </div>
-    </section>
 
-    <!-- 3. OUR PHILOSOPHY (DISTRIBUCIÓN 50/50 ESTILO ORELUNE SERVICES) -->
-    <section class="or-philosophy-section" aria-label="Nuestra filosofía">
-      <div class="or-philosophy-inner">
-        <header class="or-philosophy-header">
-          <span class="or-eyebrow">
-            <span class="or-eyebrow-dot" aria-hidden="true"></span>
-            NUESTRA FILOSOFÍA
-          </span>
-          <h2 class="or-philosophy-title">Más que un tratamiento, un ritual completo.</h2>
-        </header>
-
-        <div class="or-philosophy-rows">
-          <!-- Pilar 01 -->
-          <article class="or-philosophy-row">
-            <div class="or-philosophy-info">
-              <span class="or-philosophy-badge" aria-hidden="true">
-                <i class="ph-bold ph-waves"></i>
-              </span>
-              <div class="or-philosophy-body">
-                <h3>Agua Termal Volcánica Viva</h3>
-                <p>Aguas minerales emergentes entre 36°C y 41°C que alivian tensiones musculares, estimulan la circulación y devuelven el equilibrio natural al cuerpo.</p>
-                <a href="../piscina-termal/" class="or-philosophy-link">
-              <span>Ver más</span>
-                </a>
-              </div>
-              <div class="or-philosophy-tags">
-                <span class="or-philosophy-tag">36°C – 41°C Natural</span>
-                <span class="or-philosophy-tag">Minerales volcánicos</span>
-                <span class="or-philosophy-tag">Contraste térmico</span>
-                <span class="or-philosophy-tag">Vertiente propia</span>
-              </div>
-            </div>
-            <!-- Espacio para foto 01 -->
-            <figure class="or-curtain-frame or-philosophy-photo">
-              <div class="or-curtain-bg" aria-hidden="true"></div>
-              <img src="../assets/fotos/espacios/piedra-de-agua-experiencias-termales-piscina-japonesa-escalinata.webp" alt="Agua Termal Volcánica Viva" loading="lazy">
-            </figure>
-          </article>
-
-          <!-- Pilar 02 -->
-          <article class="or-philosophy-row">
-            <div class="or-philosophy-info">
-              <span class="or-philosophy-badge" aria-hidden="true">
-                <i class="ph-bold ph-drop"></i>
-              </span>
-              <div class="or-philosophy-body">
-                <h3>Lodoterapia Mineral Nativa</h3>
-                <p>Lodos rojo, azul y cenizo extraídos de nuestras propias vetas volcánicas, ricos en oligoelementos para purificar, oxigenar y rejuvenecer la piel.</p>
-                <a href="../circuito-de-spa/" class="or-philosophy-link">
-              <span>Ver más</span>
-                </a>
-              </div>
-              <div class="or-philosophy-tags">
-                <span class="or-philosophy-tag">Lodo Rojo</span>
-                <span class="or-philosophy-tag">Lodo Azul</span>
-                <span class="or-philosophy-tag">Lodo Cenizo</span>
-                <span class="or-philosophy-tag">100% Orgánico</span>
-              </div>
-            </div>
-            <!-- Espacio para foto 02 -->
-            <figure class="or-curtain-frame or-philosophy-photo">
-              <div class="or-curtain-bg" aria-hidden="true"></div>
-              <img src="../Tienda%20Online%20%E2%80%93%20Piedra%20de%20Agua%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_12_SPA-ARM2-P-400x533.webp" alt="Lodoterapia Mineral Nativa" loading="lazy">
-            </figure>
-          </article>
-
-          <!-- Pilar 03 -->
-          <article class="or-philosophy-row">
-            <div class="or-philosophy-info">
-              <span class="or-philosophy-badge" aria-hidden="true">
-                <i class="ph-bold ph-mountains"></i>
-              </span>
-              <div class="or-philosophy-body">
-                <h3>Arquitectura en Roca Subterránea</h3>
-                <p>Cámaras talladas bajo tierra, iluminación cálida con velas y vapor de eucalipto diseñados para desconectarte por completo del ritmo exterior.</p>
-                <a href="../tour-termal-subterraneo/" class="or-philosophy-link">
-              <span>Ver más</span>
-                </a>
-              </div>
-              <div class="or-philosophy-tags">
-                <span class="or-philosophy-tag">Cuevas naturales</span>
-                <span class="or-philosophy-tag">Cueva de velas</span>
-                <span class="or-philosophy-tag">Vapor de eucalipto</span>
-                <span class="or-philosophy-tag">Silencio profundo</span>
-              </div>
-            </div>
-            <!-- Espacio para foto 03 -->
-            <figure class="or-curtain-frame or-philosophy-photo">
-              <div class="or-curtain-bg" aria-hidden="true"></div>
-              <img src="../assets/fotos/espacios/piedra-de-agua-tour-termal-subterraneo-estalactitas-pozas.webp" alt="Arquitectura en Roca Subterránea" loading="lazy">
-            </figure>
-          </article>
-
-          <!-- Pilar 04 -->
-          <article class="or-philosophy-row">
-            <div class="or-philosophy-info">
-              <span class="or-philosophy-badge" aria-hidden="true">
-                <i class="ph-bold ph-sparkle"></i>
-              </span>
-              <div class="or-philosophy-body">
-                <h3>Hospitalidad Andina de Excelencia</h3>
-                <p>Cada visita integra circuitos termales, masajes geotermales y gastronomía de autor en Libélula Restaurante bajo estándares internacionales.</p>
-                <a href="../libelula-restaurante/" class="or-philosophy-link">
-              <span>Ver más</span>
-                </a>
-              </div>
-              <div class="or-philosophy-tags">
-                <span class="or-philosophy-tag">Masajes geotermales</span>
-                <span class="or-philosophy-tag">Libélula Restaurante</span>
-                <span class="or-philosophy-tag">Atención 365 días</span>
-                <span class="or-philosophy-tag">Premios Mundiales</span>
-              </div>
-            </div>
-            <!-- Espacio para foto 04 -->
-            <figure class="or-curtain-frame or-philosophy-photo">
-              <div class="or-curtain-bg" aria-hidden="true"></div>
-              <img src="../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp" alt="Hospitalidad Andina de Excelencia" loading="lazy">
-            </figure>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. NUMBERS & MILESTONES (ANIMATED COUNTERS) -->
-    <section class="or-process-section" aria-label="Cifras del santuario">
-      <div class="or-process-inner">
-        <header class="or-process-header">
-          <div>
-            <span class="or-eyebrow">
-              <span class="or-eyebrow-dot" aria-hidden="true"></span>
-              TRAYECTORIA Y CIFRAS
-            </span>
-            <h2 class="or-process-title">Miles de momentos de restauración.</h2>
-          </div>
-          <p class="or-process-lead">
-            Desde nuestra apertura en Cuenca, hemos construido un refugio termal reconocido en toda América por su autenticidad volcánica.
+      <div class="ca-sn-more-aside">
+        <div class="ca-sn-more-sticky">
+          <h2 class="ca-sn-more-title">más<br>experiencias</h2>
+          <p class="ca-sn-copy">
+            Un lugar mágico espera por ti. Reserva tu cita hoy o regala un pase para vivir Piedra de Agua.
           </p>
-        </header>
-
-        <div class="or-metrics-bar" style="margin-bottom: 0;">
-          <div class="or-metric-item">
-            <span class="or-metric-value" data-counter-number>2008</span>
-            <span class="or-metric-label">Año de Fundación</span>
+          <div class="ca-sn-more-actions">
+            <a href="../contactos/" class="ca-sn-pill-btn">
+              <span>Agendar reserva</span>
+              <span class="ca-sn-pill-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <a href="../tienda/" class="ca-sn-text-link">Comprar un pase &rarr;</a>
           </div>
-          <div class="or-metric-item">
-            <span class="or-metric-value" data-counter-number>41°C</span>
-            <span class="or-metric-label">Temperatura Termal</span>
-          </div>
-          <div class="or-metric-item">
-            <span class="or-metric-value" data-counter-number>8+</span>
-            <span class="or-metric-label">Premios Internacionales</span>
-          </div>
-          <div class="or-metric-item">
-            <span class="or-metric-value" data-counter-number>365</span>
-            <span class="or-metric-label">Días Abierto al Año</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. AWARDS SECTION (ORELUNE EDITORIAL GRID) -->
-    <!-- ACTO 6B — GALARDONES MUSEOGRÁFICOS (Spa del Año en Norte y Sudamérica) -->
-    <section class="ca-awards-showcase">
-      <img class="ca-awards-bg" src="../assets/fotos/espacios/piedra-de-agua-tour-termal-subterraneo-poza-iluminada.webp" alt="Cueva volcánica de Piedra de Agua" loading="lazy">
-      <div class="ca-awards-scrim" aria-hidden="true"></div>
-
-      <div class="editorial-container ca-awards-top">
-        <span class="ca-awards-eyebrow">
-          <span class="eyebrow-line" aria-hidden="true"></span>
-          RECONOCIMIENTO INTERNACIONAL
-        </span>
-        <h2 class="ca-awards-title">Spa del Año en Norte y Sudamérica</h2>
-        <p class="ca-awards-desc">
-          Ganadores del prestigioso premio <strong>World Spa &amp; Wellness Awards</strong> (<em>World Luxury Spa Awards</em> / <em>World Spa Awards™</em>) y galardonados por <strong>TripAdvisor</strong>, reconocidos mundialmente por nuestro aprovechamiento sostenible y de lujo de aguas volcánicas subterráneas.
-        </p>
-        <p class="ca-awards-desc">
-          Piedra de Agua ofrece una fusión única entre la sabiduría ancestral andina de relajación y los estándares internacionales de hospitalidad termal y bienestar de primer nivel.
-        </p>
-        <div class="ca-awards-cta">
-          <a href="../circuito-de-spa/" class="ca-awards-btn" data-cursor-text="Nosotros">Explorar Nuestros Circuitos &rarr;</a>
-        </div>
-      </div>
-
-      <div class="editorial-container ca-awards-museum">
-        <img class="ca-museum-badge" src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_5_WSW-Awards.png" alt="World Luxury Spa Awards Medal" loading="lazy">
-        <img class="ca-museum-badge" src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_6_winner-badge-2.png" alt="Winner Badge" loading="lazy">
-        <img class="ca-museum-badge" src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_7_TA2014.png" alt="TripAdvisor Award" loading="lazy">
-      </div>
-    </section>
-
-
-    <section class="or-awards-section" aria-label="Reconocimientos y premios">
-      <div class="or-awards-inner">
-        <div class="or-awards-head">
-          <div>
-            <span class="or-eyebrow">
-              <span class="or-eyebrow-dot" aria-hidden="true"></span>
-              PREMIOS MUNDIALES
-            </span>
-            <h2 class="or-process-title">Reconocimientos y Excelencia Turística</h2>
-          </div>
-          <p class="or-process-lead" style="justify-self: end;">
-            Nuestra constancia en brindar bienestar de clase mundial nos ha hecho merecedores de galardones internacionales y locales.
-          </p>
-        </div>
-
-        <div class="or-awards-grid">
-          <article class="or-award-item">
-            <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_5_WSW-Awards.png" alt="WSW Award" loading="lazy">
-            <div>
-              <span class="or-award-year">2022</span>
-              <h3>Winner Spa of the Year: North &amp; South America</h3>
-              <p>Otorgado por los prestigiosos World Spa &amp; Wellness Awards en Londres, considerados los premios Óscar de la industria de bienestar mundial.</p>
-            </div>
-          </article>
-
-          <article class="or-award-item">
-            <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_6_winner-badge-2.png" alt="Beauty Award" loading="lazy">
-            <div>
-              <span class="or-award-year">2022</span>
-              <h3>International Spa &amp; Beauty Awards</h3>
-              <p>Reconocimiento global centrado en premiar a los mejores proveedores de servicios estéticos y de spa según la votación del público general.</p>
-            </div>
-          </article>
-
-          <article class="or-award-item">
-            <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_7_TA2014.png" alt="TripAdvisor 2014" loading="lazy">
-            <div>
-              <span class="or-award-year">2014</span>
-              <h3>Certificado de Excelencia TripAdvisor</h3>
-              <p>Insignia oficial que galardona de forma continua la calidad y las opiniones positivas sobresalientes de los huéspedes turísticos.</p>
-            </div>
-          </article>
-
-          <article class="or-award-item">
-            <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_8_GP2014-2.png" alt="GringoPost Award" loading="lazy">
-            <div>
-              <span class="or-award-year">2014</span>
-              <h3>Best Swimming Pool in Cuenca</h3>
-              <p>Galardón otorgado por GringoPost tras votaciones de la activa comunidad internacional en la ciudad de Cuenca.</p>
-            </div>
-          </article>
-
-          <article class="or-award-item">
-            <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_9_TA2013.png" alt="TripAdvisor 2013" loading="lazy">
-            <div>
-              <span class="or-award-year">2013</span>
-              <h3>Certificado de Excelencia TripAdvisor</h3>
-              <p>Reconocimiento otorgado consecutivamente a los mejores atractivos mundiales calificados con puntuaciones de 5/5 por viajeros.</p>
-            </div>
-          </article>
-
-          <article class="or-award-item">
-            <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_10_MT.png" alt="Mérito Turístico" loading="lazy">
-            <div>
-              <span class="or-award-year">2011 / 2012</span>
-              <h3>Mérito Turístico Cantonal</h3>
-              <p>Otorgado por el Ilustre Municipio de Cuenca a Piedra de Agua por su valioso aporte innovador en el desarrollo turístico local.</p>
-            </div>
-          </article>
-
-          <article class="or-award-item">
-            <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_11_C.png" alt="Cantón Cuenca" loading="lazy">
-            <div>
-              <span class="or-award-year">2011</span>
-              <h3>Mérito Turístico del Cantón Cuenca</h3>
-              <p>Distinción por ser el primer y principal pionero en impulsar el turismo internacional de salud termal en la provincia del Azuay.</p>
-            </div>
-          </article>
-
-          <article class="or-award-item">
-            <img src="../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_12_IA.png" alt="Innovación" loading="lazy">
-            <div>
-              <span class="or-award-year">2011</span>
-              <h3>Reconocimiento de Innovación Turística</h3>
-              <p>Premio especial de la industria por el óptimo aprovechamiento termal, tecnológico y ecológico de recursos volcánicos nativos.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. EDITORIAL CTA SECTION -->
-    <section class="or-cta-section" aria-label="Reserva tu experiencia">
-      <div class="or-cta-box">
-        <span class="or-eyebrow">
-          <span class="or-eyebrow-dot" aria-hidden="true"></span>
-          VIVE LA EXPERIENCIA
-        </span>
-        <h2 class="or-cta-title">Un lugar mágico espera por ti</h2>
-        <p class="or-cta-desc">
-          Te invitamos a disfrutar de una experiencia única e inolvidable. Reserva tu cita hoy y deja que nosotros nos encarguemos del resto.
-        </p>
-        <div class="or-cta-actions">
-          <a href="../contactos/" class="or-btn or-btn--filled">
-            <span class="or-btn-text-wrap">
-              <span class="or-btn-text">Agendar Reserva</span>
-            </span>
-            <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
-          </a>
-          <a href="../tienda/" class="or-btn">
-            <span class="or-btn-text-wrap">
-              <span class="or-btn-text">Comprar un Pase</span>
-            </span>
-            <i class="ph-bold ph-shopping-bag-open" aria-hidden="true"></i>
-          </a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- LUXURY FOOTER -->
+  <!-- FOOTER #main-footer IDÉNTICO AL HOME -->
   <footer id="main-footer" class="site-footer" role="contentinfo">
     <div class="sf-wrap">
       <div class="sf-grid">
-        <!-- Columna 1: Identidad Editorial de Santuario -->
         <div class="sf-col-brand">
           <span class="sf-kicker">EL SANTUARIO</span>
           <p class="sf-manifesto">
@@ -597,7 +387,6 @@
           </p>
         </div>
 
-        <!-- Columna 2: Santuario -->
         <div class="sf-col">
           <span class="sf-kicker">SANTUARIO</span>
           <ul class="sf-list">
@@ -610,7 +399,6 @@
           </ul>
         </div>
 
-        <!-- Columna 3: Ubicación & Horario -->
         <div class="sf-col">
           <span class="sf-kicker">UBICACIÓN &amp; HORARIO</span>
           <ul class="sf-list sf-static">
@@ -619,7 +407,6 @@
           </ul>
         </div>
 
-        <!-- Columna 4: Reservas & Contacto -->
         <div class="sf-col">
           <span class="sf-kicker">CONTACTO</span>
           <ul class="sf-list">
@@ -631,7 +418,6 @@
       </div>
     </div>
 
-    <!-- Firma monumental en Serif Editorial de Lujo (Cormorant Garamond) con desvanecimiento cálido -->
     <div class="sf-monumental" aria-hidden="true">
       <svg viewBox="0 0 1440 165" preserveAspectRatio="xMidYMid meet" class="sf-monumental-svg">
         <defs>
@@ -653,7 +439,6 @@
       </svg>
     </div>
 
-    <!-- Barra legal minimalista -->
     <div class="sf-legal-bar">
       <span>&copy; 2026 Piedra de Agua. Todos los derechos reservados.</span>
       <div class="sf-legal-links">

@@ -1763,9 +1763,11 @@ function initScrollAnimations() {
      ------------------------------------------ */
   const oreluneStage = document.getElementById('orelune-pinned-stage');
   if (oreluneStage) {
+    const oreluneIntro = document.getElementById('orelune-intro-header');
     const oreluneFrame = document.getElementById('orelune-frame');
     const oreluneBgSlides = gsap.utils.toArray('.orelune-bg-slide', oreluneStage);
     const oreluneDetailLayers = gsap.utils.toArray('.orelune-detail-layer', oreluneStage);
+    const oreluneHudNav = oreluneStage.querySelector('.orelune-hud-nav');
     const oreluneTabs = gsap.utils.toArray('.orelune-nav-item', oreluneStage);
     const totalOreluneSteps = oreluneBgSlides.length;
 
@@ -1773,10 +1775,10 @@ function initScrollAnimations() {
     let oreluneTrigger = null;
 
     const stepRanges = [
-      [0, 0.22],
-      [0.22, 0.45],
-      [0.45, 0.72],
-      [0.72, 1]
+      [0.24, 0.43],
+      [0.43, 0.62],
+      [0.62, 0.81],
+      [0.81, 1]
     ];
 
     const syncDetailClips = () => {
@@ -1837,6 +1839,20 @@ function initScrollAnimations() {
 
     const oreluneMM = gsap.matchMedia();
     oreluneMM.add('(min-width: 960px)', () => {
+      // Estado inicial (scroll = 0%): carátula visible y nítida, foto oculta/emergiendo detrás
+      if (oreluneIntro) {
+        gsap.set(oreluneIntro, { y: 0, opacity: 1 });
+      }
+      if (oreluneFrame) {
+        gsap.set(oreluneFrame, { width: '64vw', height: '58vh', y: 36, opacity: 0 });
+      }
+      if (oreluneHudNav) {
+        gsap.set(oreluneHudNav, { opacity: 0, y: 18, pointerEvents: 'none' });
+      }
+      if (oreluneDetailLayers[0]) {
+        gsap.set(oreluneDetailLayers[0], { opacity: 0, y: 18 });
+      }
+
       oreluneBgSlides.forEach((slide, i) => {
         gsap.set(slide, {
           yPercent: i === 0 ? 0 : 100,
@@ -1849,40 +1865,88 @@ function initScrollAnimations() {
         scrollTrigger: {
           trigger: oreluneStage,
           start: 'top top',
-          end: '+=340%',
+          end: '+=380%',
           pin: true,
           pinSpacing: true,
-          scrub: 0.85,
+          scrub: 0.6,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             const p = self.progress;
             let stepIdx = 0;
-            if (p >= 0.72) stepIdx = 3;
-            else if (p >= 0.45) stepIdx = 2;
-            else if (p >= 0.22) stepIdx = 1;
+            if (p >= 0.81) stepIdx = 3;
+            else if (p >= 0.62) stepIdx = 2;
+            else if (p >= 0.43) stepIdx = 1;
             else stepIdx = 0;
             setOreluneHud(stepIdx);
             updateProgressLines(p, stepIdx);
             syncDetailClips();
+            if (oreluneHudNav) {
+              oreluneHudNav.style.pointerEvents = p >= 0.2 ? 'auto' : 'none';
+            }
           }
         }
       });
 
       oreluneTrigger = tl.scrollTrigger;
 
-      // Fase 1 (0% -> 18%): Expansión del marco a 100vw x 100svh
+      // Fase 1 unificada (0% -> 24%): la carátula sube y se desvanece MIENTRAS la foto se expande a 100vw x 100svh
+      if (oreluneIntro) {
+        tl.to(
+          oreluneIntro,
+          {
+            y: -40,
+            opacity: 0,
+            ease: 'power1.out',
+            duration: 0.85
+          },
+          0
+        );
+      }
+
       tl.to(
         oreluneFrame,
         {
           width: '100vw',
           height: '100svh',
+          y: 0,
+          opacity: 1,
           ease: 'none',
-          duration: 0.9
+          duration: 1.25
         },
         0
       );
 
-      // Fases 2-4 (18% -> 100%): Telón ascendente de fotografías con guillotina clip-path sincronizada
+      // Revela los controles de los 4 recorridos cuando la foto ya está grande
+      if (oreluneHudNav) {
+        tl.to(
+          oreluneHudNav,
+          {
+            opacity: 1,
+            y: 0,
+            ease: 'power2.out',
+            duration: 0.45
+          },
+          0.8
+        );
+      }
+
+      if (oreluneDetailLayers[0]) {
+        tl.to(
+          oreluneDetailLayers[0],
+          {
+            opacity: 1,
+            y: 0,
+            ease: 'power2.out',
+            duration: 0.45
+          },
+          0.8
+        );
+      }
+
+      // Breve pausa de lectura a pantalla completa (100vw x 100svh) antes de subir Roca Dorada
+      tl.to({}, { duration: 0.75 });
+
+      // Fases 2-4 (24% -> 100%): Telón ascendente de fotografías con guillotina clip-path sincronizada
       for (let i = 1; i < totalOreluneSteps; i++) {
         const label = `step-${i}`;
         tl.addLabel(label);
@@ -1891,7 +1955,7 @@ function initScrollAnimations() {
           {
             yPercent: 0,
             ease: 'none',
-            duration: 1.35
+            duration: 1.3
           },
           label
         );
@@ -1900,7 +1964,7 @@ function initScrollAnimations() {
           {
             scale: 0.96,
             ease: 'none',
-            duration: 1.35
+            duration: 1.3
           },
           label
         );
@@ -1913,7 +1977,7 @@ function initScrollAnimations() {
       };
     });
 
-    const stepScrollAnchors = [0.18, 0.38, 0.65, 0.95];
+    const stepScrollAnchors = [0.28, 0.5, 0.72, 0.95];
     oreluneTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         const idx = parseInt(tab.getAttribute('data-step'), 10);
@@ -1937,24 +2001,170 @@ function initScrollAnimations() {
   }
 
   /* ------------------------------------------
-     5B. PASO B — GALERÍA BENTO EDITORIAL (.ca-extras-pinned)
+     5B. PASO B — CARRUSEL EDITORIAL ESTILO IL FALCONIERE (.ca-falcon-carousel)
+     Controlado exclusivamente por clic en flechas; cero animaciones de scroll.
      ------------------------------------------ */
-  const extrasSection = document.querySelector('.ca-extras-pinned');
-  const extrasCards = extrasSection ? extrasSection.querySelectorAll('.ca-extra-card') : [];
-  if (extrasSection && extrasCards.length > 0) {
-    gsap.from(extrasCards, {
-      y: 28,
-      opacity: 0,
-      duration: 0.85,
-      stagger: 0.1,
-      ease: 'power2.out',
-      clearProps: 'transform,opacity',
-      scrollTrigger: {
-        trigger: extrasSection,
-        start: 'top 78%',
-        once: true
+  const falconCarousel = document.getElementById('ca-falcon-carousel');
+  if (falconCarousel) {
+    const falconTrack = document.getElementById('ca-falcon-track');
+    const falconSlides = falconTrack ? falconTrack.querySelectorAll('.ca-falcon-slide') : [];
+    const falconNextBtn = document.getElementById('ca-falcon-next');
+    const falconPrevBtn = document.getElementById('ca-falcon-prev');
+    const falconCurrentEl = document.getElementById('ca-falcon-current');
+    const falconTotalEl = document.getElementById('ca-falcon-total');
+    const falconTitleEl = document.getElementById('ca-falcon-overlay-title');
+    const falconDescEl = document.getElementById('ca-falcon-desc');
+    const falconLinksEl = document.getElementById('ca-falcon-links');
+
+    const falconExperiences = [
+      {
+        title: 'Vertiente Termal Volcánica',
+        desc: 'Aguas minerales entre 36°C y 41°C que brotan directamente de la falla geotérmica.',
+        links: [{ label: 'VER PISCINAS →', href: 'piscina-termal/' }]
+      },
+      {
+        title: 'Lodoterapia Mineral',
+        desc: 'Rituales purificantes con lodos volcánicos rojo, azul y cenizo de origen natural.',
+        links: [{ label: 'VER CIRCUITO →', href: 'circuito-de-spa/' }]
+      },
+      {
+        title: 'Cuevas Subterráneas',
+        desc: 'Cámaras subterráneas talladas en roca viva con vapor y silencio absoluto.',
+        links: [{ label: 'VER CUEVAS →', href: 'tour-termal-subterraneo/' }]
+      },
+      {
+        title: 'Terapias de Autor',
+        desc: 'Flotación mineral, vinoterapia y ceremonias ancestrales de renovación.',
+        links: [{ label: 'VER TERAPIAS →', href: 'terapias-especiales/' }]
+      },
+      {
+        title: 'Masajes & Piscinas 36°C–41°C',
+        desc: 'Masajes geotermales con piedras calientes en cuevas naturales y piscinas de aguas termales entre 36°C y 41°C con vapor de eucalipto.',
+        links: [
+          { label: 'VER MASAJES →', href: 'masajes-de-relajacion/' },
+          { label: 'VER PISCINAS →', href: 'piscina-termal/' }
+        ]
       }
-    });
+    ];
+
+    const totalExperiences = falconExperiences.length;
+    let activeFalconIndex = 0;
+
+    if (falconTotalEl) {
+      falconTotalEl.textContent = String(totalExperiences).padStart(2, '0');
+    }
+
+    const updateFalconCarousel = () => {
+      if (!falconTrack || falconSlides.length === 0) return;
+      const firstSlide = falconSlides[0];
+      const trackStyle = window.getComputedStyle(falconTrack);
+      const gap = parseFloat(trackStyle.columnGap || trackStyle.gap || '0') || 0;
+      const step = firstSlide.getBoundingClientRect().width + gap;
+      falconTrack.style.transform = `translate3d(-${activeFalconIndex * step}px, 0, 0)`;
+
+      const exp = falconExperiences[activeFalconIndex];
+      if (falconCurrentEl) {
+        falconCurrentEl.textContent = String(activeFalconIndex + 1).padStart(2, '0');
+      }
+      if (falconTitleEl) {
+        falconTitleEl.textContent = exp.title;
+      }
+      if (falconDescEl) {
+        falconDescEl.textContent = exp.desc;
+      }
+      if (falconLinksEl) {
+        falconLinksEl.innerHTML = exp.links
+          .map((link) => `<a href="${link.href}" class="btn-editorial-link">${link.label}</a>`)
+          .join('');
+      }
+    };
+
+    if (falconNextBtn) {
+      falconNextBtn.addEventListener('click', () => {
+        activeFalconIndex = (activeFalconIndex + 1) % totalExperiences;
+        updateFalconCarousel();
+      });
+    }
+
+    if (falconPrevBtn) {
+      falconPrevBtn.addEventListener('click', () => {
+        activeFalconIndex = (activeFalconIndex - 1 + totalExperiences) % totalExperiences;
+        updateFalconCarousel();
+      });
+    }
+
+    window.addEventListener('resize', updateFalconCarousel, { passive: true });
+    updateFalconCarousel();
+  }
+
+  /* ------------------------------------------
+     5B-ABOUT. GALERÍA PANORÁMICA DE /sobre-nosotros/ ("01 / 05 — Siguiente" · solo clic)
+     ------------------------------------------ */
+  const snGallery = document.getElementById('ca-sn-gallery');
+  if (snGallery) {
+    const snActiveImg = document.getElementById('ca-sn-gal-active');
+    const snPreviewImg = document.getElementById('ca-sn-gal-preview');
+    const snCounter = document.getElementById('ca-sn-gal-counter');
+    const snPrevBtn = document.getElementById('ca-sn-gal-prev');
+    const snNextBtn = document.getElementById('ca-sn-gal-next');
+
+    const snSlides = [
+      {
+        src: '../Sobre%20Nosotros%20_%20Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa/imgi_52_Banner-1-Roca-Dorada-1200x920-1.jpg',
+        alt: 'Roca Dorada Hammam'
+      },
+      {
+        src: '../assets/fotos/espacios/piedra-de-agua-experiencias-termales-piscina-principal.webp',
+        alt: 'Vertiente Termal Volcánica'
+      },
+      {
+        src: '../assets/fotos/espacios/piedra-de-agua-tour-termal-subterraneo-cueva-escalinata.webp',
+        alt: 'Cuevas Subterráneas'
+      },
+      {
+        src: '../assets/fotos/espacios/piedra-de-agua-experiencias-termales-piscina-japonesa-escalinata.webp',
+        alt: 'Piscina japonesa termal'
+      },
+      {
+        src: '../Referencias/Piedra%20de%20Agua%20Fuente%20Termal%20%26%20Spa%20_%20Cuenca%20-%20Ecuador/imgi_51_Home-Restaurante.webp',
+        alt: 'Libélula Restaurante'
+      }
+    ];
+
+    const totalSn = snSlides.length;
+    let snIdx = 0;
+
+    const renderSnSlide = () => {
+      const curr = snSlides[snIdx];
+      const next = snSlides[(snIdx + 1) % totalSn];
+      if (snActiveImg) {
+        snActiveImg.src = curr.src;
+        snActiveImg.alt = curr.alt;
+      }
+      if (snPreviewImg) {
+        snPreviewImg.src = next.src;
+        snPreviewImg.alt = `Siguiente: ${next.alt}`;
+      }
+      if (snCounter) {
+        snCounter.textContent = `${String(snIdx + 1).padStart(2, '0')} / ${String(totalSn).padStart(2, '0')}`;
+      }
+    };
+
+    if (snNextBtn) {
+      snNextBtn.addEventListener('click', () => {
+        snIdx = (snIdx + 1) % totalSn;
+        renderSnSlide();
+      });
+    }
+
+    if (snPrevBtn) {
+      snPrevBtn.addEventListener('click', () => {
+        snIdx = (snIdx - 1 + totalSn) % totalSn;
+        renderSnSlide();
+      });
+    }
+
+    renderSnSlide();
   }
 
   window.addEventListener('load', () => {
@@ -2144,7 +2354,7 @@ function initScrollAnimations() {
 
   /* Aparición tipográfica segura (gsap.from con clearProps para cero elementos invisibles) */
   const editorialTextTargets = [
-    'section:not(.ca-hero-morph-stage):not(.ca-hero-pure):not(.ca-extras-pinned) h2',
+    'section:not(.ca-hero-morph-stage):not(.ca-hero-pure):not(.ca-extras-pinned):not(.orelune-how-section) h2',
     '.ca-manifesto-copy',
     '.ca-taste-caption',
     '.ca-taste-desc',

@@ -202,17 +202,17 @@
       </div>
     </section>
 
-    <!-- ACTO 3 — EXPERIENCIAS TERMALES CON ANIMACIÓN ORELUNE (EXPANSIÓN FULL-BLEED + TELÓN + HUD) -->
-    <section id="experiencias" class="orelune-how-section" aria-label="Experiencias Termales">
-      <header class="orelune-intro-header">
-        <span class="orelune-intro-eyebrow">EXPERIENCIAS TERMALES &middot; 01 &mdash; 04</span>
-        <h2 class="orelune-intro-title">Santuarios subterráneos de agua y roca volcánica.</h2>
-        <p class="orelune-intro-desc">
-          Cuatro recorridos diseñados alrededor del agua geotérmica, el vapor mineral y el silencio de las cuevas volcánicas.
-        </p>
-      </header>
-
+    <!-- ACTO 3 — EXPERIENCIAS TERMALES (CARÁTULA + EXPANSIÓN UNIFICADAS EN UN SOLO ESCENARIO PINNED) -->
+    <section id="experiencias" class="orelune-how-section sanctuary-showcase" aria-label="Experiencias Termales">
       <div class="orelune-pinned-stage" id="orelune-pinned-stage">
+        <header class="orelune-intro-header" id="orelune-intro-header">
+          <span class="orelune-intro-eyebrow">EXPERIENCIAS TERMALES &middot; 01 &mdash; 04</span>
+          <h2 class="orelune-intro-title">Santuarios subterráneos de agua y roca volcánica.</h2>
+          <p class="orelune-intro-desc">
+            Cuatro recorridos diseñados alrededor del agua geotérmica, el vapor mineral y el silencio de las cuevas volcánicas.
+          </p>
+        </header>
+
         <div class="orelune-frame" id="orelune-frame">
           <!-- Capa A: 4 Fotografías Apiladas -->
           <div class="orelune-bg-slide" data-step="0">
@@ -340,7 +340,7 @@
       </div>
     </section>
 
-    <!-- PASO B — CARRUSEL HORIZONTAL FIJADO (THE EXTRAS THAT COUNT · CASA ANGELINA) -->
+    <!-- PASO B — GALERÍA BENTO EDITORIAL ESTÁTICA (.ca-extras-pinned) -->
     <section class="ca-extras-pinned" id="ca-extras-pinned" aria-label="La esencia volcánica y rituales de bienestar">
       <!-- Encabezado Editorial -->
       <header class="ca-extras-header">
@@ -351,103 +351,63 @@
         </p>
       </header>
 
-      <!-- Cinta Horizontal Deslizable -->
-      <div class="ca-extras-track" id="ca-extras-track">
-        <!-- Tarjeta 1: Vertiente -->
-        <article class="ca-extra-card ca-extra-h1">
-          <div class="ca-extra-media-wrap">
-            <figure class="ca-extra-frame">
-              <img src="./assets/fotos/espacios/piedra-de-agua-experiencias-termales-piscina-principal.webp" alt="Vertiente Termal Volcánica" loading="lazy">
-            </figure>
+      <!-- Carrusel Editorial Estilo Il Falconiere (solo clic en flechas, sin animaciones de scroll) -->
+      <div class="ca-falcon-carousel" id="ca-falcon-carousel" aria-roledescription="carousel" aria-label="Experiencias de Piedra de Agua">
+        <!-- Columna Izquierda: Flechas Verticales + Contador -->
+        <div class="ca-falcon-controls">
+          <div class="ca-falcon-arrows">
+            <button type="button" class="ca-falcon-btn ca-falcon-next" id="ca-falcon-next" aria-label="Siguiente experiencia">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <polyline points="9 5 16 12 9 19"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="ca-falcon-btn ca-falcon-prev" id="ca-falcon-prev" aria-label="Experiencia anterior">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <polyline points="15 5 8 12 15 19"></polyline>
+              </svg>
+            </button>
           </div>
-          <div class="ca-extra-glass">
-            <div class="ca-extra-card-head">
-              <span class="ca-extra-card-num">01</span>
-              <h3 class="ca-extra-card-title">Vertiente Termal Volcánica</h3>
-            </div>
-            <p class="ca-extra-card-desc">Aguas minerales entre 36°C y 41°C que brotan directamente de la falla geotérmica.</p>
-            <div class="ca-extra-card-links">
-              <a href="piscina-termal/" class="btn-editorial-link">VER PISCINAS &rarr;</a>
-            </div>
+          <div class="ca-falcon-counter" aria-live="polite">
+            <span id="ca-falcon-current">01</span>
+            <span class="ca-falcon-sep">/</span>
+            <span id="ca-falcon-total">05</span>
           </div>
-        </article>
+        </div>
 
-        <!-- Tarjeta 2: Lodoterapia -->
-        <article class="ca-extra-card ca-extra-h2">
-          <div class="ca-extra-media-wrap">
-            <figure class="ca-extra-frame">
-              <img src="./assets/fotos/espacios/piedra-de-agua-club-termal-pozas-minerales-exteriores.webp" alt="Pozas minerales exteriores y lodos volcánicos en Piedra de Agua" loading="lazy">
-            </figure>
-          </div>
-          <div class="ca-extra-glass">
-            <div class="ca-extra-card-head">
-              <span class="ca-extra-card-num">02</span>
-              <h3 class="ca-extra-card-title">Lodoterapia Mineral</h3>
+        <!-- Columna Derecha: Pista de Imágenes con Título Uniforme -->
+        <div class="ca-falcon-stage">
+          <div class="ca-falcon-viewport">
+            <h3 class="ca-falcon-overlay-title" id="ca-falcon-overlay-title">Vertiente Termal Volcánica</h3>
+            <div class="ca-falcon-track" id="ca-falcon-track">
+              <figure class="ca-falcon-slide" data-index="0">
+                <img src="./assets/fotos/espacios/piedra-de-agua-experiencias-termales-piscina-principal.webp" alt="Vertiente Termal Volcánica">
+              </figure>
+              <figure class="ca-falcon-slide" data-index="1">
+                <img src="./assets/fotos/espacios/piedra-de-agua-club-termal-pozas-minerales-exteriores.webp" alt="Pozas minerales exteriores y lodos volcánicos en Piedra de Agua">
+              </figure>
+              <figure class="ca-falcon-slide" data-index="2">
+                <img src="./assets/fotos/espacios/piedra-de-agua-tour-termal-subterraneo-cueva-escalinata.webp" alt="Cuevas Subterráneas">
+              </figure>
+              <figure class="ca-falcon-slide" data-index="3">
+                <img src="./assets/fotos/espacios/piedra-de-agua-roca-dorada-piscina-termal-privada.webp" alt="Piscina termal privada tallada en roca dorada para terapias de autor">
+              </figure>
+              <figure class="ca-falcon-slide" data-index="4">
+                <img src="./assets/fotos/espacios/piedra-de-agua-circuito-de-spa-poza-termal-cueva.webp" alt="Poza termal subterránea en cueva de piedra volcánica">
+              </figure>
+              <!-- Clon visual para mostrar el adelanto de la primera experiencia al llegar a la 05 -->
+              <figure class="ca-falcon-slide ca-falcon-slide-clone" aria-hidden="true">
+                <img src="./assets/fotos/espacios/piedra-de-agua-experiencias-termales-piscina-principal.webp" alt="">
+              </figure>
             </div>
-            <p class="ca-extra-card-desc">Rituales purificantes con lodos volcánicos rojo, azul y cenizo de origen natural.</p>
-            <div class="ca-extra-card-links">
-              <a href="circuito-de-spa/" class="btn-editorial-link">VER CIRCUITO &rarr;</a>
-            </div>
           </div>
-        </article>
+        </div>
 
-        <!-- Tarjeta 3: Cuevas -->
-        <article class="ca-extra-card ca-extra-h3">
-          <div class="ca-extra-media-wrap">
-            <figure class="ca-extra-frame">
-              <img src="./assets/fotos/espacios/piedra-de-agua-tour-termal-subterraneo-cueva-escalinata.webp" alt="Cuevas Subterráneas" loading="lazy">
-            </figure>
+        <div class="ca-falcon-meta">
+          <p class="ca-falcon-desc" id="ca-falcon-desc">Aguas minerales entre 36°C y 41°C que brotan directamente de la falla geotérmica.</p>
+          <div class="ca-falcon-links" id="ca-falcon-links">
+            <a href="piscina-termal/" class="btn-editorial-link">VER PISCINAS &rarr;</a>
           </div>
-          <div class="ca-extra-glass">
-            <div class="ca-extra-card-head">
-              <span class="ca-extra-card-num">03</span>
-              <h3 class="ca-extra-card-title">Cuevas Subterráneas</h3>
-            </div>
-            <p class="ca-extra-card-desc">Cámaras subterráneas talladas en roca viva con vapor y silencio absoluto.</p>
-            <div class="ca-extra-card-links">
-              <a href="tour-termal-subterraneo/" class="btn-editorial-link">VER CUEVAS &rarr;</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Tarjeta 4: Terapias de Autor -->
-        <article class="ca-extra-card ca-extra-h4">
-          <div class="ca-extra-media-wrap">
-            <figure class="ca-extra-frame">
-              <img src="./assets/fotos/espacios/piedra-de-agua-roca-dorada-piscina-termal-privada.webp" alt="Piscina termal privada tallada en roca dorada para terapias de autor" loading="lazy">
-            </figure>
-          </div>
-          <div class="ca-extra-glass">
-            <div class="ca-extra-card-head">
-              <span class="ca-extra-card-num">04</span>
-              <h3 class="ca-extra-card-title">Terapias de Autor</h3>
-            </div>
-            <p class="ca-extra-card-desc">Flotación mineral, vinoterapia y ceremonias ancestrales de renovación.</p>
-            <div class="ca-extra-card-links">
-              <a href="terapias-especiales/" class="btn-editorial-link">VER TERAPIAS &rarr;</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Tarjeta 5: Masajes & Piscinas 36°C–41°C -->
-        <article class="ca-extra-card ca-extra-h5">
-          <div class="ca-extra-media-wrap">
-            <figure class="ca-extra-frame">
-              <img src="./assets/fotos/espacios/piedra-de-agua-circuito-de-spa-poza-termal-cueva.webp" alt="Poza termal subterránea en cueva de piedra volcánica" loading="lazy">
-            </figure>
-          </div>
-          <div class="ca-extra-glass">
-            <div class="ca-extra-card-head">
-              <span class="ca-extra-card-num">05</span>
-              <h3 class="ca-extra-card-title">Masajes &amp; Piscinas 36°C–41°C</h3>
-            </div>
-            <p class="ca-extra-card-desc">Masajes geotermales con piedras calientes en cuevas naturales y piscinas de aguas termales entre 36°C y 41°C con vapor de eucalipto.</p>
-            <div class="ca-extra-card-links">
-              <a href="masajes-de-relajacion/" class="btn-editorial-link">VER MASAJES &rarr;</a>
-              <a href="piscina-termal/" class="btn-editorial-link">VER PISCINAS &rarr;</a>
-            </div>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
